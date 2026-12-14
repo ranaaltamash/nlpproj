@@ -27,8 +27,8 @@ METHOD_LABEL = {"zeroshot": "Zero-shot (prompt)", "lp": "Linear probing", "ft": 
 COLORS = {"paper": "#9aa5b1", "zeroshot": "#6c757d", "lp": "#b07aa1", "ft": "#4e79a7", "mezo": "#e15759",
           "mezo-noprompt": "#f28e2b"}
 
-NEGATION = re.compile(r"\b(not|no|never|nothing|none|nobody|neither|nor|without|n't|hardly|barely)\b")
-CONTRAST = re.compile(r"\b(but|yet|although|though|however|despite|while|even if)\b")
+NEGATION = re.compile(r"\b(?:not|no|never|nothing|none|nobody|neither|nor|without|n't|hardly|barely)\b")
+CONTRAST = re.compile(r"\b(?:but|yet|although|though|however|despite|while|even if)\b")
 
 
 def _pct(x):
@@ -104,14 +104,15 @@ def fig_main_comparison(summary: pd.DataFrame, runs: pd.DataFrame, path):
     for i, k in enumerate(keys):  # individual seeds as dots
         sub = runs[(runs.method == k) & (runs.prompt)]
         ax.scatter(np.full(len(sub), x[i] + w / 2), _pct(sub.test_acc), color="black", s=12, zorder=3)
-        ax.text(x[i] + w / 2, s.loc[k, "ours_mean"] + 1.2, f"{s.loc[k, 'ours_mean']:.1f}", ha="center", fontsize=9)
-        ax.text(x[i] - w / 2, PAPER[k][0] + 1.2, f"{PAPER[k][0]:.1f}", ha="center", fontsize=9, color="#555")
+        top_ours = max(s.loc[k, "ours_mean"], float(_pct(sub.test_acc).max()) if len(sub) else 0)
+        ax.text(x[i] + w / 2, top_ours + 1.0, f"{s.loc[k, 'ours_mean']:.1f}", ha="center", fontsize=9, fontweight="bold")
+        ax.text(x[i] - w / 2, PAPER[k][0] + (PAPER[k][1] or 0) + 1.0, f"{PAPER[k][0]:.1f}", ha="center", fontsize=9, color="#555")
     ax.set_xticks(x, [METHOD_LABEL[k] for k in keys], rotation=0, fontsize=9)
     ax.set_ylabel("Test accuracy (%)  [SST-2 validation, 872 sentences]")
-    ax.set_ylim(40, 100)
+    ax.set_ylim(40, 104)
     ax.axhline(50, color="k", lw=0.8, ls=":", label="chance (50%)")
     ax.set_title("SST-2, k=16, RoBERTa-large: paper vs our reproduction")
-    ax.legend(loc="lower right", fontsize=8)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3, fontsize=8, frameon=False)
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
@@ -122,11 +123,12 @@ def fig_learning_curves(runs: pd.DataFrame, path):
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     for ax, method in zip(axes, ("mezo", "ft")):
         sub = runs[(runs.method == method) & (runs.prompt)].sort_values("seed")
-        for _, r in sub.iterrows():
+        for j, (_, r) in enumerate(sub.iterrows()):
             c = pd.read_csv(os.path.join(r["dir"], "curve.csv"))
-            ax.plot(c.step, _pct(c.test_acc), "-o", ms=3, label=f"test, seed {r['seed']}")
-            ax.plot(c.step, _pct(c.dev_acc), "--", alpha=0.6, label=f"dev (k-shot), seed {r['seed']}")
-            ax.axvline(r["best_step"], color="gray", lw=0.6, ls=":")
+            col = ("#4e79a7", "#e15759", "#59a14f", "#f28e2b", "#b07aa1")[j % 5]
+            ax.plot(c.step, _pct(c.test_acc), "-o", ms=3, color=col, label=f"test (872), seed {r['seed']}")
+            ax.plot(c.step, _pct(c.dev_acc), "--", color=col, alpha=0.55, label=f"dev (32, k-shot), seed {r['seed']}")
+            ax.axvline(r["best_step"], color=col, lw=0.8, ls=":")
         ax.axhline(PAPER[method][0], color="k", lw=1, ls="-.", label=f"paper {PAPER[method][0]}")
         ax.axhline(PAPER["zeroshot"][0], color="gray", lw=1, ls=":", label="paper zero-shot 79.0")
         ax.set_xlabel("training step" + ("  (1 step = 2 forward passes)" if method == "mezo" else "  (1 step = fwd + bwd)"))
@@ -266,6 +268,7 @@ def fig_zo_analysis(zo_dir, path):
     ax.plot(ns.n, ns.cos.abs(), "-o", label="measured |cos(g_hat, g)| (fp32, eps=1e-3)")
     ax.plot(ns.n, ns.theory_sqrt_n_over_d, "--", label="theory sqrt(n/d)")
     ax.set_xlabel("number of random directions n (n-SPSA)")
+    ax.xaxis.set_major_locator(__import__("matplotlib").ticker.MaxNLocator(integer=True))
     ax.set_ylabel("cosine similarity with true gradient")
     ax.set_title("How well does the estimate point along the gradient?")
     ax.legend(fontsize=8)

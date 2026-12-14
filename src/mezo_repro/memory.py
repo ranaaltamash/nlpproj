@@ -54,7 +54,7 @@ def profile_one(model_name: str, method: str, seq_len: int = 400, bs: int = 1, s
     elif method == "ft":
         model.train()
         opt = torch.optim.AdamW(model.parameters(), lr=1e-5)
-        scaler = torch.cuda.amp.GradScaler()
+        scaler = torch.amp.GradScaler("cuda")
         for _ in range(steps):
             with torch.autocast("cuda", dtype=torch.float16):
                 loss = model(**batch).loss

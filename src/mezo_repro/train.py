@@ -129,7 +129,7 @@ def train_ft(model, train_feats, dev_loader, test_loader, device, pad_id, *, ste
     model.to(device).train()  # train(): dropout ON (p = 0.1) - regularisation for backprop FT
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr, weight_decay=0.0)
     sched = get_linear_schedule_with_warmup(opt, num_warmup_steps=0, num_training_steps=steps)
-    scaler = torch.cuda.amp.GradScaler(enabled=amp and device.type == "cuda")
+    scaler = torch.amp.GradScaler("cuda", enabled=amp and device.type == "cuda")
     loader = make_loader(train_feats, batch_size, pad_id, shuffle=True, seed=seed)
     it = iter(loader)
     tracker, history, curve = BestTracker(), [], []
@@ -137,6 +137,8 @@ def train_ft(model, train_feats, dev_loader, test_loader, device, pad_id, *, ste
     dev, test = _eval_point(model, dev_loader, test_loader, device, eval_amp)
     tracker.update(0, dev, test)
     curve.append({"step": 0, "dev_acc": dev["acc"], "test_acc": test["acc"], "dev_loss": dev["loss"], "test_loss": test["loss"]})
+    if save_best_to:  # step 0 is the first "best" checkpoint; overwritten whenever dev improves
+        torch.save({k: v.half().cpu() for k, v in model.state_dict().items()}, save_best_to)
     t0 = time.time()
     for step in range(1, steps + 1):
         try:
@@ -155,7 +157,7 @@ def train_ft(model, train_feats, dev_loader, test_loader, device, pad_id, *, ste
         scaler.step(opt)                                           # Adam: uses 2 extra state tensors / param
         scaler.update()
         sched.step()                                               # linear decay to 0
-        history.append({"step": step, "loss": float(loss), "lr": sched.get_last_lr()[0], "time": time.time() - t0})
+        history.append({"step": step, "loss": loss.item(), "lr": sched.get_last_lr()[0], "time": time.time() - t0})
         if step % eval_every == 0 or step == steps:
             dev, test = _eval_point(model, dev_loader, test_loader, device, eval_amp)
             improved = tracker.update(step, dev, test)
@@ -194,6 +196,9 @@ def train_mezo(model, train_feats, dev_loader, test_loader, device, pad_id, *, s
     curve.append({"step": 0, "dev_acc": dev["acc"], "test_acc": test["acc"], "dev_loss": dev["loss"], "test_loss": test["loss"]})
     t0 = time.time()
     run_loss, checksums = [], {0: param_checksum(model)}
+    checksums["best"] = checksums[0]
+    if save_best_to:
+        torch.save({k: v.half().cpu() for k, v in model.state_dict().items()}, save_best_to)
     for step in range(1, steps + 1):
         try:
             batch = next(it)
