@@ -16,7 +16,7 @@ import nbformat as nbf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src", "mezo_repro")
-KAGGLE_USER = "altamashrana"
+KAGGLE_USER = "altamashmuhammad"
 
 
 def md(s):
