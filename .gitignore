@@ -1,0 +1,26 @@
+# --- secrets: never commit ---
+kaggle.json
+access_token
+.kaggle/
+*.env
+.env
+*apikey*
+*credentials*
+
+# --- large artefacts: never commit ---
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+hf_cache/
+data_cache/
+kaggle/*/output_raw/
+*.zip
+
+# --- python / jupyter ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
