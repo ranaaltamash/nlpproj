@@ -111,6 +111,18 @@ for i in range(N_GPU):
 assert N_GPU >= 1, "This notebook needs a GPU (Kaggle: Settings -> Accelerator -> GPU T4 x2)"
 """))
 
+    cells.append(code("""
+# Optional: reuse finished experiment outputs attached as a Kaggle input (see README, "re-running for presentation").
+# With no input attached, REUSED is False and every experiment below is trained from scratch.
+import glob, shutil
+REUSED = False
+_prev = sorted(glob.glob("/kaggle/input/*/results/runs/*/metrics.json"))
+if _prev and not SMOKE:
+    src_results = _prev[0].split("/results/runs/")[0] + "/results"
+    shutil.copytree(src_results, "results", dirs_exist_ok=True)
+    REUSED = True
+print("reusing earlier experiment outputs:", REUSED, f"({len(_prev)} runs)" if REUSED else "")
+"""))
     # ------------------------------------------------------------------ 1. code
     cells.append(md("""
 ## 1. The implementation, module by module
@@ -321,8 +333,15 @@ STATUS = {}
 ENV = dict(os.environ, PYTHONPATH=os.path.join(WORK, "src"), TOKENIZERS_PARALLELISM="false",
            HF_HUB_DISABLE_PROGRESS_BARS="1", TRANSFORMERS_VERBOSITY="error", PYTHONUNBUFFERED="1")
 
+def done_marker(name):
+    return {"zo_analysis": "results/zo_analysis/summary.json",
+            "memory_profile": "results/memory/memory_profile.csv"}.get(name, f"results/runs/{name}/metrics.json")
+
 def worker(gpu, jobs):
     for name, cmd in jobs:
+        if REUSED and os.path.exists(done_marker(name)):
+            STATUS[name] = ("reused from earlier run", gpu, 0.0)
+            continue
         STATUS[name] = ("running", gpu, time.time())
         with open(f"results/logs/{name}.log", "w") as fh:
             rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT, env=dict(ENV, CUDA_VISIBLE_DEVICES=str(gpu)), cwd=WORK)
@@ -494,6 +513,15 @@ display(table)
 * Figures: `figures/`
 * Written analysis: `report/report.md` · viva preparation: `viva/viva_guide.md`
 """))
+    cells.append(code("""
+# Kaggle does not export the executed notebook, but papermill keeps /kaggle/working/__notebook__.ipynb
+# up to date while it runs. Copy it into the outputs: it holds every cell's output except this one.
+import shutil, glob
+src_nb = "/kaggle/working/__notebook__.ipynb"
+if os.path.exists(src_nb):
+    shutil.copy(src_nb, "results/executed_notebook.ipynb")
+    print("saved results/executed_notebook.ipynb", os.path.getsize("results/executed_notebook.ipynb") // 1024, "KB")
+"""))
     nb = nbf.v4.new_notebook()
     nb["cells"] = cells
     nb["metadata"] = {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
@@ -506,18 +534,20 @@ def main():
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--mezo-steps", type=int, default=20000)
     ap.add_argument("--mezo-amp", action="store_true")
+    ap.add_argument("--reuse-from", default=None, help="owner/slug of a finished run whose outputs are attached and reused")
     a = ap.parse_args()
     nb = build(a.smoke, a.mezo_steps, a.mezo_amp)
-    name = "smoke" if a.smoke else "main"
+    name = "smoke" if a.smoke else ("final" if a.reuse_from else "main")
     out_dir = os.path.join(ROOT, "kaggle", name)
     os.makedirs(out_dir, exist_ok=True)
     fname = "reproduction-smoke.ipynb" if a.smoke else "reproduction.ipynb"
     nbf.write(nb, os.path.join(out_dir, fname))
-    title = "MeZO Reproduction Smoke" if a.smoke else "MeZO Reproduction SST2"
+    title = "MeZO Reproduction Smoke" if a.smoke else ("MeZO Reproduction SST2 Final" if a.reuse_from else "MeZO Reproduction SST2")
     slug = title.lower().replace(" ", "-")
     meta = {"id": f"{KAGGLE_USER}/{slug}", "title": title, "code_file": fname, "language": "python",
             "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_internet": True,
-            "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": []}
+            "dataset_sources": [], "competition_sources": [],
+            "kernel_sources": [a.reuse_from] if a.reuse_from else [], "model_sources": []}
     json.dump(meta, open(os.path.join(out_dir, "kernel-metadata.json"), "w"), indent=2)
     print("wrote", os.path.join(out_dir, fname), "cells:", len(nb["cells"]))
 
