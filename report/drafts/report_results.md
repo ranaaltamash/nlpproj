@@ -1,0 +1,147 @@
+## 5. Results
+
+All numbers below are test accuracy (%) on the 872 sentences of the GLUE SST-2 validation set, read from
+`results/summary_table.csv` and `results/runs/*/metrics.json`. Checkpoints are selected on the 32-sentence
+k-shot dev set, never on test.
+
+### 5.1 Main comparison (claim C1)
+
+**Table 1.** RoBERTa-large, SST-2, k = 16. Ours: mean ± sample std over data seeds (per-seed values in
+brackets). Paper: Table 18, mean (std) over 5 seeds.
+
+| Method | Ours | Seeds | Paper | Δ (ours − paper) |
+|---|---|---|---|---|
+| Zero-shot (prompt, no training) | **83.6** | 13, 42 (identical) | 79.0 | +4.6 |
+| Linear probing (LP) | **84.1 ± 2.9** [83.4, 86.7, 79.7, 86.7, 84.1] | 5 | 76.0 (2.8) | +8.1 |
+| FT, backprop + Adam, 1k steps | **91.6 ± 1.7** [92.4, 91.1, 92.5, 88.8, 93.1] | 5 | 91.9 (1.8) | −0.3 |
+| **MeZO, forward passes only, 20k steps** | **91.1 ± 0.2** [91.3, 90.9] | 13, 42 | 90.5 (1.2) | +0.6 |
+| FT on MeZO's seeds only | 92.5 ± 0.1 [92.4, 92.5] | 13, 42 | – | – |
+| *MeZO, last checkpoint (not a protocol number)* | *92.1 ± 0.3* [92.3, 91.9] | 13, 42 | – | – |
+
+![Figure 1. Paper (grey, error bar = paper std) vs ours (colour, dots = individual data seeds). Dotted line: chance.](../figures/fig1_main_comparison.png)
+
+**Reading.** The paper's central result reproduces. MeZO, which never computes a gradient, reaches
+91.1%. That is within the paper's error bar (90.5 ± 1.2), 7.5 points above zero-shot and 7 above linear
+probing, and 1.4 points below backprop fine-tuning on the same two seeds. FT reproduces almost exactly
+(91.6 vs 91.9). Two baselines come out *higher* than in the paper; §5.5 investigates why.
+
+### 5.2 Is the MeZO–FT gap real? (paired tests)
+
+Both methods label the **same** 872 sentences, so we use the exact McNemar test. It looks only at
+sentences where exactly one method is right (`results/significance_tests.csv`).
+
+**Table 2.** Paired comparison per data seed. CI = 95 % bootstrap interval over test sentences.
+
+| Seed | MeZO (CI) | FT (CI) | only MeZO right | only FT right | McNemar p |
+|---|---|---|---|---|---|
+| 13 | 91.3 [89.4, 93.1] | 92.4 [90.6, 94.2] | 16 | 26 | 0.16 |
+| 42 | 90.9 [89.0, 92.8] | 92.5 [90.7, 94.3] | 24 | 38 | 0.10 |
+
+| Seed | MeZO vs zero-shot: only MeZO / only ZS right, p | MeZO vs LP: only MeZO / only LP right, p |
+|---|---|---|
+| 13 | 78 / 11, p ≈ 1 × 10⁻¹³ | 93 / 24, p ≈ 9 × 10⁻¹¹ |
+| 42 | 83 / 19, p ≈ 1 × 10⁻¹⁰ | 131 / 33, p ≈ 5 × 10⁻¹⁵ |
+
+On each seed FT is ahead by 1.1–1.6 points, but neither difference is significant at the 5 % level.
+The paper reports the same direction (FT − MeZO = 1.4 over 5 seeds). The gains of MeZO over zero-shot
+and LP are overwhelming. **The 95 % intervals are about ±1.9 points wide**, so a difference of 0.6
+between our MeZO and the paper's is far inside measurement noise.
+
+### 5.3 Learning dynamics
+
+![Figure 2. Accuracy during training. Solid: test (872); dashed: dev (32); dotted verticals: selected checkpoint. MeZO's x-axis is 20× longer than FT's.](../figures/fig2_learning_curves.png)
+
+* **MeZO** starts exactly at the zero-shot accuracy (83.6, step 0), passes 89% after 1,000 steps
+  and then rises slowly to 91.9–92.3 at 20k steps. Test accuracy is *still rising* for seed 42 at
+  20k (91.4 → 91.9 over the last 10k steps). This fits the paper's choice of 100k steps.
+* **The dev set saturates.** With 32 dev sentences one example is worth 3.1 points. Both MeZO seeds reach
+  30/32 by step 2k (seed 13) or 5k (seed 42) and never improve, so "first best-dev checkpoint"
+  selects an early model. This is why the "5k steps" ablation number equals the main number, and
+  why the last checkpoint is 1 point better than the selected one. The paper evaluates only every 10k steps,
+  so its selection is coarser and tends to pick later checkpoints.
+* **FT** reaches its best dev accuracy after 100–200 steps on 4 of 5 seeds. Seed 87 is the weak seed
+  for FT (88.8%): dev accuracy hits 30/32 already at step 200, where test is 88.8; later
+  checkpoints with the same dev score reach 91.5 on test. This is the same early-selection effect as for MeZO.
+
+![Figure 3. Left/middle: training loss. Right: |projected_grad|, the SPSA scalar.](../figures/fig3_loss_curves.png)
+
+The training loss tells the overfitting story. MeZO drives the loss on the 32 training sentences from 0.53 to
+0.002 while the **test loss rises from 0.25 (step 2k) to 0.33–0.37 (step 20k)**, yet test *accuracy* keeps
+improving slightly. The model becomes over-confident on the sentences it already gets right. The right
+panel shows the SPSA scalar shrinking by about 60× (from ≈15–20 to ≈0.25–0.3) as the loss flattens. Because the step
+size is η·|g|, **MeZO automatically takes smaller steps near a minimum** even with a constant learning rate.
+
+### 5.4 Prompt ablation (claim C2) and memory (claim C3)
+
+**Table 3.** MeZO at a budget of 10k forward passes (5k steps), seeds 13 and 42; paper Table 5.
+
+| | Ours | Paper |
+|---|---|---|
+| MeZO with prompt (`It was [MASK] .`, MLM head) | 91.1 ± 0.2 | 89.6 (1.2) |
+| MeZO without prompt (new `[CLS]` head) | **50.0 ± 1.3** [50.9, 49.1] | 51.9 (2.9) |
+
+![Figure 5. Prompt ablation: test accuracy during the first 5k MeZO steps.](../figures/fig5_prompt_ablation.png)
+
+Without the prompt, MeZO does not learn anything. Both no-prompt runs predict **one class for all 872
+sentences**: all positive for seed 13 (50.9% = 444/872), all negative for seed 42 (49.1%). Their P(positive) varies by
+less than 0.09 across the whole test set. The training loss only drifts from 0.71–0.72 (first 50 steps) to
+0.695–0.697 (last 500), close to ln 2 = 0.693, the loss of a uniform guess. This is claim C2 exactly. §6.2 explains why.
+
+**Table 4.** Peak GPU memory (GB, `torch.cuda.max_memory_allocated`), batch 1, 400 tokens
+(`results/memory/memory_profile.csv`, paper Fig. 3 protocol).
+
+| Model | Params | Inference | MeZO | FT (Adam, fp16 mixed precision) | FT / MeZO |
+|---|---|---|---|---|---|
+| OPT-125M | 125M | 0.45 | 0.45 | 2.36 | 5.2× |
+| OPT-350M | 331M | 0.85 | 0.85 | 6.19 | 7.3× |
+| RoBERTa-large | 355M | 0.75 | 0.77 | 3.88 | 5.1× |
+| OPT-1.3B | 1.3B | 2.74 | 2.74 | **out of memory (> 15 GB)** | > 5.5× |
+
+![Figure 6. Peak memory per method; hatched bar = out of memory on the 16 GB T4.](../figures/fig6_memory.png)
+
+MeZO's peak memory equals inference to within 0.02 GB for every model (claim C3). OPT-1.3B **cannot be
+fine-tuned with Adam on our GPU at all**, while MeZO needs 2.7 GB. Its fp32 weights, gradients and two
+Adam moments alone take 4 × 5.3 = 21 GB. The paper reports 27 GB for 1.3B FT and 4 GB for MeZO on an A100,
+consistent with this. In the actual training runs (different batch sizes) MeZO peaked at 2.0 GB with a batch
+of 32 sentences, and FT at 6.7 GB with a batch of 8.
+
+The price is compute. A MeZO step took 0.265 s (fp16 forward passes) against about 0.4 s for an FT step, but
+MeZO needed 20k steps. **20k MeZO steps = 83–88 min per seed against 7 min for a full FT run**, about 12×
+more GPU time to reach a slightly lower accuracy.
+
+### 5.5 Discrepancies with the paper, and what we did about them
+
+**Zero-shot: 83.6 vs 79.0.** Zero-shot involves no randomness and no training. Our 83.6 is *identical to
+the number LM-BFF reports* (Gao et al., 2021, Table 3, "prompt-based zero-shot", SST-2 = 83.6) for the
+same template, label words and test set. MeZO's prompts are taken from LM-BFF, so our implementation of the
+prompt, the tokenisation and the label-word scoring is confirmed by an independent published number. The
+paper's 79.0 must come from a different zero-shot evaluation (for example a different code path or
+template variant). We cannot tell which from the paper alone. Since zero-shot is also MeZO's step 0, a higher
+starting point could make our MeZO look slightly better, but the dynamics in Fig. 2 show MeZO adding +7.5
+points on top of it.
+
+**Linear probing: 84.1 vs 76.0.** This is the largest gap, so we treated it as a bug hunt (rubric B6).
+Reading the official code (`medium_models/src/linearhead_trainer.py`) showed two differences: it uses as
+feature the input of `lm_head.decoder` (the `<mask>` state *after* the LM head's dense → GELU → LayerNorm),
+and it fits `LogisticRegressionCV` (cross-validated regularisation) rather than a fixed C = 1. We wrote
+`lp_variants.py` to cross the two choices on all 5 seeds (`results/run1_kaggle_v1/lp_variants_local_cpu/`):
+
+**Table 5.** LP test accuracy, mean ± std over 5 seeds.
+
+| Feature \ classifier | LogReg C = 1 (ours) | LogRegCV (official) |
+|---|---|---|
+| raw `<mask>` hidden state (ours) | 84.1 ± 2.9 | 83.9 ± 3.1 |
+| `lm_head.decoder` input (official) | 83.7 ± 2.9 | 82.4 ± 5.4 |
+
+![Figure 8. LP variants vs the paper's LP.](../figures/fig8_lp_variants.png)
+
+None of the four variants comes near 76.0, so **the gap is not explained by either implementation
+difference**. The official recipe is the *least stable*. On seed 13, cross-validation on 32 sentences chose
+C ≈ 8 × 10⁻⁴ (almost no fit) and scored 74.1, which shows how a few unlucky seeds could pull a 5-seed mean
+down. We report the paper's LP number as *not reproduced* and note that it is the paper's weakest baseline.
+As a side result, our LP setting computed on a **CPU in fp32** gives exactly the same five numbers as on
+the T4 GPUs. The feature pipeline is deterministic across hardware.
+
+### 5.6 Run-to-run reproducibility
+
+<!-- RUN2 -->

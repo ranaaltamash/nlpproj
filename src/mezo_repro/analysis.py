@@ -377,6 +377,25 @@ def significance_tests(runs: pd.DataFrame, pairs=(("mezo", "ft"), ("mezo", "zero
     return pd.DataFrame(rows)
 
 
+def calibration_table(df: pd.DataFrame, n_bins=10) -> pd.DataFrame:
+    """How confident is each method, and how confident is it when it is wrong? ECE = expected
+    calibration error: |accuracy - mean confidence| averaged over 10 equal-width confidence bins
+    in [0.5, 1], weighted by the share of sentences in each bin."""
+    rows = []
+    methods = [c[5:] for c in df.columns if c.startswith("pred_")]
+    for k in methods:
+        p = df[f"ppos_{k}"].to_numpy()
+        conf = np.maximum(p, 1 - p)
+        corr = (df[f"pred_{k}"] == df["label"]).to_numpy()
+        b = np.clip(np.digitize(conf, np.linspace(0.5, 1, n_bins + 1)) - 1, 0, n_bins - 1)
+        ece = sum(abs(corr[b == i].mean() - conf[b == i].mean()) * (b == i).mean() for i in range(n_bins) if (b == i).any())
+        rows.append({"method": METHOD_LABEL[k], "accuracy": 100 * corr.mean(), "mean_confidence": conf.mean(),
+                     "median_confidence_of_errors": float(np.median(conf[~corr])) if (~corr).any() else np.nan,
+                     "errors": int((~corr).sum()), "errors_with_conf_gt_0.95": int(((conf > 0.95) & ~corr).sum()),
+                     "ECE": ece})
+    return pd.DataFrame(rows)
+
+
 def fig_lp_variants(lp_csv, path):
     plt = _plt()
     df = pd.read_csv(lp_csv)
@@ -423,6 +442,7 @@ def run_all(results_dir="results", fig_dir="figures", error_seed=42):
     err.to_csv(os.path.join(results_dir, f"error_analysis_predictions_seed{es}.csv"))
     sl = slice_accuracy(err)
     sl.to_csv(os.path.join(results_dir, f"error_analysis_slices_seed{es}.csv"), index=False)
+    calibration_table(err).to_csv(os.path.join(results_dir, f"calibration_seed{es}.csv"), index=False)
     significance_tests(runs).to_csv(os.path.join(results_dir, "significance_tests.csv"), index=False)
     lp_csv = os.path.join(results_dir, "lp_variants", "lp_variants.csv")
     if os.path.exists(lp_csv):
