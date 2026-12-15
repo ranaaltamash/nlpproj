@@ -150,6 +150,12 @@ classify(MY_SENTENCES)
 # a sentence the examiner types live:
 classify(["Type any sentence here and re-run this cell."])
 """),
+    code("""
+# keep a copy of the executed notebook in the outputs (Kaggle does not export it otherwise)
+import shutil, os
+if os.path.exists("/kaggle/working/__notebook__.ipynb"):
+    shutil.copy("/kaggle/working/__notebook__.ipynb", "/kaggle/working/executed_live_demo.ipynb")
+"""),
 ]
 
 nb = nbf.v4.new_notebook()
