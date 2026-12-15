@@ -1,0 +1,16 @@
+{
+ "id": "altamashmuhammad/mezo-live-demo",
+ "title": "MeZO Live Demo",
+ "code_file": "live_demo.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": [
+  "altamashmuhammad/mezo-reproduction-sst2"
+ ],
+ "model_sources": []
+}

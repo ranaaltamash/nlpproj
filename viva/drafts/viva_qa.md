@@ -19,7 +19,7 @@ E[ĝ] ≈ ∇L. The O(ε²) Taylor remainder is the only bias; it vanishes as ε
 **Q3. If it is unbiased, why is it slow?**
 Because its variance is enormous. Lemma 2 of the paper: E‖ĝ‖² = (d+n−1)/n ·
 ‖∇L‖², with d ≈ 3.55 × 10⁸ for RoBERTa-large. Each single estimate points
-almost orthogonally to the true gradient — we *measured* the cosine: ≈ 4.6×10⁻⁵,
+almost orthogonally to the true gradient — we *measured* the cosine: ≈ 4.7×10⁻⁵,
 matching the theoretical √(2/(πd)) ≈ 4.2×10⁻⁵. So each step makes a tiny amount
 of progress, and MeZO needs ~10–100× more steps than Adam.
 
@@ -33,8 +33,9 @@ by 355M. This is also why the prompt matters so much (Q7).
 Backprop must keep every layer's activations for the backward pass, plus
 gradients (1×params) and Adam's two moments (2×params). MeZO only runs forward
 passes in inference mode and regenerates z from a seed, so the extra memory is
-essentially zero: its footprint equals inference. Our Kaggle measurement:
-MeZO peak 1.72 GB vs FT 6.66 GB for RoBERTa-large at our batch sizes.
+essentially zero: its footprint equals inference. Our measurement at batch 1, 400 tokens:
+RoBERTa-large inference 0.75 GB, MeZO 0.77 GB, FT 3.88 GB; OPT-1.3B MeZO 2.7 GB while
+FT does not fit in 15 GB at all. In the real training runs: MeZO 2.0 GB with a batch of 32, FT 6.7 GB with a batch of 8.
 
 **Q6. What is the "seed trick"?**
 Storing z would cost as much memory as the model. Instead we store one integer
@@ -45,12 +46,12 @@ pairs: 20k steps are a few hundred KB instead of a 776 MB checkpoint.
 
 **Q7. Why is the prompt essential for MeZO?**
 With the prompt "<S> It was [MASK] ." and label words great/terrible, the
-pre-trained MLM head already solves the task (zero-shot 79% in the paper, 81.0%
-here [fill]). Fine-tuning only has to *sharpen* an existing solution — a low
+pre-trained MLM head already solves the task (zero-shot 79.0% in the paper, 83.6%
+here). Fine-tuning only has to *sharpen* an existing solution — a low
 effective-rank problem. Without the prompt we use a fresh randomly-initialised
 classification head on [CLS], which must be learned from scratch, and a
 random-direction optimiser cannot do that in a few thousand steps: the paper
-gets 51.9% (chance), we get [fill].
+gets 51.9% (chance), we get 50.0%. Both our runs predict a single class for all 872 sentences.
 
 **Q8. What is masked language modelling and how do we use it as a classifier?**
 RoBERTa was pre-trained to predict masked tokens. We place one <mask> token in
@@ -72,8 +73,8 @@ loss value at θ+εz and θ−εz; it never differentiates it.
 The finite-difference step. Too large → the Taylor approximation fails (bias);
 too small → the loss difference drowns in floating-point rounding. Our
 measurement (Fig. 7): in fp32 the relative error is minimal at ε ≈ 1e-5…1e-4, but
-in fp16 small ε collapses (relative error 2.2 at 1e-5) and 1e-3 — the paper's
-value — is the safe choice in half precision.
+in fp16 small ε collapses (median relative error 2.9 at 1e-5, i.e. pure rounding noise) and 1e-3, the paper's
+value, is the safe choice in half precision (0.25 in fp16 vs 0.29 in fp32).
 
 ### B. Design choices
 
@@ -159,7 +160,9 @@ MeZO's memory advantage really bites.
 
 **Q26. Do you expect the MeZO–FT gap to close with more steps?**
 Partly: the paper's 100k-step MeZO is 90.5 vs FT 91.9, so a ~1.4-point gap
-remains even at full budget. Our curve [fill: still rising / flat] at 20k.
+remains even at full budget. Our test curve is nearly flat after 5k steps but still creeping up
+(seed 42: 91.4 at 10k → 91.9 at 20k), and our last checkpoints (92.3 / 91.9) are already within 0.5 of FT
+on the same seeds. The limiting factor is less the step count than the 32-sentence dev set used for selection.
 
 ### E. Code and figures
 
@@ -195,8 +198,9 @@ rises much earlier. (b) cosine between n-SPSA estimate and the true gradient vs
 n: tiny (~1e-4) and growing like √n — the visual form of Lemma 2.
 
 **Q33. Interpret the confusion matrices.**
-Rows true, columns predicted. Zero-shot RoBERTa leans towards one label; FT and
-MeZO balance it out. [fill with numbers].
+Rows true, columns predicted. Zero-shot is biased towards "great": 118 of 428 negative
+reviews are called positive, but only 25 of 444 positives are called negative. MeZO cuts the first number to 47
+and FT to 36, so training mostly fixes the negative class (zero-shot 72.4% → MeZO 89.0% on negatives).
 
 **Q34. What did you change relative to the official code? (ownership)**
 Rewritten from scratch, ~1k lines, single-file modules: (1) explicit trajectory
@@ -211,3 +215,43 @@ whose step-0 dev accuracy was never beaten had no file → save at step 0.
 (2) transformers v5 renamed `torch_dtype` → `dtype`. (3) The first Kaggle account
 silently ran on CPU (no phone verification). (4) Kaggle does not export executed
 notebooks → copy `__notebook__.ipynb` at the end.
+
+### F. Results and their interpretation
+
+**Q36. Your zero-shot is 83.6 but the paper says 79.0. Is your prompt wrong?**
+No. Zero-shot involves no randomness, and 83.6 is *exactly* the number LM-BFF (Gao et al. 2021,
+Table 3) reports for this template and these label words, and MeZO takes its prompts from LM-BFF.
+So an independent published number confirms our template, tokenisation and label-word scoring. The
+MeZO paper's 79.0 must come from a different zero-shot evaluation; the paper does not say which.
+
+**Q37. Your linear probe is 8 points better than the paper's. Did you cheat?**
+I treated it as a bug hunt. The official code uses (a) a different feature, the input of
+`lm_head.decoder`, and (b) `LogisticRegressionCV`. `lp_variants.py` crosses both on 5 seeds. All four
+variants give 82–84%. The official recipe is the *least* stable, with one seed at 74.1 because
+cross-validation on 32 examples picks C ≈ 0.0008. So neither difference explains 76.0, and I report it as
+not reproduced. LP uses no test information: the classifier sees only the 32 training sentences.
+
+**Q38. Why does the "5k steps" row equal the main MeZO row?**
+Best-dev selection. The dev set has 32 sentences, and both seeds reach 30/32 by step 2k or 5k and never beat it.
+The tracker keeps the *first* maximum, so the selected checkpoint lies inside the first 5k steps either way.
+That is why I also show the last checkpoint (92.1 mean), clearly labelled as not a protocol number.
+
+**Q39. Is MeZO really worse than FT, or is it noise?**
+Paired exact McNemar test on the same 872 sentences: seed 13, 16 vs 26 discordant sentences, p = 0.16;
+seed 42, 24 vs 38, p = 0.10. Not significant. The paper's 1.4-point gap has the same direction. Bootstrap
+95% intervals are about ±1.9 points wide.
+
+**Q40. What surprised you most?**
+Calibration. FT is right more often, but 59 of its 65 errors are made with more than 95% confidence (ECE 0.073).
+MeZO's ECE is 0.048, and the zero-shot model 0.033. MeZO's tiny noisy steps seem to keep the model close to the
+calibrated pre-trained model. One seed only, so it is a hypothesis.
+
+**Q41. Show me an error and explain it.**
+*"it has all the excitement of eating oatmeal ."* Gold negative, MeZO P(positive) = 0.999, and FT and
+zero-shot are wrong too. "Excitement" is a positive word. The negativity comes from world knowledge that eating
+oatmeal is dull, i.e. sarcasm. Sixteen training examples cannot teach that.
+
+**Q42. Is your result reproducible?**
+Three levels. (1) Every run is seeded, and MeZO's trajectory replays bit-exactly (checksum identical).
+(2) The LP features computed on a CPU in fp32 gave exactly the same five accuracies as on the T4 GPUs.
+(3) The whole notebook was run twice on Kaggle (run 1 and the final run); §5.6 of the report compares the two.
