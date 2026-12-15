@@ -1,0 +1,73 @@
+{
+  "tag": "ft_seed21",
+  "method": "ft",
+  "prompt": true,
+  "seed": 21,
+  "k": 16,
+  "model": "roberta-large",
+  "test_acc": 0.9105504751205444,
+  "test_macro_f1": 0.9103802672147996,
+  "best_dev_acc": 0.90625,
+  "best_step": 100,
+  "precision": [
+    0.8630705394190872,
+    0.9692307692307692
+  ],
+  "recall": [
+    0.9719626168224299,
+    0.8513513513513513
+  ],
+  "f1": [
+    0.9142857142857143,
+    0.9064748201438849
+  ],
+  "confusion_matrix": [
+    [
+      416,
+      12
+    ],
+    [
+      66,
+      378
+    ]
+  ],
+  "n_train": 32,
+  "n_dev": 32,
+  "n_test": 872,
+  "leakage": {
+    "train&dev": 0,
+    "train&test": 0,
+    "dev&test": 0
+  },
+  "trainable_params": 355412057,
+  "param_checksums": null,
+  "train_time_s": 395.27160382270813,
+  "wall_time_s": 409.46838331222534,
+  "peak_gpu_mem_gb": 6.658346652984619,
+  "config": {
+    "method": "ft",
+    "model": "roberta-large",
+    "seed": 21,
+    "k": 16,
+    "no_prompt": false,
+    "steps": 1000,
+    "lr": 1e-05,
+    "eps": 0.001,
+    "bs": 8,
+    "wd": 0.0,
+    "eval_every": 100,
+    "log_every": 500,
+    "max_len": 128,
+    "amp": false,
+    "eval_amp": false,
+    "max_test": 0,
+    "save_best": false,
+    "out_dir": "results/runs",
+    "tag": null
+  },
+  "env": {
+    "torch": "2.11.0+cu130",
+    "python": "3.13.16",
+    "gpu": "Tesla T4"
+  }
+}

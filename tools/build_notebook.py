@@ -200,9 +200,9 @@ Two details that matter:
 """))
     cells.append(writefile("train.py"))
     cells.append(md("""
-### 1.5 `run.py` (one experiment → `results/runs/<tag>/`), `memory.py` (paper Fig. 3), `zo_analysis.py` (own extension), `analysis.py` (tables/figures), `demo.py` (inference)
+### 1.5 `run.py` (one experiment → `results/runs/<tag>/`), `memory.py` (paper Fig. 3), `zo_analysis.py` (own extension), `analysis.py` (tables/figures), `demo.py` (inference), `lp_variants.py` (debugging the LP gap)
 """))
-    for m in ("run.py", "memory.py", "zo_analysis.py", "analysis.py", "demo.py"):
+    for m in ("run.py", "memory.py", "zo_analysis.py", "analysis.py", "demo.py", "lp_variants.py"):
         cells.append(writefile(m))
     cells.append(code("""
 sys.path.insert(0, os.path.join(WORK, "src"))
@@ -307,6 +307,7 @@ def ft_cmd(seed, save=False):
 mem_models = ["facebook/opt-125m"] if SMOKE else ["facebook/opt-125m", "facebook/opt-350m", "roberta-large", "facebook/opt-1.3b"]
 mem_cmd = [PY, "-c", "from mezo_repro.memory import profile_all; profile_all(%r, ['inference','mezo','ft'])" % (mem_models,)]
 zo_cmd  = [PY, "-m", "mezo_repro.zo_analysis", "--n-dirs", "3" if SMOKE else "16", "--seed", "13"]
+lpv_cmd = [PY, "-m", "mezo_repro.lp_variants"] + (["--seeds", "13"] if SMOKE else [])
 
 s0, s1 = SEEDS_MAIN
 QUEUES = {
@@ -319,7 +320,7 @@ QUEUES = {
       (f"mezo_seed{s1}", mezo_cmd(s1, MEZO["steps"], MEZO["eval_every"], save=True)),
       (f"mezo-noprompt_seed{s1}", mezo_cmd(s1, ABL["steps"], ABL["eval_every"], prompt=False)),
       (f"zeroshot_seed{s1}", run_cmd("zeroshot", s1)), (f"lp_seed{s1}", run_cmd("lp", s1)), (f"ft_seed{s1}", ft_cmd(s1, save=True))]
-     + [(f"ft_seed{s}", ft_cmd(s)) for s in SEEDS_EXTRA[2:]],
+     + [(f"ft_seed{s}", ft_cmd(s)) for s in SEEDS_EXTRA[2:]] + [("lp_variants", lpv_cmd)],
 }
 if SMOKE:       # timing probe: the same MeZO run with fp16 autocast, written outside results/runs
     QUEUES[0].append(("timing_mezo_amp", mezo_cmd(s0, MEZO["steps"], MEZO["eval_every"]) + ["--amp", "--out-dir", "results/timing"]))
@@ -335,7 +336,8 @@ ENV = dict(os.environ, PYTHONPATH=os.path.join(WORK, "src"), TOKENIZERS_PARALLEL
 
 def done_marker(name):
     return {"zo_analysis": "results/zo_analysis/summary.json",
-            "memory_profile": "results/memory/memory_profile.csv"}.get(name, f"results/runs/{name}/metrics.json")
+            "memory_profile": "results/memory/memory_profile.csv",
+            "lp_variants": "results/lp_variants/lp_variants.csv"}.get(name, f"results/runs/{name}/metrics.json")
 
 def worker(gpu, jobs):
     for name, cmd in jobs:
@@ -397,6 +399,17 @@ main.to_csv("results/summary_table_main_seeds.csv", index=False)
 show = lambda d: display(d.drop(columns=["key"]).round(2))
 show(main)
 """))
+    cells.append(md("""
+**Reading the table.**
+* *Zero-shot* involves no training, so it is identical for every data seed. Our 83.6 is exactly the
+  number LM-BFF (Gao et al., 2021, Table 3) reports for this template and these label words. The MeZO
+  paper's 79.0 comes from a different zero-shot evaluation, not from a bug on either side (see report §5).
+* *MeZO, last checkpoint* is the test accuracy after the final step, with no selection. It is not a
+  protocol number. It is shown because the 32-sentence dev set saturates early (30/32), so best-dev
+  selection with "first maximum wins" picks an early checkpoint.
+* *No prompt* stays at the majority-class rate (50.9% = 444/872 positives, or 49.1% when the head
+  predicts the other class). The randomly initialised `[CLS]` head never leaves its starting point.
+"""))
     cells.append(md("**All seeds that were run** (FT and LP also have the 3 extra paper seeds):"))
     cells.append(code("""
 show(summ)
@@ -414,6 +427,30 @@ for f in sorted(os.listdir("figures")):
 mem = pd.read_csv("results/memory/memory_profile.csv")
 display(mem[[c for c in ["model", "method", "status", "n_params_M", "weights_gb", "peak_allocated_gb", "peak_reserved_gb"] if c in mem]].round(2))
 print(json.dumps(json.load(open("results/zo_analysis/summary.json")), indent=1))
+"""))
+    cells.append(md("""
+### Are the gaps real? Paired significance tests
+
+All methods are scored on the **same** 872 sentences, so the right test is paired: the exact
+**McNemar test** looks only at sentences where exactly one of the two methods is right, and asks
+whether those split 50/50. The 95% intervals come from a bootstrap over test sentences. They
+capture test-set sampling noise only, not the (larger) variation between k-shot data seeds.
+"""))
+    cells.append(code("""
+display(pd.read_csv("results/significance_tests.csv").round(4))
+"""))
+    cells.append(md("""
+### Debugging a discrepancy: why is our linear probe stronger than the paper's?
+
+Our LP baseline is well above the paper's 76.0. The official code differs from ours in two places:
+the **feature** (input of `lm_head.decoder`, i.e. after the LM head's dense→GELU→LayerNorm, vs our
+raw `<mask>` hidden state) and the **classifier** (`LogisticRegressionCV` vs a fixed C=1).
+`lp_variants.py` crosses both choices on the same 5 seeds.
+"""))
+    cells.append(code("""
+lpv = pd.read_csv("results/lp_variants/lp_variants.csv")
+display(lpv.pivot_table(index="seed", columns=["feature", "classifier"], values="test_acc").mul(100).round(1))
+display(pd.read_csv("results/lp_variants/lp_variants_summary.csv"))
 """))
 
     # ------------------------------------------------------------------ 6. error analysis

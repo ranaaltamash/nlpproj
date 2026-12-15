@@ -20,10 +20,12 @@ PAPER = {
     "mezo": (90.5, 1.2),
     "mezo@5k (prompt)": (89.6, 1.2),
     "mezo-noprompt@5k": (51.9, 2.9),
+    "mezo-last": (90.5, 1.2),   # the paper reports best-dev only; same reference number
 }
 METHOD_LABEL = {"zeroshot": "Zero-shot (prompt)", "lp": "Linear probing", "ft": "FT (backprop + Adam)",
                 "mezo": "MeZO (forward only)", "mezo@5k (prompt)": "MeZO, prompt, 5k steps",
-                "mezo-noprompt@5k": "MeZO, no prompt, 5k steps"}
+                "mezo-noprompt@5k": "MeZO, no prompt, 5k steps",
+                "mezo-last": "MeZO, last checkpoint (no selection)"}
 COLORS = {"paper": "#9aa5b1", "zeroshot": "#6c757d", "lp": "#b07aa1", "ft": "#4e79a7", "mezo": "#e15759",
           "mezo-noprompt": "#f28e2b"}
 
@@ -70,6 +72,10 @@ def summary_table(runs: pd.DataFrame, budget=5000) -> pd.DataFrame:
     if len(sub):
         vals = [prompt_at_budget(d, budget)[0] for d in sub.dir]
         add("mezo@5k (prompt)", list(_pct(np.array(vals))), list(sub.seed), "first 5k steps of the main run")
+        last = [float(pd.read_csv(os.path.join(d, "curve.csv")).test_acc.iloc[-1]) for d in sub.dir]
+        steps = int(pd.read_csv(os.path.join(sub.dir.iloc[0], "curve.csv")).step.iloc[-1])
+        add("mezo-last", list(_pct(np.array(last))), list(sub.seed),
+            f"test acc at step {steps}; not a protocol number (no dev selection)")
     sub = runs[(runs.method == "mezo") & (~runs.prompt)].sort_values("seed")
     if len(sub):
         add("mezo-noprompt@5k", list(_pct(sub.test_acc)), list(sub.seed))
@@ -88,6 +94,12 @@ def _plt():
     plt.rcParams.update({"figure.dpi": 120, "savefig.dpi": 160, "axes.spines.top": False,
                          "axes.spines.right": False, "axes.grid": True, "grid.alpha": 0.3, "font.size": 10})
     return plt
+
+
+def _kfmt():
+    from matplotlib.ticker import FuncFormatter
+
+    return FuncFormatter(lambda v, _: f"{v / 1000:g}k" if abs(v) >= 1000 else f"{v:g}")
 
 
 def fig_main_comparison(summary: pd.DataFrame, runs: pd.DataFrame, path):
@@ -120,21 +132,30 @@ def fig_main_comparison(summary: pd.DataFrame, runs: pd.DataFrame, path):
 
 def fig_learning_curves(runs: pd.DataFrame, path):
     plt = _plt()
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+    from matplotlib.lines import Line2D
+
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.6))
     for ax, method in zip(axes, ("mezo", "ft")):
         sub = runs[(runs.method == method) & (runs.prompt)].sort_values("seed")
+        seed_handles = []
         for j, (_, r) in enumerate(sub.iterrows()):
             c = pd.read_csv(os.path.join(r["dir"], "curve.csv"))
             col = ("#4e79a7", "#e15759", "#59a14f", "#f28e2b", "#b07aa1")[j % 5]
-            ax.plot(c.step, _pct(c.test_acc), "-o", ms=3, color=col, label=f"test (872), seed {r['seed']}")
-            ax.plot(c.step, _pct(c.dev_acc), "--", color=col, alpha=0.55, label=f"dev (32, k-shot), seed {r['seed']}")
+            ax.plot(c.step, _pct(c.test_acc), "-o", ms=3, color=col)
+            ax.plot(c.step, _pct(c.dev_acc), "--", color=col, alpha=0.55)
             ax.axvline(r["best_step"], color=col, lw=0.8, ls=":")
-        ax.axhline(PAPER[method][0], color="k", lw=1, ls="-.", label=f"paper {PAPER[method][0]}")
-        ax.axhline(PAPER["zeroshot"][0], color="gray", lw=1, ls=":", label="paper zero-shot 79.0")
+            seed_handles.append(Line2D([], [], color=col, lw=2, label=f"seed {r['seed']}"))
+        ax.axhline(PAPER[method][0], color="k", lw=1, ls="-.")
+        ax.axhline(PAPER["zeroshot"][0], color="gray", lw=1, ls=":")
+        style_handles = [Line2D([], [], color="k", marker="o", ms=3, label="test (872 sentences)"),
+                         Line2D([], [], color="k", ls="--", alpha=0.6, label="dev (32 k-shot sentences)"),
+                         Line2D([], [], color="k", ls="-.", lw=1, label=f"paper {PAPER[method][0]}"),
+                         Line2D([], [], color="gray", ls=":", lw=1, label="paper zero-shot 79.0")]
         ax.set_xlabel("training step" + ("  (1 step = 2 forward passes)" if method == "mezo" else "  (1 step = fwd + bwd)"))
         ax.set_ylabel("accuracy (%)")
+        ax.set_ylim(60, 100)
         ax.set_title(METHOD_LABEL[method])
-        ax.legend(fontsize=7)
+        ax.legend(handles=seed_handles + style_handles, fontsize=7, loc="lower right", ncol=2)
     fig.suptitle("Learning curves: accuracy vs training steps (dotted verticals = best-dev checkpoint)")
     fig.tight_layout()
     fig.savefig(path)
@@ -151,6 +172,7 @@ def fig_loss_curves(runs: pd.DataFrame, path, window=200):
             w = window if method == "mezo" else 20
             ax.plot(h.step, h.loss.rolling(w, min_periods=1).mean(), label=f"seed {r['seed']}")
         ax.set_xlabel("step")
+        ax.xaxis.set_major_formatter(_kfmt())
         ax.set_ylabel(f"training CE loss (rolling mean, {window if method == 'mezo' else 20} steps)")
         ax.set_title(f"{METHOD_LABEL[method]}: training loss")
         ax.legend(fontsize=8)
@@ -160,6 +182,7 @@ def fig_loss_curves(runs: pd.DataFrame, path, window=200):
         h = pd.read_csv(os.path.join(r["dir"], "history.csv"))
         ax.plot(h.step, h.projected_grad.abs().rolling(window, min_periods=1).mean(), label=f"seed {r['seed']}")
     ax.set_xlabel("step")
+    ax.xaxis.set_major_formatter(_kfmt())
     ax.set_ylabel(f"|projected_grad| (rolling mean, {window})")
     ax.set_title("MeZO: size of the SPSA scalar per step")
     ax.legend(fontsize=8)
@@ -317,6 +340,66 @@ def slice_accuracy(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+# ----------------------------------------------------------------------------------------------
+# Is a gap real? Paired tests on the same 872 test sentences
+# ----------------------------------------------------------------------------------------------
+def _bootstrap_ci(correct: np.ndarray, n_boot=10_000, seed=0):
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(correct), size=(n_boot, len(correct)))
+    accs = correct[idx].mean(1)
+    return 100 * np.quantile(accs, 0.025), 100 * np.quantile(accs, 0.975)
+
+
+def significance_tests(runs: pd.DataFrame, pairs=(("mezo", "ft"), ("mezo", "zeroshot"), ("mezo", "lp"))):
+    """For every data seed where both methods were run: accuracy with a 95% bootstrap CI, and an
+    exact McNemar test on the discordant sentences (one method right, the other wrong). McNemar is
+    the right test here because both methods are scored on the *same* sentences (paired data)."""
+    from scipy.stats import binomtest
+
+    rows = []
+    for a, b in pairs:
+        seeds = sorted(set(runs[(runs.method == a) & runs.prompt].seed) & set(runs[(runs.method == b) & runs.prompt].seed))
+        for seed in seeds:
+            P = {}
+            for k in (a, b):
+                d = runs[(runs.method == k) & runs.prompt & (runs.seed == seed)].iloc[0]["dir"]
+                p = pd.read_csv(os.path.join(d, "test_predictions.csv")).set_index("idx").sort_index()
+                P[k] = (p["pred"] == p["label"]).to_numpy()
+            ca, cb = P[a], P[b]
+            only_a, only_b = int((ca & ~cb).sum()), int((~ca & cb).sum())
+            pval = binomtest(only_a, only_a + only_b, 0.5).pvalue if only_a + only_b else 1.0
+            lo_a, hi_a = _bootstrap_ci(ca.astype(float))
+            lo_b, hi_b = _bootstrap_ci(cb.astype(float))
+            rows.append({"A": METHOD_LABEL[a], "B": METHOD_LABEL[b], "seed": seed,
+                         "acc_A": 100 * ca.mean(), "ci95_A": f"[{lo_a:.1f}, {hi_a:.1f}]",
+                         "acc_B": 100 * cb.mean(), "ci95_B": f"[{lo_b:.1f}, {hi_b:.1f}]",
+                         "A_right_B_wrong": only_a, "B_right_A_wrong": only_b, "mcnemar_exact_p": pval})
+    return pd.DataFrame(rows)
+
+
+def fig_lp_variants(lp_csv, path):
+    plt = _plt()
+    df = pd.read_csv(lp_csv)
+    g = df.groupby(["feature", "classifier"]).test_acc
+    m, s = _pct(g.mean()), _pct(g.std())
+    labels = [f"{f}\n+ {c}" for f, c in m.index]
+    fig, ax = plt.subplots(figsize=(8, 3.6))
+    y = np.arange(len(m))
+    ax.barh(y, m.values, xerr=s.values, color=COLORS["lp"], capsize=3)
+    for yi, v in zip(y, m.values):
+        ax.text(v + 1.2, yi, f"{v:.1f}", va="center", fontsize=9)
+    ax.axvline(PAPER["lp"][0], color="k", ls="-.", lw=1, label=f"paper LP {PAPER['lp'][0]}")
+    ax.axvline(50, color="gray", ls=":", lw=1, label="chance")
+    ax.set_yticks(y, labels, fontsize=8)
+    ax.set_xlim(40, 100)
+    ax.set_xlabel("test accuracy (%), mean +- std over 5 data seeds")
+    ax.set_title("Linear probing: do implementation choices explain the gap to the paper?")
+    ax.legend(fontsize=8, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
 def run_all(results_dir="results", fig_dir="figures", error_seed=42):
     os.makedirs(fig_dir, exist_ok=True)
     runs = load_runs(results_dir)
@@ -340,6 +423,10 @@ def run_all(results_dir="results", fig_dir="figures", error_seed=42):
     err.to_csv(os.path.join(results_dir, f"error_analysis_predictions_seed{es}.csv"))
     sl = slice_accuracy(err)
     sl.to_csv(os.path.join(results_dir, f"error_analysis_slices_seed{es}.csv"), index=False)
+    significance_tests(runs).to_csv(os.path.join(results_dir, "significance_tests.csv"), index=False)
+    lp_csv = os.path.join(results_dir, "lp_variants", "lp_variants.csv")
+    if os.path.exists(lp_csv):
+        fig_lp_variants(lp_csv, os.path.join(fig_dir, "fig8_lp_variants.png"))
     return runs, summ, err, sl
 
 
