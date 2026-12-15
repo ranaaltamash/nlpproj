@@ -1,7 +1,7 @@
 ## 1. Introduction and motivation
 
 Fine-tuning a pre-trained language model is the default way to adapt it to a
-new task, but the memory it needs grows much faster than the model. Backpropagation
+new task, but it needs several times the memory of running the model. Backpropagation
 has to keep every intermediate activation for the backward pass; it then stores a
 gradient for every parameter, and Adam keeps two more running averages per
 parameter. For a model with *d* parameters the training state is roughly 4*d*
