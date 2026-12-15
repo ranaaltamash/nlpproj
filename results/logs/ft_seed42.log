@@ -1,0 +1,14 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[data] train 32 dev 32 test 872 leakage {'train&dev': 0, 'train&test': 0, 'dev&test': 0} label_word_ids [6587, 372]
+[model] roberta-large prompt=True trainable params 355.4M device cuda
+[FT] step   100 loss 0.0000 dev 0.9375 test 0.9255  *best*  (43s)
+[FT] step   200 loss 0.0000 dev 0.9375 test 0.9255  (88s)
+[FT] step   300 loss 0.0000 dev 0.9375 test 0.9266  (134s)
+[FT] step   400 loss 0.0000 dev 0.9375 test 0.9266  (179s)
+[FT] step   500 loss 0.0000 dev 0.9375 test 0.9266  (224s)
+[FT] step   600 loss 0.0000 dev 0.9375 test 0.9266  (270s)
+[FT] step   700 loss 0.0000 dev 0.9375 test 0.9266  (315s)
+[FT] step   800 loss 0.0000 dev 0.9375 test 0.9266  (360s)
+[FT] step   900 loss 0.0000 dev 0.9375 test 0.9266  (405s)
+[FT] step  1000 loss 0.0000 dev 0.9375 test 0.9266  (450s)
+[done] ft_seed42: test acc 0.9255 (best dev 0.9375 @ step 100) wall 466s peak mem 6.665829181671143

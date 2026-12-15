@@ -1,0 +1,8 @@
+method,key,n_seeds,seeds,ours_mean,ours_std,ours_per_seed,paper_mean,paper_std,delta,note
+Zero-shot (prompt),zeroshot,2,"13,42",83.600914478302,0.0,"83.6, 83.6",79.0,,4.600914478302002,
+Linear probing,lp,2,"13,42",81.53669724770643,2.594887270409351,"83.4, 79.7",76.0,2.8,5.536697247706428,
+FT (backprop + Adam),ft,2,"13,42",92.48853325843811,0.08109053653496012,"92.4, 92.5",91.9,1.8,0.5885332584381047,
+MeZO (forward only),mezo,2,"13,42",91.11238718032837,0.24327160960488034,"91.3, 90.9",90.5,1.2,0.6123871803283691,
+"MeZO, prompt, 5k steps",mezo@5k (prompt),2,"13,42",91.11238718032838,0.24327160960488034,"91.3, 90.9",89.6,1.2,1.512387180328389,first 5k steps of the main run
+"MeZO, last checkpoint (no selection)",mezo-last,2,"13,42",92.08715558052062,0.3243621461398405,"92.3, 91.9",90.5,1.2,1.5871555805206157,test acc at step 20000; not a protocol number (no dev selection)
+"MeZO, no prompt, 5k steps",mezo-noprompt@5k,2,"13,42",49.99999850988388,1.2974422625320852,"50.9, 49.1",51.9,2.9,-1.900001490116118,

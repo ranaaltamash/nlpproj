@@ -117,7 +117,7 @@ points on top of it.
 Reading the official code (`medium_models/src/linearhead_trainer.py`) showed two differences: it uses as
 feature the input of `lm_head.decoder` (the `<mask>` state *after* the LM head's dense → GELU → LayerNorm),
 and it fits `LogisticRegressionCV` (cross-validated regularisation) rather than a fixed C = 1. We wrote
-`lp_variants.py` to cross the two choices on all 5 seeds (`results/run1_kaggle_v1/lp_variants_local_cpu/`):
+`lp_variants.py` to cross the two choices on all 5 seeds (GPU, final run: `results/lp_variants/`; a CPU re-run is in `results/run1_kaggle_v1/lp_variants_local_cpu/`):
 
 **Table 5.** LP test accuracy, mean ± std over 5 seeds.
 
@@ -130,11 +130,34 @@ and it fits `LogisticRegressionCV` (cross-validated regularisation) rather than 
 
 None of the four variants comes near 76.0, so **the gap is not explained by either implementation
 difference**. The official recipe is the *least stable*. On seed 13, cross-validation on 32 sentences chose
-C ≈ 8 × 10⁻⁴ (almost no fit) and scored 74.1, which shows how a few unlucky seeds could pull a 5-seed mean
+C ≈ 8 × 10⁻⁴ (almost no fit) and scored 74.0 (74.1 on CPU), which shows how a few unlucky seeds could pull a 5-seed mean
 down. We report the paper's LP number as *not reproduced* and note that it is the paper's weakest baseline.
 As a side result, our LP setting computed on a **CPU in fp32** gives exactly the same five numbers as on
 the T4 GPUs. The feature pipeline is deterministic across hardware.
 
 ### 5.6 Run-to-run reproducibility
 
-<!-- RUN2 -->
+The whole notebook was run twice on Kaggle, from a fresh session each time (run 1 = kernel v1,
+kept in `results/run1_kaggle_v1/`; the final run = kernel v2, in `results/`). Each took about 2.3 h on 2 × T4.
+Before any conclusion we compared the two runs file by file:
+
+**Table 6.** What changed between two full runs with the same seeds.
+
+| Output | Run 1 vs final run |
+|---|---|
+| Test predictions (all 16 runs, 872 sentences each) | byte-identical |
+| Dev curves and train-loss histories (FT, MeZO) | identical; only the wall-clock column differs |
+| MeZO trajectories (20,000 seeds + projected gradients) | identical (`np.array_equal`) |
+| Summary table, significance tests | identical to every digit |
+| LP variants with `LogisticRegressionCV`, final GPU run vs local CPU run | within 0.2 points |
+
+So every number in this report is **exactly reproducible** with the seeds given, not just "close". That is
+less obvious than it sounds for MeZO: its noise *z* is re-generated from a seed at every step, and any change
+in random-number consumption (e.g. a dropout layer left on) would change the whole trajectory. The identity
+of the stored projected gradients confirms that the seed-replay design works as the paper claims. Note what
+this does *not* show: the variation that matters scientifically is **across seeds** (k-shot samples), and
+that spread (±1.7 for FT) is much larger than any run-to-run noise (zero). The only hardware-dependent part was
+the cross-validated LP study: features computed on CPU and on GPU differ in the last bits, which is enough
+for `LogisticRegressionCV` to pick a different C on one seed (seed 21) and to move four other cells by
+≤ 0.2 points. Accuracies with a fixed C = 1 are identical on both.
+

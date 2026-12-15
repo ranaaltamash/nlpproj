@@ -405,15 +405,15 @@ def fig_lp_variants(lp_csv, path):
     fig, ax = plt.subplots(figsize=(8, 3.6))
     y = np.arange(len(m))
     ax.barh(y, m.values, xerr=s.values, color=COLORS["lp"], capsize=3)
-    for yi, v in zip(y, m.values):
-        ax.text(v + 1.2, yi, f"{v:.1f}", va="center", fontsize=9)
+    for yi, v, sd in zip(y, m.values, s.values):
+        ax.text(v + sd + 1.0, yi, f"{v:.1f} ± {sd:.1f}", va="center", fontsize=9)
     ax.axvline(PAPER["lp"][0], color="k", ls="-.", lw=1, label=f"paper LP {PAPER['lp'][0]}")
     ax.axvline(50, color="gray", ls=":", lw=1, label="chance")
     ax.set_yticks(y, labels, fontsize=8)
     ax.set_xlim(40, 100)
     ax.set_xlabel("test accuracy (%), mean +- std over 5 data seeds")
     ax.set_title("Linear probing: do implementation choices explain the gap to the paper?")
-    ax.legend(fontsize=8, loc="lower right")
+    ax.legend(fontsize=8, loc="lower left", framealpha=0.95)
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)

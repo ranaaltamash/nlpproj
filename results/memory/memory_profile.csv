@@ -1,0 +1,14 @@
+model,method,seq_len,bs,n_params_M,weights_gb,peak_allocated_gb,peak_reserved_gb,status,error_tail
+facebook/opt-125m,inference,400,1.0,125.239296,0.23973464965820312,0.45084333419799805,0.482421875,ok,
+facebook/opt-125m,mezo,400,1.0,125.239296,0.23973464965820312,0.45084333419799805,0.49609375,ok,
+facebook/opt-125m,ft,400,1.0,125.239296,0.4677438735961914,2.3567724227905273,2.556640625,ok,
+facebook/opt-350m,inference,400,1.0,331.196416,0.617793083190918,0.8509888648986816,0.8828125,ok,
+facebook/opt-350m,mezo,400,1.0,331.196416,0.617793083190918,0.8509888648986816,0.892578125,ok,
+facebook/opt-350m,ft,400,1.0,331.196416,1.233809471130371,6.190667152404785,6.654296875,ok,
+roberta-large,inference,400,1.0,355.412057,0.6628251075744629,0.7474017143249512,0.76953125,ok,
+roberta-large,mezo,400,1.0,355.412057,0.6628251075744629,0.767611026763916,0.8671875,ok,
+roberta-large,ft,400,1.0,355.412057,1.324028491973877,3.884979724884033,4.126953125,ok,
+facebook/opt-1.3b,inference,400,1.0,1315.75808,2.4507970809936523,2.7422661781311035,2.865234375,ok,
+facebook/opt-1.3b,mezo,400,1.0,1315.75808,2.4507970809936523,2.7422661781311035,2.8671875,ok,
+facebook/opt-1.3b,ft,400,,,,,,OOM,"rch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+"

@@ -1,0 +1,873 @@
+idx,sentence,label,pred_zeroshot,ppos_zeroshot,pred_lp,ppos_lp,pred_ft,ppos_ft,pred_mezo,ppos_mezo,n_words,negation,contrast
+0,it 's a charming and often affecting journey .,1,1,0.93618613,1,0.6927711213641106,1,1.0,1,0.9992924,9,False,False
+1,unflinchingly bleak and desperate,0,0,0.1039659,1,0.5544227279645073,0,5.881681e-07,0,0.030702354,4,False,False
+2,allows us to hope that nolan is poised to embark a major career as a commercial yet inventive filmmaker .,1,1,0.8995385,1,0.6354003935074953,1,1.0,1,0.9988054,20,False,True
+3,"the acting , costumes , music , cinematography and sound are all astounding given the production 's austere locales .",1,1,0.9740569,1,0.8109934368429226,1,1.0,1,0.9993268,20,False,False
+4,"it 's slow -- very , very slow .",0,0,0.38150397,1,0.744137594964534,0,7.0477113e-06,0,0.044741806,9,False,False
+5,"although laced with humor and a few fanciful touches , the film is a refreshingly serious look at young women .",1,1,0.8898198,0,0.4451124447223165,1,1.0,1,0.98826957,21,False,True
+6,a sometimes tedious film .,0,1,0.6791812,1,0.7766879470441441,0,7.366738e-05,0,0.29933956,5,False,False
+7,or doing last year 's taxes with your ex-wife .,0,1,0.5168355,1,0.5784344078064821,0,1.8391617e-08,0,0.022820152,10,False,False
+8,you do n't have to know about music to appreciate the film 's easygoing blend of comedy and romance .,1,1,0.9994746,1,0.7179570712169494,1,1.0,1,0.99998605,20,True,False
+9,"in exactly 89 minutes , most of which passed as slowly as if i 'd been sitting naked on an igloo , formula 51 sank from quirky to jerky to utter turkey .",0,0,0.11596502,0,0.2606936738015166,0,1.0879232e-07,0,0.004272206,33,False,False
+10,the mesmerizing performances of the leads keep the film grounded and keep the audience riveted .,1,1,0.9951395,1,0.8046411439555706,1,1.0,1,0.999915,16,False,False
+11,"it takes a strange kind of laziness to waste the talents of robert forster , anne meara , eugene levy , and reginald veljohnson all in the same movie .",0,0,0.044210717,0,0.0339407728575264,0,3.8877765e-08,0,0.0008086995,30,False,False
+12,... the film suffers from a lack of humor ( something needed to balance out the violence ) ...,0,0,0.11840302,0,0.1488469237544339,0,3.461925e-08,0,0.00084094825,19,False,False
+13,"we root for ( clara and paul ) , even like them , though perhaps it 's an emotion closer to pity .",1,0,0.32177046,0,0.3962963238856193,1,0.9889921,0,0.19258918,23,False,True
+14,even horror fans will most likely not find what they 're seeking with trouble every day ; the movie lacks both thrills and humor .,0,0,0.36128795,0,0.3915826169809225,0,1.3212966e-06,0,0.0123833185,25,True,False
+15,"a gorgeous , high-spirited musical from india that exquisitely blends music , dance , song , and high drama .",1,1,0.9957741,1,0.8853929010129233,1,1.0,1,0.9999527,20,False,False
+16,the emotions are raw and will strike a nerve with anyone who 's ever had family trauma .,1,0,0.2905757,0,0.3644854368571488,1,0.9999937,1,0.655802,18,False,False
+17,"audrey tatou has a knack for picking roles that magnify her outrageous charm , and in this literate french comedy , she 's as morning-glory exuberant as she was in amélie .",1,1,0.99856997,1,0.5171932350447584,1,1.0,1,0.9999535,32,False,False
+18,... the movie is just a plain old monster .,0,0,0.111603774,0,0.0566433978686418,0,4.128423e-09,0,0.00096880266,10,False,False
+19,"in its best moments , resembles a bad high school production of grease , without benefit of song .",0,0,0.1069869,0,0.3959199799994556,0,7.089548e-08,0,0.00042763,19,True,False
+20,"pumpkin takes an admirable look at the hypocrisy of political correctness , but it does so with such an uneven tone that you never know when humor ends and tragedy begins .",0,0,0.20687841,0,0.033826669237334,0,1.2614687e-08,0,0.00074099476,32,True,True
+21,the iditarod lasts for days - this just felt like it did .,0,1,0.96055305,1,0.7363511289178021,1,1.0,1,0.9995378,13,False,False
+22,holden caulfield did it better .,0,1,0.6139348,0,0.4371773019317336,1,1.0,1,0.9411865,6,False,False
+23,"a delectable and intriguing thriller filled with surprises , read my lips is an original .",1,1,0.954289,1,0.8213529015418222,1,1.0,1,0.99907,16,False,False
+24,seldom has a movie so closely matched the spirit of a man and his work .,1,1,0.94017994,1,0.6319143762120703,1,1.0,1,0.9985942,16,False,False
+25,"nicks , seemingly uncertain what 's going to make people laugh , runs the gamut from stale parody to raunchy sex gags to formula romantic comedy .",0,0,0.32713148,0,0.0305662338563699,0,4.26505e-09,0,0.00058598665,27,False,False
+26,"the action switches between past and present , but the material link is too tenuous to anchor the emotional connections that purport to span a 125-year divide .",0,0,0.30622548,0,0.2932944002331522,0,1.961476e-06,0,0.00838705,28,False,True
+27,it 's an offbeat treat that pokes fun at the democratic exercise while also examining its significance for those who take part .,1,1,0.973009,1,0.7199339167337159,1,1.0,1,0.999556,23,False,True
+28,"it 's a cookie-cutter movie , a cut-and-paste job .",0,0,0.14963377,0,0.0763711781541144,0,5.913448e-08,0,0.0012599545,10,False,False
+29,i had to look away - this was god awful .,0,0,0.015172852,0,0.1806639108641603,0,6.197547e-08,0,0.00054670253,11,False,False
+30,"thanks to scott 's charismatic roger and eisenberg 's sweet nephew , roger dodger is one of the most compelling variations on in the company of men .",1,1,0.9477293,0,0.493787354182495,1,1.0,1,0.9976046,28,False,False
+31,"... designed to provide a mix of smiles and tears , `` crossroads '' instead provokes a handful of unintentional howlers and numerous yawns .",0,0,0.13322392,0,0.0413902545910751,0,7.6692235e-09,0,0.00046981548,25,False,False
+32,"a gorgeous , witty , seductive movie .",1,1,0.97946036,1,0.8679671825979206,1,1.0,1,0.99982625,8,False,False
+33,"if the movie succeeds in instilling a wary sense of ` there but for the grace of god , ' it is far too self-conscious to draw you deeply into its world .",0,0,0.14986399,0,0.1681407856541222,0,2.069875e-06,0,0.00608973,33,False,True
+34,"it does n't believe in itself , it has no sense of humor ... it 's just plain bored .",0,1,0.62694895,0,0.3985715498331622,0,4.11101e-09,0,0.04211311,20,True,False
+35,a sequence of ridiculous shoot - 'em - up scenes .,0,0,0.44834512,0,0.2356521274555881,0,8.884552e-09,0,0.0064656367,11,False,False
+36,"the weight of the piece , the unerring professionalism of the chilly production , and the fascination embedded in the lurid topic prove recommendation enough .",1,1,0.9338067,1,0.5850797029611583,1,0.9999999,1,0.9974178,26,False,False
+37,"( w ) hile long on amiable monkeys and worthy environmentalism , jane goodall 's wild chimpanzees is short on the thrills the oversize medium demands .",0,1,0.61310446,0,0.0619358170860434,0,0.0005183258,0,0.119600415,27,False,False
+38,"as surreal as a dream and as detailed as a photograph , as visually dexterous as it is at times imaginatively overwhelming .",1,1,0.9723077,1,0.8985395118748134,1,1.0,1,0.9978249,23,False,False
+39,"escaping the studio , piccoli is warmly affecting and so is this adroitly minimalist movie .",1,1,0.96658564,1,0.7665656860438931,1,1.0,1,0.9996159,16,False,False
+40,"there 's ... tremendous energy from the cast , a sense of playfulness and excitement that seems appropriate .",1,1,0.99950016,1,0.9005893218967294,1,1.0,1,0.9999974,19,False,False
+41,"this illuminating documentary transcends our preconceived vision of the holy land and its inhabitants , revealing the human complexities beneath .",1,1,0.9625361,1,0.6659794906776413,1,1.0,1,0.9995357,21,False,False
+42,the subtle strength of `` elling '' is that it never loses touch with the reality of the grim situation .,1,1,0.8525101,1,0.5429380731729243,1,0.99999976,1,0.9875788,21,True,False
+43,holm ... embodies the character with an effortlessly regal charisma .,1,1,0.99825686,0,0.3812595154058963,1,1.0,1,0.99995637,11,False,False
+44,"the title not only describes its main characters , but the lazy people behind the camera as well .",0,1,0.6706201,0,0.0663536974450081,0,5.841768e-08,0,0.15042377,19,True,True
+45,it offers little beyond the momentary joys of pretty and weightless intellectual entertainment .,0,0,0.42009673,0,0.3421844585358607,0,0.000108656255,0,0.019633697,14,False,False
+46,a synthesis of cliches and absurdities that seems positively decadent in its cinematic flash and emptiness .,0,0,0.1878585,0,0.2888921562183281,0,8.046788e-09,0,0.0009440437,17,False,False
+47,a subtle and well-crafted ( for the most part ) chiller .,1,1,0.98638344,1,0.9026015798945756,1,1.0,1,0.9998629,12,False,False
+48,has a lot of the virtues of eastwood at his best .,1,1,0.98258024,1,0.8278205388064419,1,1.0,1,0.99975616,12,False,False
+49,it 's hampered by a lifetime-channel kind of plot and a lead actress who is out of her depth .,0,0,0.2367002,0,0.2647595160459352,0,8.485269e-09,0,0.0010708226,20,False,False
+50,"it feels like an after-school special gussied up with some fancy special effects , and watching its rote plot points connect is about as exciting as gazing at an egg timer for 93 minutes .",0,0,0.056825966,0,0.0450995573131135,0,1.1066623e-08,0,0.0009304845,35,False,False
+51,"for the most part , director anne-sophie birot 's first feature is a sensitive , extraordinarily well-acted drama .",1,1,0.7372003,0,0.4295544004397364,1,1.0,1,0.99448293,19,False,False
+52,"mr. tsai is a very original artist in his medium , and what time is it there ?",1,1,0.92305,1,0.8759360336511004,1,1.0,1,0.98540074,18,False,False
+53,sade is an engaging look at the controversial eponymous and fiercely atheistic hero .,1,1,0.91943,1,0.6890058680777761,1,1.0,1,0.98564297,14,False,False
+54,so devoid of any kind of intelligible story that it makes films like xxx and collateral damage seem like thoughtful treatises,0,0,0.0858903,0,0.224481302710286,0,3.478698e-08,0,0.0005998494,21,False,False
+55,"a tender , heartfelt family drama .",1,1,0.971547,1,0.8009441440665077,1,1.0,1,0.9997452,7,False,False
+56,... a hollow joke told by a cinematic gymnast having too much fun embellishing the misanthropic tale to actually engage it .,0,0,0.07972462,0,0.0305331173194279,0,7.1950694e-08,0,0.0009751776,22,False,False
+57,the cold turkey would 've been a far better title .,0,0,0.38575512,0,0.342047788841577,1,0.9999963,0,0.2072843,11,False,False
+58,manages to be both repulsively sadistic and mundane .,0,1,0.7346836,0,0.2080118512627155,0,9.736837e-09,0,0.040186416,9,False,False
+59,"it 's just disappointingly superficial -- a movie that has all the elements necessary to be a fascinating , involving character study , but never does more than scratch the surface .",0,0,0.37978265,0,0.0726777252236402,0,1.6152974e-07,0,0.004203248,32,True,True
+60,"this is a story of two misfits who do n't stand a chance alone , but together they are magnificent .",1,1,0.95600367,1,0.7112351678813923,1,1.0,1,0.9993944,21,True,True
+61,"schaeffer has to find some hook on which to hang his persistently useless movies , and it might as well be the resuscitation of the middle-aged character .",0,1,0.83205813,0,0.1371244604412944,1,0.99490064,1,0.8221227,28,False,False
+62,the primitive force of this film seems to bubble up from the vast collective memory of the combatants .,1,0,0.2410404,1,0.6980706831156042,0,4.9251385e-06,0,0.24192917,19,False,False
+63,"on this tricky topic , tadpole is very much a step in the right direction , with its blend of frankness , civility and compassion .",1,1,0.99690104,1,0.5654578966488866,1,1.0,1,0.99997437,26,False,False
+64,"the script kicks in , and mr. hartley 's distended pace and foot-dragging rhythms follow .",0,1,0.6980537,1,0.5148220848747314,0,6.83527e-08,1,0.51903945,16,False,False
+65,you wonder why enough was n't just a music video rather than a full-length movie .,0,1,0.7280571,0,0.415866318682268,0,5.1952784e-06,0,0.37202653,16,True,False
+66,"if you 're hard up for raunchy college humor , this is your ticket right here .",1,1,0.8362116,0,0.2144539193411733,1,0.9999999,1,0.98122406,17,False,False
+67,"a fast , funny , highly enjoyable movie .",1,1,0.9859234,1,0.8731996333958353,1,1.0,1,0.999851,9,False,False
+68,good old-fashioned slash-and-hack is back !,1,1,0.9602198,0,0.2022749027304812,1,1.0,1,0.99525565,6,False,False
+69,"this one is definitely one to skip , even for horror movie fanatics .",0,0,0.06461843,0,0.0925223143214083,0,3.5703454e-09,0,0.0009948168,14,False,False
+70,"for all its impressive craftsmanship , and despite an overbearing series of third-act crescendos , lily chou-chou never really builds up a head of emotional steam .",0,0,0.3025102,0,0.1036926585922317,0,1.0068516e-06,0,0.0058419625,27,True,True
+71,"exquisitely nuanced in mood tics and dialogue , this chamber drama is superbly acted by the deeply appealing veteran bouquet and the chilling but quite human berling .",1,1,0.9435285,1,0.8845527584550169,1,1.0,1,0.997493,28,False,True
+72,uses high comedy to evoke surprising poignance .,1,1,0.9128604,0,0.4908507741816584,1,1.0,1,0.99713624,8,False,False
+73,"one of creepiest , scariest movies to come along in a long , long time , easily rivaling blair witch or the others .",1,1,0.8074274,1,0.6063188754660229,1,0.99761415,1,0.80947787,24,False,False
+74,a string of rehashed sight gags based in insipid vulgarity .,0,0,0.22059485,0,0.1010086898494924,0,4.1514507e-08,0,0.0012691517,11,False,False
+75,among the year 's most intriguing explorations of alientation .,1,0,0.41886958,1,0.6781790493376654,1,1.0,1,0.8932909,10,False,False
+76,the movie fails to live up to the sum of its parts .,0,0,0.3526005,0,0.4001546245721992,0,1.16557395e-07,0,0.008712471,13,False,False
+77,the son 's room is a triumph of gentility that earns its moments of pathos .,1,1,0.70928663,0,0.4158224354380841,1,0.9999999,1,0.97802085,16,False,False
+78,"there is nothing outstanding about this film , but it is good enough and will likely be appreciated most by sailors and folks who know their way around a submarine .",1,1,0.81134987,1,0.6493979316920208,1,0.9999995,1,0.90434504,31,True,True
+79,this is a train wreck of an action film -- a stupefying attempt by the filmmakers to force-feed james bond into the mindless xxx mold and throw 40 years of cinematic history down the toilet in favor of bright flashes and loud bangs .,0,0,0.023925114,0,0.0167246440845943,0,2.3979676e-09,0,0.00015654709,44,False,False
+80,the draw ( for `` big bad love '' ) is a solid performance by arliss howard .,1,1,0.8913612,1,0.7961651716974883,1,1.0,1,0.9961893,18,False,False
+81,"green might want to hang onto that ski mask , as robbery may be the only way to pay for his next project .",0,1,0.68127054,1,0.6838894683703349,0,0.02659022,1,0.79206496,24,False,False
+82,it 's one pussy-ass world when even killer-thrillers revolve around group therapy sessions .,0,1,0.64293444,0,0.0220307776404571,0,2.0674945e-07,0,0.019720014,14,False,False
+83,"though it 's become almost redundant to say so , major kudos go to leigh for actually casting people who look working-class .",1,1,0.9903874,0,0.1857510135089279,1,1.0,1,0.99895334,23,False,True
+84,"the band 's courage in the face of official repression is inspiring , especially for aging hippies ( this one included ) .",1,1,0.95572525,1,0.5301189695058933,1,1.0,1,0.9949868,23,False,False
+85,the movie achieves as great an impact by keeping these thoughts hidden as ... ( quills ) did by showing them .,1,1,0.74783254,0,0.410165110862167,1,1.0,1,0.940595,22,False,False
+86,"the film flat lines when it should peak and is more missed opportunity and trifle than dark , decadent truffle .",0,0,0.40085107,0,0.4198011471693397,0,4.2615256e-06,0,0.008873887,21,False,False
+87,jaglom ... put ( s ) the audience in the privileged position of eavesdropping on his characters,1,1,0.7416097,0,0.3860054403589256,0,7.1878108e-06,0,0.08877492,17,False,False
+88,fresnadillo 's dark and jolting images have a way of plying into your subconscious like the nightmare you had a week ago that wo n't go away .,1,0,0.006559699,0,0.3920439183079895,0,1.4742994e-06,0,0.0004249156,28,True,False
+89,"we know the plot 's a little crazy , but it held my interest from start to finish .",1,1,0.9993529,1,0.8791554394345392,1,1.0,1,0.9999045,19,False,True
+90,"it 's a scattershot affair , but when it hits its mark it 's brilliant .",1,1,0.9549141,1,0.7094697351079081,1,1.0,1,0.9954574,16,False,True
+91,"hardly a masterpiece , but it introduces viewers to a good charitable enterprise and some interesting real people .",1,1,0.9528081,1,0.883216952235464,1,1.0,1,0.9971476,19,True,True
+92,"you wo n't like roger , but you will quickly recognize him .",0,1,0.80463207,0,0.3313070356760023,1,1.0,1,0.9457067,13,True,True
+93,if steven soderbergh 's ` solaris ' is a failure it is a glorious failure .,1,1,0.8980035,1,0.8012852164352997,1,0.9999956,1,0.9695376,16,False,False
+94,"byler reveals his characters in a way that intrigues and even fascinates us , and he never reduces the situation to simple melodrama .",1,1,0.95525044,1,0.6059655198038445,1,1.0,1,0.9997868,24,True,False
+95,this riveting world war ii moral suspense story deals with the shadow side of american culture : racial prejudice in its ugly and diverse forms .,0,1,0.8610611,1,0.5243219245312521,0,0.006725747,1,0.97548497,26,False,False
+96,"it 's difficult to imagine the process that produced such a script , but here 's guessing that spray cheese and underarm noises played a crucial role .",0,1,0.5266224,0,0.2356119287068982,0,2.6858444e-07,0,0.3407465,28,False,True
+97,"no sophomore slump for director sam mendes , who segues from oscar winner to oscar-winning potential with a smooth sleight of hand .",1,1,0.97803706,1,0.5291915282395149,1,1.0,1,0.9995938,23,True,False
+98,"on the whole , the movie lacks wit , feeling and believability to compensate for its incessant coarseness and banality .",0,0,0.015779998,0,0.1103822042055733,0,5.7090968e-09,0,0.00042844604,21,False,False
+99,why make a documentary about these marginal historical figures ?,0,1,0.5201745,0,0.0724936026518558,0,2.687545e-08,0,0.004231845,10,False,False
+100,"neither parker nor donovan is a typical romantic lead , but they bring a fresh , quirky charm to the formula .",1,1,0.9991001,1,0.5253658427186036,1,1.0,1,0.99998367,22,True,True
+101,"his last movie was poetically romantic and full of indelible images , but his latest has nothing going for it .",0,0,0.015248164,0,0.0599275549510365,0,2.5287632e-08,0,0.00027504747,21,True,True
+102,"does paint some memorable images ... , but makhmalbaf keeps her distance from the characters",1,1,0.68728167,1,0.5038662169250813,0,7.342701e-06,0,0.34728196,15,False,True
+103,"a gripping movie , played with performances that are all understated and touching .",1,1,0.9938723,1,0.8024054737413913,1,1.0,1,0.9999012,14,False,False
+104,"it 's one of those baseball pictures where the hero is stoic , the wife is patient , the kids are as cute as all get-out and the odds against success are long enough to intimidate , but short enough to make a dream seem possible .",1,1,0.9157816,1,0.6467591136089503,1,1.0,1,0.9987978,47,False,True
+105,"combining quick-cut editing and a blaring heavy metal much of the time , beck seems to be under the illusion that he 's shooting the latest system of a down video .",0,0,0.32831153,0,0.0779078705318879,0,2.2420619e-07,0,0.0012918457,32,False,False
+106,the movie 's relatively simple plot and uncomplicated morality play well with the affable cast .,1,1,0.9947066,1,0.8312897615626993,1,1.0,1,0.99989927,16,False,False
+107,what the director ca n't do is make either of val kilmer 's two personas interesting or worth caring about .,0,0,0.03705806,0,0.0504316992754582,0,8.246038e-09,0,0.0007885277,21,True,False
+108,"too often , the viewer is n't reacting to humor so much as they are wincing back in repugnance .",0,0,0.16829929,0,0.0160112694572325,0,4.5521425e-08,0,0.0019305678,20,True,False
+109,it 's great escapist fun that recreates a place and time that will never happen again .,1,1,0.9411312,1,0.5285133836325195,1,1.0,1,0.99901545,17,True,False
+110,"scores no points for originality , wit , or intelligence .",0,0,0.06928056,0,0.0806074764641475,0,2.6138462e-08,0,0.00092207914,11,True,False
+111,"there is n't nearly enough fun here , despite the presence of some appealing ingredients .",0,1,0.7714711,1,0.7888791810181496,0,0.00069030194,0,0.24981882,16,True,True
+112,hilariously inept and ridiculous .,1,1,0.8424505,0,0.1153121333432904,0,5.4487e-07,1,0.67301375,5,False,False
+113,this movie is maddening .,0,0,0.22678697,0,0.0572178751593511,0,4.7413202e-09,0,0.002330539,5,False,False
+114,"it haunts you , you ca n't forget it , you admire its conception and are able to resolve some of the confusions you had while watching it .",1,1,0.9455554,1,0.840528046088513,1,1.0,1,0.996064,29,True,True
+115,sam mendes has become valedictorian at the school for soft landings and easy ways out .,0,0,0.48575696,0,0.3473805977263207,1,0.9999999,1,0.70254993,16,False,False
+116,one of the smartest takes on singles culture i 've seen in a long time .,1,1,0.9948815,1,0.7907387241027239,1,1.0,1,0.9997372,16,False,False
+117,"moody , heartbreaking , and filmed in a natural , unforced style that makes its characters seem entirely convincing even when its script is not .",1,1,0.9654386,1,0.8478208317348656,1,1.0,1,0.9984315,26,True,False
+118,every nanosecond of the the new guy reminds you that you could be doing something else far more pleasurable .,0,0,0.48282152,0,0.2552132128632056,0,3.554435e-07,0,0.024643281,20,False,False
+119,comes ... uncomfortably close to coasting in the treads of the bicycle thief .,0,0,0.3311865,0,0.4626287277913622,0,1.1312367e-05,0,0.05797535,14,False,False
+120,"warm water under a red bridge is a quirky and poignant japanese film that explores the fascinating connections between women , water , nature , and sexuality .",1,1,0.92512095,1,0.5926801047408689,1,1.0,1,0.99880195,28,False,False
+121,it seems to me the film is about the art of ripping people off without ever letting them consciously know you have done so,0,1,0.8709038,1,0.6016225467223044,0,1.4305502e-07,0,0.066756696,24,True,False
+122,old-form moviemaking at its best .,1,1,0.8309133,1,0.6598534522174065,1,1.0,1,0.99605644,6,False,False
+123,turns potentially forgettable formula into something strangely diverting .,1,1,0.9107215,1,0.6191062338081511,1,1.0,1,0.99393976,9,False,False
+124,"( lawrence bounces ) all over the stage , dancing , running , sweating , mopping his face and generally displaying the wacky talent that brought him fame in the first place .",1,1,0.96641,0,0.2308283716206223,1,0.99999905,1,0.9837282,33,False,False
+125,a movie that reminds us of just how exciting and satisfying the fantasy cinema can be when it 's approached with imagination and flair .,1,1,0.9953349,1,0.8162256932383937,1,1.0,1,0.99994254,25,False,False
+126,confirms the nagging suspicion that ethan hawke would be even worse behind the camera than he is in front of it .,0,0,0.15678352,0,0.0360276624390928,0,7.4317072e-09,0,0.027525483,22,False,False
+127,"in the end , we are left with something like two ships passing in the night rather than any insights into gay love , chinese society or the price one pays for being dishonest .",0,0,0.24618275,0,0.0818234077515227,0,1.9742846e-08,0,0.0031829905,35,False,False
+128,montias ... pumps a lot of energy into his nicely nuanced narrative and surrounds himself with a cast of quirky -- but not stereotyped -- street characters .,1,1,0.99987864,1,0.8744064805585987,1,1.0,1,0.9999956,28,True,True
+129,"it provides the grand , intelligent entertainment of a superior cast playing smart people amid a compelling plot .",1,1,0.9957974,1,0.8393942039509926,1,1.0,1,0.99993014,19,False,False
+130,suffers from the lack of a compelling or comprehensible narrative .,0,0,0.3478304,1,0.5298356896701883,0,2.7548701e-08,0,0.017222492,11,False,False
+131,"in execution , this clever idea is far less funny than the original , killers from space .",0,0,0.42409426,0,0.1504007024037236,0,1.5396762e-07,1,0.6883269,18,False,False
+132,scooby dooby doo / and shaggy too / you both look and sound great .,1,1,0.9962702,1,0.7855403254809781,1,1.0,1,0.99995875,15,False,False
+133,"the tale of tok ( andy lau ) , a sleek sociopath on the trail of o ( takashi sorimachi ) , the most legendary of asian hitmen , is too scattershot to take hold .",0,1,0.57249594,0,0.4545921937797916,0,1.7075199e-07,0,0.075080715,36,False,False
+134,it all drags on so interminably it 's like watching a miserable relationship unfold in real time .,0,0,0.19979425,0,0.0567798554829064,0,7.0259802e-09,0,0.0021438918,18,False,False
+135,"pumpkin means to be an outrageous dark satire on fraternity life , but its ambitions far exceed the abilities of writer adam larson broder and his co-director , tony r. abrams , in their feature debut .",0,0,0.1393886,0,0.0571770228106203,0,2.1034265e-09,0,0.00051089545,37,False,True
+136,looks and feels like a project better suited for the small screen .,0,1,0.5455373,0,0.3612605965163002,0,0.000102907645,0,0.022454623,13,False,False
+137,"forced , familiar and thoroughly condescending .",0,0,0.1269745,0,0.1637884681991838,0,2.1356722e-07,0,0.002962485,7,False,False
+138,that is a compliment to kuras and miller .,1,1,0.9749323,1,0.5344627439569276,1,1.0,1,0.999127,9,False,False
+139,it 's not the ultimate depression-era gangster movie .,0,1,0.7990457,1,0.5060929448772649,0,1.6278607e-05,1,0.5968242,9,True,False
+140,sacrifices the value of its wealth of archival foot-age with its less-than-objective stance .,0,0,0.44586223,1,0.5833654527123221,0,7.954983e-07,0,0.018295562,14,False,False
+141,the character of zigzag is not sufficiently developed to support a film constructed around him .,0,0,0.40977147,0,0.3928099574176704,0,1.487151e-07,0,0.0071698185,16,True,False
+142,what better message than ` love thyself ' could young women of any size receive ?,1,1,0.67259216,0,0.3319420375306281,1,1.0,1,0.94841945,16,False,False
+143,a solid film ... but more conscientious than it is truly stirring .,1,1,0.6294285,1,0.677843454956207,1,0.9987851,0,0.28741142,13,False,True
+144,"while ( hill ) has learned new tricks , the tricks alone are not enough to salvage this lifeless boxing film .",0,0,0.051048353,0,0.0657056148949148,0,1.1152659e-07,0,0.00071555417,22,True,True
+145,the best that can be said about the work here of scottish director ritchie ... is that he obviously does n't have his heart in it .,0,0,0.011421725,0,0.0794004678930784,0,3.9592873e-08,0,0.0002924142,27,True,False
+146,"about a manga-like heroine who fights back at her abusers , it 's energetic and satisfying if not deep and psychological .",1,1,0.9602066,1,0.8346074714805708,1,1.0,1,0.9863826,22,True,False
+147,the talented and clever robert rodriguez perhaps put a little too much heart into his first film and did n't reserve enough for his second .,0,1,0.6037311,1,0.5956842311168863,0,0.0074046967,0,0.15030535,26,True,False
+148,feels too formulaic and too familiar to produce the transgressive thrills of early underground work .,0,0,0.2879954,0,0.1108941242699783,0,6.3929855e-07,0,0.007364933,16,False,False
+149,"the volatile dynamics of female friendship is the subject of this unhurried , low-key film that is so off-hollywood that it seems positively french in its rhythms and resonance .",1,1,0.9392564,1,0.5807648452984351,1,1.0,1,0.99941814,30,False,False
+150,overall very good for what it 's trying to do .,1,1,0.9932421,1,0.9504454764390904,1,1.0,1,0.9997713,11,False,False
+151,"a big , gorgeous , sprawling swashbuckler that delivers its diversions in grand , uncomplicated fashion .",1,1,0.9888572,1,0.8194422325292774,1,1.0,1,0.9998754,17,False,False
+152,"a difficult , absorbing film that manages to convey more substance despite its repetitions and inconsistencies than do most films than are far more pointed and clear .",1,1,0.91779643,1,0.8811941143238552,1,1.0,1,0.9961727,28,False,True
+153,the heavy-handed film is almost laughable as a consequence .,0,0,0.19305882,0,0.1949275175073465,0,1.4888135e-08,0,0.005006554,10,False,False
+154,a solid examination of the male midlife crisis .,1,1,0.8361123,1,0.8153312646020994,1,1.0,1,0.99730635,9,False,False
+155,a nightmare date with a half-formed wit done a great disservice by a lack of critical distance and a sad trust in liberal arts college bumper sticker platitudes .,0,0,0.043346025,0,0.365377644230883,0,2.8209217e-07,0,0.0019944222,29,False,False
+156,"manages to transcend the sex , drugs and show-tunes plot into something far richer .",1,1,0.97398686,1,0.5706163344248127,1,1.0,1,0.99924254,15,False,False
+157,it takes talent to make a lifeless movie about the most heinous man who ever lived .,0,0,0.20102844,0,0.1560892525481903,0,4.1801343e-07,0,0.0007746481,17,False,False
+158,"by getting myself wrapped up in the visuals and eccentricities of many of the characters , i found myself confused when it came time to get to the heart of the movie .",0,1,0.52557147,0,0.1412102132841433,0,1.1345024e-07,0,0.0070303325,33,False,False
+159,"like leon , it 's frustrating and still oddly likable .",1,1,0.82036436,1,0.5128220642962037,1,1.0,1,0.97625625,11,False,False
+160,"uncommonly stylish but equally silly ... the picture fails to generate much suspense , nor does it ask searching enough questions to justify its pretensions .",0,0,0.116253555,0,0.1596169818479682,0,1.8174858e-07,0,0.002564586,26,True,True
+161,not exactly the bees knees,0,0,0.43291917,1,0.6917519819198259,0,0.006854737,1,0.5691157,5,True,False
+162,"there seems to be no clear path as to where the story 's going , or how long it 's going to take to get there .",0,1,0.6929797,0,0.3172839643662399,0,3.1805158e-07,0,0.0034430595,27,True,False
+163,"slapstick buffoonery can tickle many a preschooler 's fancy , but when it costs a family of four about $ 40 to see a film in theaters , why spend money on a dog like this when you can rent a pedigree instead ?",0,0,0.18196684,0,0.0212514176149185,0,1.2699374e-08,0,0.00016633002,44,False,True
+164,a woman 's pic directed with resonance by ilya chaiken .,1,1,0.7733247,1,0.7345075382110342,1,1.0,1,0.9949274,11,False,False
+165,may reawaken discussion of the kennedy assassination but this fictional film looks made for cable rather than for the big screen .,0,0,0.13046275,0,0.0812885352014973,0,6.507373e-07,0,0.0014115946,22,False,True
+166,"characters still need to function according to some set of believable and comprehensible impulses , no matter how many drugs they do or how much artistic license avary employs .",0,1,0.6124971,0,0.0189200122171668,1,0.9526857,0,0.071566865,30,True,False
+167,the end result is a film that 's neither .,0,0,0.355753,1,0.556905095207872,0,3.920213e-07,0,0.021240512,10,True,False
+168,manages to be sweet and wickedly satisfying at the same time .,1,1,0.9732627,0,0.4240168338932182,1,1.0,1,0.99970824,12,False,False
+169,leigh 's film is full of memorable performances from top to bottom .,1,1,0.94199926,1,0.6156196618022779,1,1.0,1,0.998738,13,False,False
+170,"it 's also , clearly , great fun .",1,1,0.9445304,1,0.6414313985798643,1,1.0,1,0.99823904,9,False,False
+171,rarely has leukemia looked so shimmering and benign .,0,1,0.8466292,0,0.3904239247157357,1,1.0,1,0.9878999,9,False,False
+172,it seems like i have been waiting my whole life for this movie and now i ca n't wait for the sequel .,1,1,0.991161,1,0.5150303730116643,0,0.00028202063,1,0.99865675,23,True,False
+173,"determined to be fun , and bouncy , with energetic musicals , the humor did n't quite engage this adult .",0,1,0.7298689,0,0.4154413442053818,0,0.46781892,0,0.1045698,21,True,False
+174,if you dig on david mamet 's mind tricks ... rent this movie and enjoy !,1,1,0.9957488,1,0.742665657249556,1,1.0,1,0.99983776,16,False,False
+175,"bleakly funny , its characters all the more touching for refusing to pity or memorialize themselves .",1,1,0.88457006,1,0.724355792032958,1,0.99999857,1,0.912114,17,False,False
+176,"delivers the same old same old , tarted up with latin flava and turned out by hollywood playas .",0,0,0.4742859,0,0.1555380499049724,0,3.2067376e-06,0,0.0067186155,19,False,False
+177,"does n't offer much besides glib soullessness , raunchy language and a series of brutal set pieces ... that raise the bar on stylized screen violence .",0,0,0.12022359,0,0.1292799245123184,0,2.6660004e-07,0,0.0026972368,27,True,False
+178,it made me want to wrench my eyes out of my head and toss them at the screen .,0,0,0.038626373,0,0.2079089678071703,0,3.4441296e-08,0,0.00078363775,19,False,False
+179,the film 's performances are thrilling .,1,1,0.89640486,1,0.7299871537564236,1,1.0,1,0.9983175,7,False,False
+180,"unfortunately , it 's not silly fun unless you enjoy really bad movies .",0,0,0.39941627,0,0.1868439500378594,0,2.1570084e-08,0,0.017367199,14,True,False
+181,it 's a bad thing when a movie has about as much substance as its end credits blooper reel .,0,0,0.25846925,0,0.1139856067041886,0,1.4345279e-08,0,0.0032431849,20,False,False
+182,"i sympathize with the plight of these families , but the movie does n't do a very good job conveying the issue at hand .",0,0,0.012425797,0,0.0334750756825084,0,2.561785e-07,0,0.0010860271,25,True,True
+183,"the lower your expectations , the more you 'll enjoy it .",0,1,0.9584289,0,0.4323824162382623,1,1.0,1,0.99852186,12,False,False
+184,"though perry and hurley make inspiring efforts to breathe life into the disjointed , haphazard script by jay scherick and david ronn , neither the actors nor director reginald hudlin can make it more than fitfully entertaining .",0,0,0.019830635,0,0.130691350272565,0,5.385056e-07,0,0.00041415635,38,True,True
+185,"a must-see for the david mamet enthusiast and for anyone who appreciates intelligent , stylish moviemaking .",1,1,0.9915098,1,0.8938934739533922,1,1.0,1,0.99986887,17,False,False
+186,"pacino is brilliant as the sleep-deprived dormer , his increasing weariness as much existential as it is physical .",1,1,0.9517777,0,0.3838275762992632,1,0.99999714,1,0.99685365,19,False,False
+187,` de niro ... is a veritable source of sincere passion that this hollywood contrivance orbits around . ',1,1,0.83633906,0,0.4130978144217601,1,1.0,1,0.9838733,19,False,False
+188,"a misogynistic piece of filth that attempts to pass itself off as hip , young adult entertainment .",0,0,0.07419415,0,0.0298230963629773,0,9.600185e-10,0,0.0002346561,18,False,False
+189,"its story may be a thousand years old , but why did it have to seem like it took another thousand to tell it to us ?",0,1,0.5532979,0,0.2042126223220922,0,2.928335e-06,1,0.78573084,27,False,True
+190,"try as i may , i ca n't think of a single good reason to see this movie , even though everyone in my group extemporaneously shouted , ` thank you ! '",0,0,0.18726037,0,0.0790617501888859,0,5.103373e-07,0,0.010103554,33,True,True
+191,the movie is beautiful to behold and engages one in a sense of epic struggle -- inner and outer -- that 's all too rare in hollywood 's hastier productions .,1,1,0.9555104,1,0.6342577329096607,1,1.0,1,0.99819046,31,False,False
+192,"a celebration of quirkiness , eccentricity , and certain individuals ' tendency to let it all hang out , and damn the consequences .",1,1,0.9639982,1,0.5828912309795395,0,0.0002704222,1,0.9833249,24,False,False
+193,"morton uses her face and her body language to bring us morvern 's soul , even though the character is almost completely deadpan .",1,1,0.9972192,0,0.4059821646739394,1,0.9999988,1,0.9997669,24,False,True
+194,"instead of a hyperbolic beat-charged urban western , it 's an unpretentious , sociologically pointed slice of life .",1,1,0.98222876,1,0.7445826253965093,1,1.0,1,0.9995733,19,False,False
+195,my thoughts were focused on the characters .,1,1,0.9830428,1,0.7758986909228764,1,1.0,1,0.9998406,8,False,False
+196,"so , too , is this comedy about mild culture clashing in today 's new delhi .",1,1,0.938526,0,0.4554671192388654,1,1.0,1,0.99683785,17,False,False
+197,"for starters , the story is just too slim .",0,0,0.24796608,0,0.2220694935593133,0,1.7782851e-07,0,0.002680797,10,False,False
+198,"this is a winning ensemble comedy that shows canadians can put gentle laughs and equally gentle sentiments on the button , just as easily as their counterparts anywhere else in the world .",1,1,0.9947477,1,0.6797050920345239,1,1.0,1,0.9998895,33,False,False
+199,"at the very least , if you do n't know anything about derrida when you walk into the theater , you wo n't know much more when you leave .",0,1,0.8176621,1,0.7468344350614051,0,4.8129756e-08,0,0.018842366,30,True,False
+200,"the format gets used best ... to capture the dizzying heights achieved by motocross and bmx riders , whose balletic hotdogging occasionally ends in bone-crushing screwups .",1,1,0.85431486,0,0.1828316032844148,0,2.596243e-05,1,0.8616287,27,False,False
+201,"inside the film 's conflict-powered plot there is a decent moral trying to get out , but it 's not that , it 's the tension that keeps you in your seat .",1,1,0.96050423,1,0.6623766630183335,1,1.0,1,0.99018234,33,True,True
+202,"there ought to be a directing license , so that ed burns can have his revoked .",0,0,0.32899833,0,0.4627381375942211,0,5.7226353e-06,0,0.03476178,17,False,False
+203,bad .,0,0,0.12361461,1,0.5262436986072263,0,4.378655e-07,0,0.006905878,2,False,False
+204,"that dogged good will of the parents and ` vain ' jia 's defoliation of ego , make the film touching despite some doldrums .",1,1,0.8723801,1,0.7278619702196624,1,0.9999863,1,0.90558034,25,False,True
+205,falls neatly into the category of good stupid fun .,1,1,0.80082834,0,0.4497165848244165,1,1.0,1,0.98544043,10,False,False
+206,"an artful , intelligent film that stays within the confines of a well-established genre .",1,1,0.9436363,1,0.8608255681056957,1,1.0,1,0.9994967,15,False,False
+207,"smart , provocative and blisteringly funny .",1,1,0.98817396,1,0.8177593268968784,1,1.0,1,0.9996642,7,False,False
+208,"and the lesson , in the end , is nothing new .",0,1,0.56573176,0,0.1582957597003796,0,0.00015324059,1,0.6410204,12,True,False
+209,"this is not the undisputed worst boxing movie ever , but it 's certainly not a champion - the big loser is the audience .",0,0,0.056523513,0,0.1465355751994247,0,7.056685e-08,0,0.001760645,25,True,True
+210,"not only is undercover brother as funny , if not more so , than both austin powers films , but it 's also one of the smarter , savvier spoofs to come along in some time .",1,1,0.9416929,0,0.316255085283239,1,1.0,1,0.99785197,37,True,True
+211,to say this was done better in wilder 's some like it hot is like saying the sun rises in the east .,0,1,0.51229703,1,0.595453752450155,0,5.5190918e-05,0,0.14083956,23,False,False
+212,"the entire movie is about a boring , sad man being boring and sad .",0,0,0.4931683,0,0.0509580471646266,0,2.5731464e-07,0,0.0037623958,15,False,False
+213,"this time mr. burns is trying something in the martin scorsese street-realist mode , but his self-regarding sentimentality trips him up again .",0,0,0.47399485,0,0.0547747829699704,0,1.5910919e-07,0,0.0074176323,23,False,True
+214,"perceptive in its vision of nascent industrialized world politics as a new art form , but far too clunky , didactic and saddled with scenes that seem simply an ill fit for this movie .",0,0,0.21179992,0,0.208820221894295,0,1.1706895e-07,0,0.0031800508,35,False,True
+215,"the best revenge may just be living well because this film , unlike other dumas adaptations , is far more likened to a treasure than a lengthy jail sentence .",1,1,0.87643874,1,0.512736681293953,1,1.0,1,0.97910357,30,False,False
+216,the movie understands like few others how the depth and breadth of emotional intimacy give the physical act all of its meaning and most of its pleasure .,1,1,0.96013176,1,0.6386577067785332,1,1.0,1,0.9990969,28,False,False
+217,"once ( kim ) begins to overplay the shock tactics and bait-and-tackle metaphors , you may decide it 's too high a price to pay for a shimmering picture postcard .",0,1,0.71584636,0,0.3976540205748918,0,3.351069e-06,1,0.7687332,31,False,False
+218,"all that 's missing is the spontaneity , originality and delight .",0,1,0.99424654,1,0.7147212943604677,0,2.3584354e-05,1,0.9990194,12,False,False
+219,"what the film lacks in general focus it makes up for in compassion , as corcuera manages to find the seeds of hope in the form of collective action .",1,1,0.9764716,1,0.6836785975072004,1,1.0,1,0.99947554,30,False,False
+220,the socio-histo-political treatise is told in earnest strides ... ( and ) personal illusion is deconstructed with poignancy .,1,1,0.86741567,1,0.6960518744279626,1,0.9999999,1,0.9964618,19,False,False
+221,my reaction in a word : disappointment .,0,0,0.11048614,0,0.2458759092519889,0,3.8662765e-06,0,0.004542794,8,False,False
+222,"a psychological thriller with a genuinely spooky premise and an above-average cast , actor bill paxton 's directing debut is a creepy slice of gothic rural americana .",1,1,0.85396504,1,0.57443663325472,1,1.0,1,0.97271854,28,False,False
+223,"corny , schmaltzy and predictable , but still manages to be kind of heartwarming , nonetheless .",1,1,0.96351904,0,0.4311446888081978,1,1.0,1,0.99830437,17,False,True
+224,"nothing 's at stake , just a twisty double-cross you can smell a mile away -- still , the derivative nine queens is lots of fun .",1,1,0.98193306,1,0.6384263266705833,1,1.0,1,0.9984932,27,True,False
+225,"far more imaginative and ambitious than the trivial , cash-in features nickelodeon has made from its other animated tv series .",1,1,0.84649694,1,0.6555849709300741,1,1.0,1,0.9986816,21,False,False
+226,"of course , by more objective measurements it 's still quite bad .",0,0,0.11663268,0,0.3668889272216372,0,1.1932505e-06,0,0.014654729,13,False,False
+227,"as the two leads , lathan and diggs are charming and have chemistry both as friends and lovers .",1,1,0.9996681,1,0.7446199099162085,1,1.0,1,0.9999896,19,False,False
+228,it provides an honest look at a community striving to anchor itself in new grounds .,1,1,0.86449516,1,0.843656290031129,1,1.0,1,0.9991398,16,False,False
+229,this movie seems to have been written using mad-libs .,0,0,0.19605483,0,0.2323197831776037,0,1.5041401e-09,0,0.0039554937,10,False,False
+230,reign of fire looks as if it was made without much thought -- and is best watched that way .,1,0,0.3927844,0,0.4561212164948357,1,0.9999999,0,0.47957888,20,True,False
+231,"martin and barbara are complex characters -- sometimes tender , sometimes angry -- and the delicate performances by sven wollter and viveka seldahl make their hopes and frustrations vivid .",1,1,0.99382716,1,0.8405195671534675,1,1.0,1,0.99987936,30,False,False
+232,"it 's not that kung pow is n't funny some of the time -- it just is n't any funnier than bad martial arts movies are all by themselves , without all oedekerk 's impish augmentation .",0,0,0.2732864,0,0.1625604520498637,0,2.1806044e-07,0,0.03397663,37,True,False
+233,i 'd have to say the star and director are the big problems here .,0,0,0.061460555,0,0.1287681174655447,0,8.943074e-08,0,0.0021491703,15,False,False
+234,affleck and jackson are good sparring partners .,1,1,0.9947014,1,0.5852832115571813,1,1.0,1,0.99989164,8,False,False
+235,"whether you like rap music or loathe it , you ca n't deny either the tragic loss of two young men in the prime of their talent or the power of this movie .",1,1,0.9155621,0,0.3965635214240015,1,0.99999046,1,0.9820566,34,True,False
+236,not since japanese filmmaker akira kurosawa 's ran have the savagery of combat and the specter of death been visualized with such operatic grandeur .,1,1,0.89375764,0,0.420067020893153,1,0.999998,1,0.9763727,25,True,False
+237,a by-the-numbers effort that wo n't do much to enhance the franchise .,0,0,0.12534532,0,0.4606619889658279,0,5.4968626e-07,0,0.003665098,13,True,False
+238,"an occasionally funny , but overall limp , fish-out-of-water story .",0,0,0.17638326,0,0.2318471954828623,0,6.8407736e-08,0,0.004210327,11,False,True
+239,brilliantly explores the conflict between following one 's heart and following the demands of tradition .,1,1,0.96843004,1,0.6479409995679978,1,1.0,1,0.9986726,16,False,False
+240,"despite the 2-d animation , the wild thornberrys movie makes for a surprisingly cinematic experience .",1,1,0.9811972,1,0.7770404376892897,1,1.0,1,0.9998553,16,False,True
+241,it appears that something has been lost in the translation to the screen .,0,1,0.7213807,1,0.6012733817734501,0,1.8467249e-06,1,0.6200286,14,False,False
+242,it all feels like a monty python sketch gone horribly wrong .,0,0,0.12055443,0,0.1802017648720764,0,2.8730696e-09,0,0.0011155041,12,False,False
+243,the film tunes into a grief that could lead a man across centuries .,1,1,0.5494895,1,0.5945908758531114,1,0.9999995,1,0.97760594,14,False,False
+244,"dazzles with its fully-written characters , its determined stylishness ( which always relates to characters and story ) and johnny dankworth 's best soundtrack in years .",1,1,0.9953317,1,0.8581306388110477,1,1.0,1,0.9998776,27,False,False
+245,it 's a work by an artist so in control of both his medium and his message that he can improvise like a jazzman .,1,1,0.98468196,1,0.856301632446946,1,1.0,1,0.99973685,25,False,False
+246,it 's the chemistry between the women and the droll scene-stealing wit and wolfish pessimism of anna chancellor that makes this `` two weddings and a funeral '' fun .,1,1,0.94853014,0,0.3645500039067712,1,0.9999999,1,0.9965243,30,False,False
+247,"stealing harvard is evidence that the farrelly bros. -- peter and bobby -- and their brand of screen comedy are wheezing to an end , along with green 's half-hearted movie career .",0,0,0.4398573,0,0.0138889475458537,0,1.0214208e-07,0,0.0140325595,33,False,False
+248,"a full world has been presented onscreen , not some series of carefully structured plot points building to a pat resolution .",1,1,0.9397095,1,0.6074747012430739,1,1.0,1,0.99975306,22,True,False
+249,huston nails both the glad-handing and the choking sense of hollow despair .,1,1,0.5584305,0,0.286847787772538,1,0.7181437,1,0.96664286,13,False,False
+250,one of the more intelligent children 's movies to hit theaters this year .,1,1,0.5697479,0,0.3834689872161089,1,1.0,1,0.987761,14,False,False
+251,the film tries too hard to be funny and tries too hard to be hip .,0,0,0.03171281,0,0.027408312475827,0,4.1083794e-07,0,0.0006493964,16,False,False
+252,blanchett 's performance confirms her power once again .,1,1,0.9710921,0,0.4144226842382423,1,1.0,1,0.9983255,9,False,False
+253,"if you believe any of this , i can make you a real deal on leftover enron stock that will double in value a week from friday .",0,1,0.77759755,0,0.3685613968759799,1,0.99999964,1,0.9443884,28,False,False
+254,attempts by this ensemble film to impart a message are so heavy-handed that they instead pummel the audience .,0,0,0.06353545,0,0.0166074624869478,0,2.2247661e-08,0,0.00052287703,19,False,False
+255,no one but a convict guilty of some truly heinous crime should have to sit through the master of disguise .,0,0,0.11644534,0,0.1093931481207288,0,1.0138819e-07,0,0.002872595,21,True,True
+256,rarely has so much money delivered so little entertainment .,0,0,0.07870902,0,0.0797436212681075,0,3.305989e-08,0,0.0030121687,10,False,False
+257,taylor appears to have blown his entire budget on soundtrack rights and had nothing left over for jokes .,0,0,0.07105932,0,0.0196966957949066,0,3.1917073e-09,0,0.0006460801,19,True,False
+258,`` the time machine '' is a movie that has no interest in itself .,0,0,0.1974245,0,0.1506080938799212,0,5.6622298e-08,0,0.0010685521,15,True,False
+259,a rarity among recent iranian films : it 's a comedy full of gentle humor that chides the absurdity of its protagonist 's plight .,1,1,0.9226777,1,0.6950391464091754,1,1.0,1,0.99856085,25,False,False
+260,"/ but daphne , you 're too buff / fred thinks he 's tough / and velma - wow , you 've lost weight !",0,1,0.8338364,0,0.1560835713930526,0,4.3774376e-06,1,0.738479,25,False,True
+261,"the very definition of the ` small ' movie , but it is a good stepping stone for director sprecher .",1,1,0.8758936,1,0.9115454408002632,1,1.0,1,0.9452693,21,False,True
+262,"it 's like every bad idea that 's ever gone into an after-school special compiled in one place , minus those daytime programs ' slickness and sophistication ( and who knew they even had any ? ) .",0,0,0.20974459,0,0.0748660053423703,0,5.282348e-09,0,0.005382793,38,False,False
+263,"chilling , well-acted , and finely directed : david jacobson 's dahmer .",1,1,0.9547091,1,0.8358019874401555,1,1.0,1,0.99698395,13,False,False
+264,"it ca n't decide if it wants to be a mystery/thriller , a romance or a comedy .",0,0,0.19472288,0,0.4000333255322182,0,7.7374006e-07,0,0.002038686,18,True,False
+265,"paid in full is so stale , in fact , that its most vibrant scene is one that uses clips from brian de palma 's scarface .",0,1,0.56463873,0,0.0782230564062216,0,2.8147193e-07,0,0.023563808,27,False,False
+266,"a coda in every sense , the pinochet case splits time between a minute-by-minute account of the british court 's extradition chess game and the regime 's talking-head survivors .",1,0,0.40186206,0,0.4529536543303544,1,0.9999584,1,0.55552375,30,False,False
+267,"it 's played in the most straight-faced fashion , with little humor to lighten things up .",0,0,0.4447937,0,0.1583212671799603,0,1.2094927e-07,0,0.00076727493,17,False,False
+268,a dumb movie with dumb characters doing dumb things and you have to be really dumb not to see where this is going .,0,0,0.16046995,0,0.0750114937936453,0,1.00363025e-08,0,0.00072203984,24,True,False
+269,"with virtually no interesting elements for an audience to focus on , chelsea walls is a triple-espresso endurance challenge .",0,1,0.77886224,1,0.6291791939461988,0,2.938435e-07,0,0.03736268,20,True,False
+270,dense with characters and contains some thrilling moments .,1,1,0.9878792,1,0.9194888803483982,1,1.0,1,0.99989533,9,False,False
+271,as unseemly as its title suggests .,1,0,0.2065944,1,0.741777674085454,0,1.1617914e-08,0,0.115442015,7,False,False
+272,it 's like watching a nightmare made flesh .,0,0,0.058408745,0,0.3588540675262083,0,2.7370522e-08,0,0.003822711,9,False,False
+273,"minority report is exactly what the title indicates , a report .",1,0,0.22329238,1,0.6430262128267564,1,1.0,0,0.46435785,12,False,False
+274,"it 's hard to like a film about a guy who is utterly unlikeable , and shiner , starring michael caine as an aging british boxing promoter desperate for a taste of fame and fortune , is certainly that .",0,0,0.1499335,0,0.1209566169959496,0,1.8370713e-09,0,0.0003895324,40,False,False
+275,"an entertaining , colorful , action-filled crime story with an intimate heart .",1,1,0.9519554,1,0.8618800252021994,1,1.0,1,0.9998512,13,False,False
+276,"for this reason and this reason only -- the power of its own steadfast , hoity-toity convictions -- chelsea walls deserves a medal .",1,1,0.87828207,0,0.2256777258584577,1,0.99999976,1,0.9713334,24,False,False
+277,"it just may inspire a few younger moviegoers to read stevenson 's book , which is a treasure in and of itself .",1,1,0.9394157,0,0.4994310000103384,1,1.0,1,0.99691236,23,False,False
+278,basically a static series of semi-improvised ( and semi-coherent ) raps between the stars .,0,1,0.6329939,1,0.6356239161618621,0,1.258614e-05,1,0.6385184,15,False,False
+279,... with `` the bourne identity '' we return to the more traditional action genre .,1,1,0.94886136,1,0.5569185596755337,1,1.0,1,0.99604344,16,False,False
+280,"it 's so good that its relentless , polished wit can withstand not only inept school productions , but even oliver parker 's movie adaptation .",1,1,0.7402316,0,0.3147906467484258,1,0.9999999,1,0.79362,26,True,True
+281,chokes on its own depiction of upper-crust decorum .,0,0,0.15619388,0,0.0685030353169043,0,1.0113745e-08,0,0.0013496393,9,False,False
+282,"while there 's something intrinsically funny about sir anthony hopkins saying ` get in the car , bitch , ' this jerry bruckheimer production has little else to offer",1,0,0.22932616,0,0.1754289533380704,0,1.5108526e-07,0,0.0036769712,29,False,True
+283,a rewarding work of art for only the most patient and challenge-hungry moviegoers .,1,1,0.89013726,1,0.8368128760371373,1,1.0,1,0.99003804,14,False,False
+284,directed in a paint-by-numbers manner .,0,0,0.23510978,1,0.6085788318371278,0,5.981533e-07,0,0.0019285402,6,False,False
+285,k-19 exploits our substantial collective fear of nuclear holocaust to generate cheap hollywood tension .,0,1,0.6407544,0,0.0168875565661583,0,5.4913716e-07,0,0.03422806,15,False,False
+286,"at its best , queen is campy fun like the vincent price horror classics of the '60s .",1,1,0.918226,0,0.3670462003266101,1,1.0,1,0.9964736,18,False,False
+287,"it 's a much more emotional journey than what shyamalan has given us in his past two movies , and gibson , stepping in for bruce willis , is the perfect actor to take us on the trip .",1,1,0.9959881,1,0.6950673435074636,1,1.0,1,0.9998105,39,False,False
+288,the quality of the art combined with the humor and intelligence of the script allow the filmmakers to present the biblical message of forgiveness without it ever becoming preachy or syrupy .,1,1,0.99929214,1,0.6000659726247042,1,1.0,1,0.9999778,32,True,False
+289,cool ?,1,1,0.9113127,1,0.6407886096849756,1,1.0,1,0.9924198,2,False,False
+290,"deliriously funny , fast and loose , accessible to the uninitiated , and full of surprises",1,1,0.99181575,1,0.8537729600414232,1,1.0,1,0.99990296,16,False,False
+291,"even with a green mohawk and a sheet of fire-red flame tattoos covering his shoulder , however , kilmer seems to be posing , rather than acting .",0,1,0.79239774,0,0.0811214299170099,0,1.1301354e-07,0,0.0039784648,28,False,True
+292,the story and the friendship proceeds in such a way that you 're watching a soap opera rather than a chronicle of the ups and downs that accompany lifelong friendships .,0,1,0.76914054,0,0.314190453648471,0,2.4644619e-08,0,0.009277966,31,False,False
+293,"at a time when half the so-called real movies are little more than live-action cartoons , it 's refreshing to see a cartoon that knows what it is , and knows the form 's history .",1,1,0.996167,0,0.4277875719527432,1,1.0,1,0.9999608,36,False,False
+294,"the old-world - meets-new mesh is incarnated in the movie 's soundtrack , a joyful effusion of disco bollywood that , by the end of monsoon wedding , sent my spirit soaring out of the theater .",1,1,0.99905866,1,0.8668000120110465,1,1.0,1,0.9999387,37,False,False
+295,jones ... does offer a brutal form of charisma .,1,0,0.4201339,1,0.5866321688323736,1,0.9999994,1,0.62152743,10,False,False
+296,its well of thorn and vinegar ( and simple humanity ) has long been plundered by similar works featuring the insight and punch this picture so conspicuously lacks .,0,1,0.6573503,0,0.2516697284663853,0,1.0225041e-06,0,0.0859757,29,False,False
+297,travels a fascinating arc from hope and euphoria to reality and disillusionment .,1,1,0.843002,1,0.6853603174255578,1,0.9999999,1,0.9974854,13,False,False
+298,serving sara does n't serve up a whole lot of laughs .,0,0,0.36540094,0,0.3687007557982735,0,4.4766143e-06,0,0.0552473,12,True,False
+299,"the sort of film that makes me miss hitchcock , but also feel optimistic that there 's hope for popular cinema yet .",1,1,0.956166,1,0.8427109263364981,1,1.0,1,0.99885476,23,False,True
+300,"fun , flip and terribly hip bit of cinematic entertainment .",1,1,0.99523526,1,0.7847217389315401,1,1.0,1,0.99991333,11,False,False
+301,"the x potion gives the quickly named blossom , bubbles and buttercup supernatural powers that include extraordinary strength and laser-beam eyes , which unfortunately do n't enable them to discern flimsy screenplays .",0,0,0.41125214,0,0.2214154592462028,0,1.6098595e-07,0,0.108277686,33,True,False
+302,the wild thornberrys movie is a jolly surprise .,1,1,0.93611187,1,0.5165310230935047,1,1.0,1,0.99945384,9,False,False
+303,"entertains by providing good , lively company .",1,1,0.9966509,1,0.9458346400670016,1,1.0,1,0.99998033,8,False,False
+304,"a densely constructed , highly referential film , and an audacious return to form that can comfortably sit among jean-luc godard 's finest work .",1,1,0.9811731,1,0.8985780818217679,1,1.0,1,0.9997669,25,False,False
+305,what was once original has been co-opted so frequently that it now seems pedestrian .,0,1,0.8502992,0,0.3273527843331715,0,8.847352e-08,1,0.73899585,15,False,False
+306,the story and structure are well-honed .,1,1,0.9394405,1,0.6581244936596846,1,1.0,1,0.9987324,7,False,False
+307,"macdowell , whose wifty southern charm has anchored lighter affairs ... brings an absolutely riveting conviction to her role .",1,1,0.98789364,1,0.5559761454335906,1,1.0,1,0.9992899,20,False,False
+308,an intriguing cinematic omnibus and round-robin that occasionally is more interesting in concept than in execution .,1,1,0.8799965,1,0.6553412792699247,1,0.99995077,1,0.848775,17,False,False
+309,the second coming of harry potter is a film far superior to its predecessor .,1,1,0.71793437,0,0.4198661054404292,1,1.0,1,0.9594386,15,False,False
+310,"if you can stomach the rough content , it 's worth checking out for the performances alone .",1,1,0.97681934,1,0.7888965203640466,1,1.0,1,0.9984968,18,False,False
+311,"a warm , funny , engaging film .",1,1,0.98505276,1,0.9105757528892544,1,1.0,1,0.9999299,8,False,False
+312,i 'll bet the video game is a lot more fun than the film .,0,0,0.1997168,0,0.2557566095713026,0,0.00026407893,0,0.0065765246,15,False,False
+313,the best film about baseball to hit theaters since field of dreams .,1,1,0.8371603,1,0.564930230924816,1,1.0,1,0.99783105,13,False,False
+314,it is great summer fun to watch arnold and his buddy gerald bounce off a quirky cast of characters .,1,1,0.9995608,1,0.7496248498314035,1,1.0,1,0.99997985,20,False,False
+315,"complete lack of originality , cleverness or even visible effort",0,0,0.055721894,0,0.1670514753416537,0,5.8770613e-08,0,0.00051716296,10,False,False
+316,"awesome creatures , breathtaking scenery , and epic battle scenes add up to another ` spectacular spectacle . '",1,1,0.99075013,1,0.6207652470228612,1,1.0,1,0.99956006,19,False,False
+317,"all-in-all , the film is an enjoyable and frankly told tale of a people who live among us , but not necessarily with us .",1,1,0.9868793,1,0.7419507819290868,1,1.0,1,0.99951947,25,True,True
+318,hit and miss as far as the comedy goes and a big ole ' miss in the way of story .,0,0,0.46460265,0,0.3790458823529039,0,8.430776e-07,0,0.03752919,21,False,False
+319,too much of it feels unfocused and underdeveloped .,0,0,0.43709314,1,0.5612181677317026,0,1.11520635e-07,0,0.010421093,9,False,False
+320,a deep and meaningful film .,1,1,0.971274,1,0.8860903143222345,1,1.0,1,0.99967647,6,False,False
+321,but it could have been worse .,0,0,0.09801219,1,0.564988280141628,1,0.9999043,0,0.104566954,7,False,True
+322,that 's pure pr hype .,0,1,0.5017204,0,0.2834690864754162,1,0.9999999,0,0.026599502,6,False,False
+323,a painfully funny ode to bad behavior .,1,1,0.78366464,0,0.2689068023546263,1,0.99770844,1,0.9607899,8,False,False
+324,"you 'll gasp appalled and laugh outraged and possibly , watching the spectacle of a promising young lad treading desperately in a nasty sea , shed an errant tear .",1,0,0.06278135,0,0.0839398844565459,0,1.6610298e-06,0,0.042299394,30,False,False
+325,"liotta put on 30 pounds for the role , and has completely transformed himself from his smooth , goodfellas image .",1,1,0.83458126,0,0.17466994872272,0,1.67678e-06,1,0.7818028,21,False,False
+326,a beguiling splash of pastel colors and prankish comedy from disney .,1,1,0.9636294,1,0.581333633029482,1,1.0,1,0.9997023,12,False,False
+327,"it proves quite compelling as an intense , brooding character study .",1,1,0.9483249,1,0.8346337472263382,1,1.0,1,0.9993894,12,False,False
+328,an unwise amalgam of broadcast news and vibes .,0,0,0.16116185,0,0.4201977502473732,0,6.961566e-06,0,0.0027704083,9,False,False
+329,"utterly lacking in charm , wit and invention , roberto benigni 's pinocchio is an astonishingly bad film .",0,0,0.10327675,0,0.0266828491488789,0,9.650892e-10,0,0.0005108935,19,False,False
+330,and that leaves a hole in the center of the salton sea .,0,0,0.43532285,0,0.4029299285013208,0,1.6018025e-06,0,0.021052664,13,False,False
+331,the chateau cleverly probes the cross-cultural differences between gauls and yanks .,1,1,0.97492594,1,0.7426206196890135,1,1.0,1,0.9997427,12,False,False
+332,broomfield turns his distinctive ` blundering ' style into something that could really help clear up the case .,1,0,0.37625596,0,0.4603516572086009,1,1.0,1,0.80428284,19,False,False
+333,"a pleasant enough romance with intellectual underpinnings , the kind of movie that entertains even as it turns maddeningly predictable .",1,1,0.57341063,0,0.4526827469149564,1,0.9999932,0,0.4382686,21,False,False
+334,"what really makes it special is that it pulls us into its world , gives us a hero whose suffering and triumphs we can share , surrounds him with interesting characters and sends us out of the theater feeling we 've shared a great adventure .",1,1,0.9989022,1,0.8845361182558705,1,1.0,1,0.99993205,46,False,False
+335,"with the exception of some fleetingly amusing improvisations by cedric the entertainer as perry 's boss , there is n't a redeeming moment here .",0,0,0.014589433,0,0.0651323446103438,0,1.2565368e-07,0,0.0004078376,25,True,False
+336,"having had the good sense to cast actors who are , generally speaking , adored by the movie-going public , khouri then gets terrific performances from them all .",1,1,0.9985214,1,0.5456694362500569,1,1.0,1,0.99994683,29,False,False
+337,... a boring parade of talking heads and technical gibberish that will do little to advance the linux cause .,0,0,0.36501357,0,0.0440939568481765,0,9.903878e-08,0,0.0064926236,20,False,False
+338,"it 's of the quality of a lesser harrison ford movie - six days , seven nights , maybe , or that dreadful sabrina remake .",0,0,0.11094775,0,0.4201352356213307,0,6.921594e-07,0,0.0059605883,26,False,False
+339,if you enjoy more thoughtful comedies with interesting conflicted characters ; this one is for you .,1,1,0.9833454,1,0.7298053140549732,1,1.0,1,0.9998951,17,False,False
+340,"the most hopelessly monotonous film of the year , noteworthy only for the gimmick of being filmed as a single unbroken 87-minute take .",0,0,0.0709232,0,0.1465457705266278,0,2.611803e-08,0,0.0012267587,24,False,False
+341,it deserves to be seen by anyone with even a passing interest in the events shaping the world beyond their own horizons .,1,1,0.75737333,1,0.6847394626056121,1,1.0,1,0.9861677,23,False,False
+342,"in an effort , i suspect , not to offend by appearing either too serious or too lighthearted , it offends by just being wishy-washy .",0,0,0.17454326,0,0.1285060475959318,0,7.5201444e-07,0,0.003935645,26,True,False
+343,no way i can believe this load of junk .,0,0,0.19514912,0,0.1173834716166931,0,2.8821272e-08,0,0.003471118,10,True,False
+344,"there is a fabric of complex ideas here , and feelings that profoundly deepen them .",1,1,0.9246446,1,0.9405823784489156,1,1.0,1,0.9991517,16,False,False
+345,"this tenth feature is a big deal , indeed -- at least the third-best , and maybe even a notch above the previous runner-up , nicholas meyer 's star trek vi : the undiscovered country .",1,1,0.95721334,1,0.76178333327702,1,1.0,1,0.99831617,36,False,False
+346,"not only unfunny , but downright repellent .",0,0,0.08154518,0,0.0712262477299187,0,4.890557e-09,0,0.0012096186,8,True,True
+347,"works hard to establish rounded characters , but then has nothing fresh or particularly interesting to say about them .",0,0,0.027903961,0,0.0072161415611095,0,1.9370127e-06,0,0.0007620894,20,True,True
+348,just one bad idea after another .,0,0,0.051031724,0,0.0966014439752899,0,4.441164e-09,0,0.0016764984,7,False,False
+349,... turns so unforgivably trite in its last 10 minutes that anyone without a fortified sweet tooth will likely go into sugar shock .,0,0,0.20582321,0,0.0318285150745249,0,2.6588989e-09,0,0.0015827519,24,True,False
+350,"his comedy premises are often hackneyed or just plain crude , calculated to provoke shocked laughter , without following up on a deeper level .",0,0,0.3680525,0,0.062211536188106,0,2.020001e-08,0,0.0014011159,25,True,False
+351,"( næs ) directed the stage version of elling , and gets fine performances from his two leads who originated the characters on stage .",1,1,0.98794484,1,0.920016870046818,1,1.0,1,0.9998616,25,False,False
+352,"a swashbuckling tale of love , betrayal , revenge and above all , faith .",1,1,0.9170604,1,0.8225904158428305,1,1.0,1,0.99881375,15,False,False
+353,"for movie lovers as well as opera lovers , tosca is a real treat .",1,1,0.98780614,1,0.8519232866081617,1,1.0,1,0.9997358,15,False,False
+354,"the film is quiet , threatening and unforgettable .",1,1,0.8306473,1,0.8547823319992591,1,1.0,1,0.99283093,9,False,False
+355,there is no pleasure in watching a child suffer .,0,0,0.0038812158,0,0.094847265470809,0,9.135404e-09,0,8.280106e-05,10,True,False
+356,"jason x is positively anti-darwinian : nine sequels and 400 years later , the teens are none the wiser and jason still kills on auto-pilot .",0,1,0.7827624,0,0.0295558278366399,0,5.2296798e-08,0,0.020775756,26,True,False
+357,stealing harvard aspires to comedic grand larceny but stands convicted of nothing more than petty theft of your time .,0,0,0.127832,0,0.2954689543986551,0,5.9623055e-08,0,0.012733974,20,True,True
+358,( d ) oes n't bother being as cloying or preachy as equivalent evangelical christian movies -- maybe the filmmakers know that the likely audience will already be among the faithful .,1,1,0.91767544,0,0.3195515406236645,1,1.0,1,0.9868014,32,True,False
+359,"displaying about equal amounts of naiveté , passion and talent , beneath clouds establishes sen as a filmmaker of considerable potential .",1,1,0.91823196,1,0.804811763604615,1,1.0,1,0.99523574,22,False,False
+360,` easily my choice for one of the year 's best films . ',1,1,0.78070295,1,0.6254591512128933,1,1.0,1,0.99789447,14,False,False
+361,"a very long movie , dull in stretches , with entirely too much focus on meal preparation and igloo construction .",0,0,0.055741165,0,0.1169191729616678,0,5.4852798e-08,0,0.000611876,21,False,False
+362,"as a first-time director , paxton has tapped something in himself as an actor that provides frailty with its dark soul .",1,1,0.9645109,1,0.7156446979080852,1,0.9999993,1,0.9967231,22,False,False
+363,it 's a grab bag of genres that do n't add up to a whole lot of sense .,0,1,0.52672124,0,0.4839967585923206,0,3.6248984e-08,0,0.0035365263,19,True,False
+364,"instead of hiding pinocchio from critics , miramax should have hidden it from everyone .",0,1,0.5389216,0,0.2840491946653472,0,1.2652716e-05,0,0.13575354,15,False,False
+365,"portentous and pretentious , the weight of water is appropriately titled , given the heavy-handedness of it drama .",0,1,0.5022898,0,0.3019441756341597,0,2.3405858e-06,0,0.013480052,19,False,False
+366,"altogether , this is successful as a film , while at the same time being a most touching reconsideration of the familiar masterpiece .",1,1,0.98335224,1,0.752555769307711,1,1.0,1,0.99977213,24,False,True
+367,there has always been something likable about the marquis de sade .,1,1,0.74108225,1,0.7544731656288386,1,1.0,1,0.99383575,12,False,False
+368,"the humor is forced and heavy-handed , and occasionally simply unpleasant .",0,0,0.26639828,0,0.1600222254827756,0,2.911577e-08,0,0.0028538082,12,False,False
+369,"without ever becoming didactic , director carlos carrera expertly weaves this novelistic story of entangled interrelationships and complex morality .",1,1,0.9786068,1,0.8441847625866853,1,1.0,1,0.99980444,20,True,False
+370,"partway through watching this saccharine , easter-egg-colored concoction , you realize that it is made up of three episodes of a rejected tv show .",0,0,0.13073649,0,0.0206610828342671,0,8.480544e-09,0,0.0011620568,25,False,False
+371,"for the most part , it 's a work of incendiary genius , steering clear of knee-jerk reactions and quick solutions .",1,1,0.93448186,0,0.2122145091393203,1,1.0,1,0.99328834,22,False,False
+372,"the special effects and many scenes of weightlessness look as good or better than in the original , while the oscar-winning sound and james horner 's rousing score make good use of the hefty audio system .",1,1,0.9921028,1,0.7343624937396179,1,1.0,1,0.99989164,37,False,True
+373,not since freddy got fingered has a major release been so painful to sit through .,0,0,0.10139187,0,0.2967990119220525,0,5.656142e-07,0,0.0048393575,16,True,False
+374,"the movie is what happens when you blow up small potatoes to 10 times their natural size , and it ai n't pretty .",0,0,0.051394098,0,0.1157774061681487,0,7.697743e-09,0,0.00050400005,24,True,False
+375,we have n't seen such hilarity since say it is n't so !,1,1,0.98424244,0,0.4991838493589703,1,0.9999988,1,0.9963624,13,True,False
+376,to call the other side of heaven `` appalling '' would be to underestimate just how dangerous entertainments like it can be .,0,0,0.08805824,1,0.7669447957154129,0,4.0448236e-07,0,0.0075158435,23,False,False
+377,nothing is sacred in this gut-buster .,0,1,0.63414246,0,0.1367403606393995,0,1.2733919e-07,0,0.10665788,7,True,False
+378,"feels haphazard , as if the writers mistakenly thought they could achieve an air of frantic spontaneity by simply tossing in lots of characters doing silly stuff and stirring the pot .",0,0,0.0060232733,0,0.027857991348438,0,2.8980456e-09,0,0.00014754693,32,False,False
+379,tries to add some spice to its quirky sentiments but the taste is all too familiar .,0,0,0.49570194,0,0.2493046642511768,0,6.1619336e-05,0,0.015651714,17,False,True
+380,"at its worst , it implodes in a series of very bad special effects .",0,0,0.08302841,0,0.1067412996169763,0,1.6321932e-09,0,0.0002923785,15,False,False
+381,"with tightly organized efficiency , numerous flashbacks and a constant edge of tension , miller 's film is one of 2002 's involvingly adult surprises .",1,1,0.8740063,1,0.5247538502462619,1,1.0,1,0.9958477,26,False,False
+382,a great ensemble cast ca n't lift this heartfelt enterprise out of the familiar .,0,1,0.7014958,0,0.445614728689792,1,0.88544786,0,0.3165112,15,True,False
+383,"a warm but realistic meditation on friendship , family and affection .",1,1,0.9793855,1,0.898952532023419,1,1.0,1,0.99990594,12,False,True
+384,"at times , the suspense is palpable , but by the end there 's a sense that the crux of the mystery hinges on a technicality that strains credulity and leaves the viewer haunted by the waste of potential .",0,0,0.18172279,0,0.1699171498545101,0,2.46403e-07,0,0.003712258,40,False,True
+385,"while the resident evil games may have set new standards for thrills , suspense , and gore for video games , the movie really only succeeds in the third of these .",0,0,0.1317918,0,0.0909197635494628,0,4.1673022e-07,0,0.0044906354,32,False,True
+386,it 's a remarkably solid and subtly satirical tour de force .,1,1,0.9494576,1,0.5331861767153483,1,1.0,1,0.9987985,12,False,False
+387,director andrew niccol ... demonstrates a wry understanding of the quirks of fame .,1,1,0.9883858,1,0.5005277386542207,1,1.0,1,0.99980444,14,False,False
+388,when leguizamo finally plugged an irritating character late in the movie .,0,1,0.8328361,0,0.1118315741289647,1,0.9999987,1,0.9763565,12,False,False
+389,"thekids will probably stay amused at the kaleidoscope of big , colorful characters .",1,1,0.979014,0,0.3519364575876393,1,1.0,1,0.9987871,14,False,False
+390,"mattei is tiresomely grave and long-winded , as if circularity itself indicated profundity .",0,0,0.03585233,0,0.0646160218821713,0,7.779902e-08,0,0.00097214605,14,False,False
+391,... plays like somebody spliced random moments of a chris rock routine into what is otherwise a cliche-riddled but self-serious spy thriller .,0,0,0.2136347,0,0.0342761412528642,0,4.8638773e-09,0,0.00064898556,23,False,True
+392,"an overemphatic , would-be wacky , ultimately tedious sex farce .",0,0,0.14690286,0,0.1320639494621338,0,5.754206e-08,0,0.0010582675,11,False,False
+393,it all adds up to good fun .,1,1,0.9896367,1,0.8689636788630555,1,1.0,1,0.99995184,8,False,False
+394,"whether writer-director anne fontaine 's film is a ghost story , an account of a nervous breakdown , a trip down memory lane , all three or none of the above , it is as seductive as it is haunting .",1,1,0.8553889,0,0.3897755664203348,1,0.9999995,1,0.9317228,41,True,False
+395,another in-your-face wallow in the lower depths made by people who have never sung those blues .,0,0,0.29156044,0,0.0756644051357389,0,9.413969e-08,0,0.0039893026,17,True,False
+396,"a very well-made , funny and entertaining picture .",1,1,0.98119557,1,0.8471793068940354,1,1.0,1,0.9998963,9,False,False
+397,"it 's worth seeing just on the basis of the wisdom , and at times , the startling optimism , of the children .",1,1,0.96414274,1,0.767357684619401,1,1.0,1,0.9997272,24,False,False
+398,"despite its title , punch-drunk love is never heavy-handed .",1,1,0.8086505,1,0.5009165884985491,1,1.0,1,0.97745925,10,True,True
+399,"if director michael dowse only superficially understands his characters , he does n't hold them in contempt .",0,1,0.82558864,0,0.2006023834511327,0,2.29686e-07,0,0.24105294,18,True,False
+400,it 's refreshing to see a girl-power movie that does n't feel it has to prove anything .,1,1,0.9966197,0,0.4673163382892903,1,1.0,1,0.9999428,18,True,False
+401,"the film may appear naked in its narrative form ... but it goes deeper than that , to fundamental choices that include the complexity of the catholic doctrine",1,1,0.6124165,1,0.7290819606365685,0,0.09618222,0,0.31058002,28,False,True
+402,"however it may please those who love movies that blare with pop songs , young science fiction fans will stomp away in disgust .",0,0,0.011464576,0,0.0036667007037593,0,8.5514895e-10,0,8.29737e-05,24,False,True
+403,as vulgar as it is banal .,0,0,0.3182865,0,0.2678446020740184,0,4.829915e-08,0,0.0074772993,7,False,False
+404,zhang ... has done an amazing job of getting realistic performances from his mainly nonprofessional cast .,1,1,0.98807085,0,0.46625917106071,1,1.0,1,0.9987387,17,False,False
+405,"outer-space buffs might love this film , but others will find its pleasures intermittent .",0,0,0.40251505,0,0.3386002883564278,0,0.029414104,0,0.0505475,15,False,True
+406,"maud and roland 's search for an unknowable past makes for a haunting literary detective story , but labute pulls off a neater trick in possession : he makes language sexy .",1,1,0.95339954,0,0.2709040370559238,1,1.0,1,0.9954405,32,False,True
+407,more whiny downer than corruscating commentary .,0,0,0.31900203,0,0.2174792864623584,0,4.7368755e-07,0,0.003848685,7,False,False
+408,"there are simply too many ideas floating around -- part farce , part sliding doors , part pop video -- and yet failing to exploit them .",0,0,0.35459107,0,0.0164512282925628,0,4.2137874e-08,0,0.0023695864,27,False,True
+409,"it 's another stale , kill-by-numbers flick , complete with blade-thin characters and terrible , pun-laden dialogue .",0,0,0.11006135,0,0.0289586029464714,0,2.1159328e-09,0,0.0006335386,18,False,False
+410,what distinguishes time of favor from countless other thrillers is its underlying concern with the consequences of words and with the complicated emotions fueling terrorist acts .,1,1,0.7255226,0,0.3466364384098645,1,0.9999995,1,0.9857119,27,False,False
+411,"i do n't mind having my heartstrings pulled , but do n't treat me like a fool .",0,0,0.35618767,0,0.0724773443995813,0,5.6460102e-08,0,0.0022274589,18,True,True
+412,the movie 's accumulated force still feels like an ugly knot tightening in your stomach .,0,0,0.10173995,0,0.1371411252982394,0,2.2143355e-07,0,0.0048734997,16,False,False
+413,at least one scene is so disgusting that viewers may be hard pressed to retain their lunch .,0,0,0.081853695,0,0.115067970145508,0,1.5619008e-08,0,0.0018578493,18,False,False
+414,"it has charm to spare , and unlike many romantic comedies , it does not alienate either gender in the audience .",1,1,0.98310167,1,0.6682025563152684,1,1.0,1,0.99958676,22,True,False
+415,"an operatic , sprawling picture that 's entertainingly acted , magnificently shot and gripping enough to sustain most of its 170-minute length .",1,1,0.93705004,1,0.6964954437285525,1,1.0,1,0.9992354,23,False,False
+416,a giggle a minute .,1,1,0.87629324,1,0.5255828158473317,1,1.0,1,0.9971451,5,False,False
+417,"uses sharp humor and insight into human nature to examine class conflict , adolescent yearning , the roots of friendship and sexual identity .",1,1,0.9712999,1,0.8057690187356957,1,1.0,1,0.9997049,24,False,False
+418,"the continued good chemistry between carmen and juni is what keeps this slightly disappointing sequel going , with enough amusing banter -- blessedly curse-free -- to keep both kids and parents entertained .",1,1,0.96281826,0,0.1305747838123933,1,1.0,1,0.9761845,33,False,False
+419,i 'm just too bored to care .,0,0,0.36653927,0,0.1668839990133561,0,2.2556499e-08,0,0.051388893,8,False,False
+420,"one of the more irritating cartoons you will see this , or any , year .",0,0,0.36622223,0,0.1581961530403621,0,8.729409e-09,0,0.0026559858,16,False,False
+421,it 's one heck of a character study -- not of hearst or davies but of the unique relationship between them .,1,1,0.97201025,1,0.685061388468005,1,1.0,1,0.9996395,22,True,True
+422,"it moves quickly , adroitly , and without fuss ; it does n't give you time to reflect on the inanity -- and the cold war datedness -- of its premise .",1,0,0.36466795,0,0.1540599264504759,1,0.9990926,0,0.078253254,32,True,False
+423,i am sorry that i was unable to get the full brunt of the comedy .,0,1,0.97633344,1,0.6256370589643144,0,0.0011971109,1,0.99586654,16,False,False
+424,a good piece of work more often than not .,1,1,0.72986436,1,0.8191941832875506,1,1.0,1,0.9927289,10,True,False
+425,"while the ideas about techno-saturation are far from novel , they 're presented with a wry dark humor .",1,1,0.98847497,0,0.1848016918621207,1,0.9999993,1,0.99986184,19,False,True
+426,"charles ' entertaining film chronicles seinfeld 's return to stand-up comedy after the wrap of his legendary sitcom , alongside wannabe comic adams ' attempts to get his shot at the big time .",1,1,0.98380464,0,0.465645411472034,1,1.0,1,0.9995128,34,False,False
+427,"an exhilarating futuristic thriller-noir , minority report twists the best of technology around a gripping story , delivering a riveting , pulse intensifying escapist adventure of the first order",1,1,0.8900044,1,0.8013882461085376,1,1.0,1,0.99807656,29,False,False
+428,"beautifully observed , miraculously unsentimental comedy-drama .",1,1,0.96422875,1,0.7025471161654998,1,1.0,1,0.99924445,7,False,False
+429,"the film 's hackneyed message is not helped by the thin characterizations , nonexistent plot and pretentious visual style .",0,0,0.03104522,0,0.0298598176623417,0,1.9793887e-09,0,0.00022999039,20,True,False
+430,"a breezy romantic comedy that has the punch of a good sitcom , while offering exceptionally well-detailed characters .",1,1,0.9753911,1,0.7547475842344983,1,1.0,1,0.9998846,19,False,True
+431,should have been someone else -,0,0,0.23111221,0,0.2704889602153966,0,3.4820218e-06,0,0.06629735,6,False,False
+432,coughs and sputters on its own postmodern conceit .,0,0,0.46347368,0,0.3033417420780809,0,1.6124831e-08,0,0.0086791925,9,False,False
+433,"the lion king was a roaring success when it was released eight years ago , but on imax it seems better , not just bigger .",1,1,0.9741235,0,0.3913411094848179,1,1.0,1,0.998237,26,True,True
+434,almost gags on its own gore .,0,0,0.38743412,0,0.3911670756501523,0,3.7829806e-09,0,0.0011859519,7,False,False
+435,a marvel like none you 've seen .,1,1,0.76792985,1,0.8236949783478962,1,0.99999964,1,0.9864325,8,True,False
+436,"trite , banal , cliched , mostly inoffensive .",0,0,0.4646558,0,0.1153941187597055,1,0.9999989,0,0.4208199,9,False,False
+437,"immersing us in the endlessly inventive , fiercely competitive world of hip-hop djs , the project is sensational and revelatory , even if scratching makes you itch .",1,1,0.9169864,0,0.1670804456379649,1,0.99956185,1,0.9576851,28,False,True
+438,"the movie has an infectious exuberance that will engage anyone with a passing interest in the skate/surf culture , the l.a. beach scene and the imaginative ( and sometimes illegal ) ways kids can make a playground out of the refuse of adults .",1,1,0.99840313,1,0.8080913107118075,1,1.0,1,0.999961,44,False,False
+439,yakusho and shimizu ... create engaging characterizations in imamura 's lively and enjoyable cultural mix .,1,1,0.9982571,1,0.910075036857673,1,1.0,1,0.9999895,16,False,False
+440,"this is wild surreal stuff , but brilliant and the camera just kind of sits there and lets you look at this and its like you 're going from one room to the next and none of them have any relation to the other .",1,1,0.99594754,1,0.8475382346068103,1,0.9999995,1,0.9982987,45,True,True
+441,"there is very little dread or apprehension , and though i like the creepy ideas , they are not executed with anything more than perfunctory skill .",0,0,0.1669092,0,0.1180696525622799,1,0.9995548,0,0.007539897,27,True,True
+442,the notion that bombing buildings is the funniest thing in the world goes entirely unexamined in this startlingly unfunny comedy .,0,0,0.39686045,0,0.0705961598025203,0,2.4586857e-09,0,0.006632335,21,False,False
+443,"good car chases , great fight scenes , and a distinctive blend of european , american and asian influences .",1,1,0.9984036,1,0.806456742180748,1,1.0,1,0.99995685,20,False,False
+444,"the last 20 minutes are somewhat redeeming , but most of the movie is the same teenage american road-trip drek we 've seen before - only this time you have to read the fart jokes",0,0,0.0941038,0,0.0660330051141534,0,4.154017e-08,0,0.0012607037,35,False,True
+445,"even in its most tedious scenes , russian ark is mesmerizing .",1,1,0.9423741,1,0.6227679060080974,1,1.0,1,0.9980976,12,False,False
+446,"with its dogged hollywood naturalism and the inexorable passage of its characters toward sainthood , windtalkers is nothing but a sticky-sweet soap .",0,0,0.45514375,0,0.0299579610599837,0,7.101701e-07,0,0.015476837,23,True,True
+447,"generally , clockstoppers will fulfill your wildest fantasies about being a different kind of time traveler , while happily killing 94 minutes .",1,1,0.8919482,0,0.4739546864877085,1,1.0,1,0.99814224,23,False,True
+448,"something akin to a japanese alice through the looking glass , except that it seems to take itself far more seriously .",1,1,0.684755,1,0.6856487049201336,1,0.9999908,1,0.77187574,22,False,False
+449,oh come on .,0,0,0.36824417,0,0.3333786267504778,0,8.026404e-08,0,0.26993486,4,False,False
+450,"a moody , multi-dimensional love story and sci-fi mystery , solaris is a thought-provoking , haunting film that allows the seeds of the imagination to germinate .",1,1,0.91612864,1,0.7505031654301161,1,1.0,1,0.99738437,27,False,False
+451,"not only are the special effects and narrative flow much improved , and daniel radcliffe more emotionally assertive this time around as harry , but the film conjures the magic of author j.k. rowling 's books .",1,1,0.99880195,1,0.7842877562560975,1,1.0,1,0.99996257,37,True,True
+452,"it 's clear the filmmakers were n't sure where they wanted their story to go , and even more clear that they lack the skills to get us to this undetermined destination .",0,0,0.029300401,0,0.0349860273350429,0,2.5250424e-08,0,0.00040743191,33,True,False
+453,"( t ) his beguiling belgian fable , very much its own droll and delicate little film , has some touching things to say about what is important in life and why .",1,1,0.92473704,1,0.7267901806169161,1,1.0,1,0.9993979,33,False,False
+454,"even on those rare occasions when the narrator stops yammering , miller 's hand often feels unsure .",0,0,0.38081923,1,0.5912673328601094,0,5.228261e-06,0,0.012189357,18,False,False
+455,"( chaiken 's ) talent lies in an evocative , accurate observation of a distinctive milieu and in the lively , convincing dialogue she creates for her characters .",1,1,0.9850478,1,0.8088499481357103,1,1.0,1,0.9999286,29,False,False
+456,"sticky sweet sentimentality , clumsy plotting and a rosily myopic view of life in the wwii-era mississippi delta undermine this adaptation .",0,0,0.018358566,0,0.043048389068064,0,5.0028895e-08,0,0.0005086855,22,False,False
+457,it inspires a continuing and deeply satisfying awareness of the best movies as monumental ` picture shows . ',1,1,0.9357568,1,0.8329806789987997,1,1.0,1,0.9992415,19,False,False
+458,"featuring a dangerously seductive performance from the great daniel auteuil , `` sade '' covers the same period as kaufmann 's `` quills '' with more unsettlingly realistic results .",1,1,0.76008624,1,0.6440501556935917,1,0.99999976,1,0.8017449,30,False,False
+459,"gives you the steady pulse of life in a beautiful city viewed through the eyes of a character who , in spite of tragic loss and increasing decrepitude , knows in his bones that he is one of the luckiest men alive .",1,1,0.9056269,1,0.69730005006281,1,0.9999999,1,0.99911934,43,False,False
+460,"if you are an actor who can relate to the search for inner peace by dramatically depicting the lives of others onstage , then esther 's story is a compelling quest for truth .",1,1,0.76913846,1,0.5707591692947833,1,1.0,1,0.9912247,34,False,False
+461,it 's too bad that the helping hand he uses to stir his ingredients is also a heavy one .,0,0,0.49754998,0,0.4270941835062298,0,3.197193e-05,0,0.04885955,20,False,False
+462,"yes , dull .",0,0,0.49521655,1,0.6062570614066263,0,5.7593294e-05,0,0.16665898,4,False,False
+463,"some of their jokes work , but most fail miserably and in the end , pumpkin is far more offensive than it is funny .",0,0,0.055551127,0,0.0351244999153108,0,6.791961e-10,0,0.00026025367,25,False,True
+464,intriguing documentary which is emotionally diluted by focusing on the story 's least interesting subject .,1,1,0.57563645,0,0.4408576309026084,0,4.0001887e-06,0,0.03164576,16,False,False
+465,"shaky close-ups of turkey-on-rolls , stubbly chins , liver spots , red noses and the filmmakers new bobbed do draw easy chuckles but lead nowhere .",0,0,0.05093243,0,0.0229231440226073,0,1.9556134e-07,0,0.00082375685,26,False,True
+466,"the inspirational screenplay by mike rich covers a lot of ground , perhaps too much , but ties things together , neatly , by the end .",1,1,0.99553645,1,0.8316486965490882,1,1.0,1,0.99994206,27,False,True
+467,"ramsay , as in ratcatcher , remains a filmmaker with an acid viewpoint and a real gift for teasing chilly poetry out of lives and settings that might otherwise seem drab and sordid .",1,1,0.9161811,1,0.5571634279201385,1,1.0,1,0.9983265,34,False,False
+468,the characters are interesting and often very creatively constructed from figure to backstory .,1,1,0.99231297,1,0.749285881246113,1,1.0,1,0.9999703,14,False,False
+469,so unremittingly awful that labeling it a dog probably constitutes cruelty to canines .,0,0,0.039326645,0,0.2160902986509257,0,4.528933e-08,0,0.0009289998,14,False,False
+470,reggio 's continual visual barrage is absorbing as well as thought-provoking .,1,1,0.9634218,0,0.2681103401610343,1,1.0,1,0.9981001,12,False,False
+471,"adults will wish the movie were less simplistic , obvious , clumsily plotted and shallowly characterized .",0,0,0.06440732,0,0.0696781775719754,0,1.1152871e-07,0,0.0006043668,17,False,False
+472,you will emerge with a clearer view of how the gears of justice grind on and the death report comes to share airtime alongside the farm report .,1,0,0.1330091,1,0.5729361433169353,1,1.0,0,0.39586747,28,False,False
+473,"thanks to haynes ' absolute control of the film 's mood , and buoyed by three terrific performances , far from heaven actually pulls off this stylistic juggling act .",1,1,0.9951934,1,0.6616866321249838,1,1.0,1,0.99959606,30,False,False
+474,the problem with this film is that it lacks focus .,0,1,0.5149139,0,0.4462744352998105,0,8.8890296e-08,0,0.0071689216,11,False,False
+475,"belongs to daniel day-lewis as much as it belongs to martin scorsese ; it 's a memorable performance in a big , brassy , disturbing , unusual and highly successful film .",1,1,0.91720337,1,0.74901303015154,1,1.0,1,0.9916904,32,False,False
+476,involves two mysteries -- one it gives away and the other featuring such badly drawn characters that its outcome hardly matters .,0,0,0.40429148,0,0.3075876638827329,0,1.1594664e-09,0,0.0042235907,22,True,False
+477,a tv style murder mystery with a few big screen moments ( including one that seems to be made for a different film altogether ) .,0,1,0.50893974,1,0.557677138659103,1,0.9985429,0,0.1020898,26,False,False
+478,a by-the-numbers patient/doctor pic that covers all the usual ground,0,1,0.80613285,1,0.6261835128255144,1,1.0,1,0.98290354,10,False,False
+479,it 's a stunning lyrical work of considerable force and truth .,1,1,0.8611948,1,0.659499790701915,1,1.0,1,0.9949661,12,False,False
+480,"while undisputed is n't exactly a high , it is a gripping , tidy little movie that takes mr. hill higher than he 's been in a while .",1,1,0.9963199,1,0.8724227083177354,1,1.0,1,0.9998951,29,True,True
+481,funny but perilously slight .,1,1,0.60615426,0,0.4660477028317485,0,5.7032765e-05,0,0.07384301,5,False,True
+482,cq 's reflection of artists and the love of cinema-and-self suggests nothing less than a new voice that deserves to be considered as a possible successor to the best european directors .,1,1,0.9376391,1,0.6724935070144502,1,1.0,1,0.99823964,32,True,False
+483,"even if you do n't think ( kissinger 's ) any more guilty of criminal activity than most contemporary statesmen , he 'd sure make a courtroom trial great fun to watch .",1,1,0.8148938,0,0.3983363706230321,1,1.0,1,0.97942746,33,True,True
+484,"dazzling in its complexity , disturbing for its extraordinary themes , the piano teacher is a film that defies categorisation .",1,1,0.8677611,1,0.6870178898504976,1,0.9999994,1,0.96671873,21,False,False
+485,a literate presentation that wonderfully weaves a murderous event in 1873 with murderous rage in 2002 .,1,1,0.95216066,1,0.8492361805637637,1,0.9999999,1,0.99909914,17,False,False
+486,the script is n't very good ; not even someone as gifted as hoffman ( the actor ) can make it work .,0,0,0.10458481,0,0.2702382417399229,0,3.7152514e-08,0,0.0025516893,23,True,False
+487,"( e ) ventually , every idea in this film is flushed down the latrine of heroism .",0,0,0.2736123,0,0.1691378473384741,0,5.375615e-07,0,0.0051354384,18,False,False
+488,"a cartoon that 's truly cinematic in scope , and a story that 's compelling and heartfelt -- even if the heart belongs to a big , four-legged herbivore .",1,1,0.9745564,0,0.4500422993773503,1,1.0,1,0.9997788,30,False,True
+489,"it 's dumb , but more importantly , it 's just not scary .",0,0,0.2701364,0,0.0908100075875285,0,6.901344e-09,0,0.003780627,14,True,True
+490,detox is ultimately a pointless endeavor .,0,1,0.75777054,0,0.1470729682468611,0,3.3170176e-07,0,0.22402231,7,False,False
+491,"as a rumor of angels reveals itself to be a sudsy tub of supernatural hokum , not even ms. redgrave 's noblest efforts can redeem it from hopeless sentimentality .",0,0,0.16069724,0,0.0896117619673265,0,1.0474555e-07,0,0.005985094,30,True,False
+492,an exquisitely crafted and acted tale .,1,1,0.98432195,1,0.8745637957338124,1,1.0,1,0.9998342,7,False,False
+493,this is so bad .,0,0,0.12601474,0,0.0903299356482764,0,1.703895e-08,0,0.013054309,5,False,False
+494,"it showcases carvey 's talent for voices , but not nearly enough and not without taxing every drop of one 's patience to get to the good stuff .",0,1,0.55831856,0,0.4343553634571393,0,0.0008353386,0,0.047230996,29,True,True
+495,light years / several warp speeds / levels and levels of dilithium crystals better than the pitiful insurrection .,1,1,0.8442862,1,0.7032318665977817,1,0.9999989,1,0.99585515,19,False,False
+496,"it 's about following your dreams , no matter what your parents think .",1,1,0.94931525,1,0.5589548382411236,1,1.0,1,0.9975121,14,True,False
+497,the overall effect is less like a children 's movie than a recruitment film for future hollywood sellouts .,0,0,0.15070918,0,0.062479091396259,0,3.5889576e-09,0,0.00079295237,19,False,False
+498,"anchored by friel and williams 's exceptional performances , the film 's power lies in its complexity .",1,1,0.85854447,1,0.5764274445361974,1,1.0,1,0.9921928,18,False,False
+499,"unlike the speedy wham-bam effect of most hollywood offerings , character development -- and more importantly , character empathy -- is at the heart of italian for beginners .",1,1,0.9658483,0,0.2346308822182688,1,1.0,1,0.9968267,29,False,False
+500,a sequel that 's much too big for its britches .,0,1,0.593254,0,0.2615619580357475,0,2.4288191e-08,0,0.034392115,11,False,False
+501,"harrison 's flowers puts its heart in the right place , but its brains are in no particular place at all .",1,0,0.34133375,0,0.0762749233743809,0,9.309264e-08,0,0.0031356807,22,True,True
+502,"deadeningly dull , mired in convoluted melodrama , nonsensical jargon and stiff-upper-lip laboriousness .",0,0,0.017018428,0,0.1088244076312066,0,1.072168e-08,0,0.0003565965,14,False,False
+503,"dragonfly has no atmosphere , no tension -- nothing but costner , flailing away .",0,0,0.041960876,0,0.031443963171453,0,1.112703e-08,0,0.00057734037,15,True,True
+504,"the film is powerful , accessible and funny .",1,1,0.9819708,1,0.78966209880829,1,1.0,1,0.9998431,9,False,False
+505,and that 's a big part of why we go to the movies .,1,1,0.96355,0,0.4644791336890058,1,1.0,1,0.9989888,14,False,False
+506,"crackerjack entertainment -- nonstop romance , music , suspense and action .",1,1,0.9687946,1,0.7586174666937359,1,1.0,1,0.99939847,12,False,False
+507,the minor figures surrounding ( bobby ) ... form a gritty urban mosaic .,1,1,0.61878586,1,0.7218568120685871,1,1.0,1,0.96132714,14,False,False
+508,"a poignant and compelling story about relationships , food of love takes us on a bumpy but satisfying journey of the heart .",1,1,0.9557313,1,0.8176574812746483,1,1.0,1,0.9997615,23,False,True
+509,a movie that successfully crushes a best selling novel into a timeframe that mandates that you avoid the godzilla sized soda .,1,1,0.806902,0,0.3236276249496766,1,0.99999964,1,0.9611681,22,False,False
+510,"the vivid lead performances sustain interest and empathy , but the journey is far more interesting than the final destination .",1,1,0.8126136,1,0.5417592606232433,1,0.9999993,0,0.4857331,21,False,True
+511,lapaglia 's ability to convey grief and hope works with weaver 's sensitive reactions to make this a two-actor master class .,1,1,0.9876203,1,0.7835934769293508,1,1.0,1,0.99920243,22,False,False
+512,villeneuve spends too much time wallowing in bibi 's generic angst ( there are a lot of shots of her gazing out windows ) .,0,0,0.08782509,0,0.0101308081835726,0,5.7109514e-08,0,0.0024116258,25,False,False
+513,"care deftly captures the wonder and menace of growing up , but he never really embraces the joy of fuhrman 's destructive escapism or the grace-in-rebellion found by his characters .",0,0,0.3614649,0,0.0370691198141778,0,3.966033e-06,0,0.0070661334,31,True,True
+514,"this is an egotistical endeavor from the daughter of horror director dario argento ( a producer here ) , but her raw performance and utter fearlessness make it strangely magnetic .",1,1,0.8350894,1,0.6904892850710388,1,0.9999999,1,0.96129334,31,False,True
+515,"if looking for a thrilling sci-fi cinematic ride , do n't settle for this imposter .",0,0,0.030372027,0,0.0764639932917934,0,1.6926679e-08,0,0.00011894847,16,True,False
+516,plays like a volatile and overlong w magazine fashion spread .,0,0,0.41822717,0,0.2453978996197679,0,7.99203e-07,0,0.0020425934,11,False,False
+517,"not far beneath the surface , this reconfigured tale asks disturbing questions about those things we expect from military epics .",1,1,0.74290943,0,0.4217218453793588,0,0.026846947,1,0.94557476,21,True,False
+518,michael gerbosi 's script is economically packed with telling scenes .,1,1,0.93192303,1,0.6952302278594038,1,1.0,1,0.9996191,11,False,False
+519,moretti 's compelling anatomy of grief and the difficult process of adapting to loss .,0,1,0.8497892,1,0.7677467657751635,1,0.9999995,1,0.9915302,15,False,False
+520,so refreshingly incisive is grant that for the first time he 'll probably appeal more to guys than to their girlfriends who drag them to this movie for the hugh factor .,1,1,0.95025843,0,0.3849121581797675,1,0.9999999,1,0.99429435,32,False,False
+521,"comes off like a rejected abc afterschool special , freshened up by the dunce of a screenwriting 101 class .",0,0,0.121295705,0,0.0558531313718809,0,5.3506557e-08,0,0.00042013382,20,False,False
+522,"it has its moments of swaggering camaraderie , but more often just feels generic , derivative and done to death .",0,0,0.15042816,0,0.0263275126498755,0,1.4051463e-07,0,0.0017398504,21,False,True
+523,a romantic comedy enriched by a sharp eye for manners and mores .,1,1,0.8172112,1,0.7938184121369323,1,1.0,1,0.9979723,13,False,False
+524,the fly-on-the-wall method used to document rural french school life is a refreshing departure from the now more prevalent technique of the docu-makers being a visible part of their work .,1,1,0.9866992,1,0.6935501367838839,1,1.0,1,0.9995503,31,False,False
+525,rare birds has more than enough charm to make it memorable .,1,1,0.9654273,1,0.8153603292544003,1,1.0,1,0.9998425,12,False,False
+526,it 's a bit disappointing that it only manages to be decent instead of dead brilliant .,0,1,0.9615038,0,0.4778930912485014,0,0.0006608066,1,0.9912306,17,False,False
+527,it has all the excitement of eating oatmeal .,0,1,0.9428341,1,0.8696524882142016,1,1.0,1,0.9991647,9,False,False
+528,"it haunts , horrifies , startles and fascinates ; it is impossible to look away .",1,0,0.4995041,0,0.4454205019102276,1,0.99997926,0,0.4398338,16,False,False
+529,"for close to two hours the audience is forced to endure three terminally depressed , mostly inarticulate , hyper dysfunctional families for the price of one .",0,0,0.09625123,0,0.0877559842670204,0,2.72971e-09,0,0.0003940096,27,False,False
+530,a superbly acted and funny/gritty fable of the humanizing of one woman at the hands of the unseen forces of fate .,1,1,0.99251586,1,0.8272708762549456,1,1.0,1,0.9997249,22,False,False
+531,"( t ) here 's only so much anyone can do with a florid , overplotted , anne rice rock 'n' roll vampire novel before the built-in silliness of the whole affair defeats them .",0,0,0.4325418,0,0.0888857552611548,0,2.0865097e-07,0,0.018877802,35,False,False
+532,"for anyone unfamiliar with pentacostal practices in general and theatrical phenomenon of hell houses in particular , it 's an eye-opener .",1,1,0.8116527,1,0.5423779469982739,1,1.0,1,0.9669439,22,False,False
+533,"`` mostly martha '' is a bright , light modern day family parable that wears its heart on its sleeve for all to see .",1,1,0.95149463,0,0.3371621302165569,1,1.0,1,0.9989328,25,False,False
+534,i just loved every minute of this film .,1,1,0.99851924,1,0.7081490652898802,1,1.0,1,0.99985945,9,False,False
+535,"a quiet , pure , elliptical film",1,1,0.61817193,1,0.8807610474913108,1,1.0,1,0.9741503,7,False,False
+536,"a disappointment for those who love alternate versions of the bard , particularly ones that involve deep fryers and hamburgers .",0,0,0.25210342,0,0.3022617114867753,0,7.84131e-08,0,0.0035059815,21,False,False
+537,"a simple , but gritty and well-acted ensemble drama that encompasses a potent metaphor for a country still dealing with its fascist past .",1,1,0.9592236,1,0.7805328925267835,1,1.0,1,0.99947006,24,False,True
+538,"it 's so mediocre , despite the dynamic duo on the marquee , that we just ca n't get no satisfaction .",0,0,0.11563185,0,0.2314796748339208,0,1.6935535e-07,0,0.0016379505,22,True,True
+539,do not see this film .,0,0,0.014826696,0,0.1338314016136371,0,7.6459166e-08,0,0.00066319405,6,True,False
+540,binoche makes it interesting trying to find out .,1,1,0.9505424,1,0.5887838001364634,1,1.0,1,0.9995474,9,False,False
+541,the most compelling wiseman epic of recent years .,1,1,0.6277881,1,0.6668917679494862,1,1.0,1,0.9923092,9,False,False
+542,there 's no emotional pulse to solaris .,0,1,0.5689978,1,0.6709657786136969,0,1.5574939e-05,0,0.036363747,8,True,False
+543,"for each chuckle there are at least 10 complete misses , many coming from the amazingly lifelike tara reid , whose acting skills are comparable to a cardboard cutout .",0,1,0.50115013,0,0.0470104569720808,0,4.4616253e-09,0,0.0012739088,30,False,False
+544,"although huppert 's intensity and focus has a raw exhilaration about it , the piano teacher is anything but fun .",0,0,0.13100159,0,0.0896692346884862,0,1.7058591e-08,0,0.00046920858,21,False,True
+545,"from the opening scenes , it 's clear that all about the benjamins is a totally formulaic movie .",0,0,0.17889199,0,0.0332257178034851,0,4.6380492e-08,0,0.0010494926,19,False,False
+546,"on the heels of the ring comes a similarly morose and humorless horror movie that , although flawed , is to be commended for its straight-ahead approach to creepiness .",1,1,0.530227,0,0.259058026372176,1,0.8822366,1,0.5562903,30,False,True
+547,"the film is based on truth and yet there is something about it that feels incomplete , as if the real story starts just around the corner .",0,1,0.7471471,0,0.3869376837174821,0,0.018762559,0,0.09644685,28,False,True
+548,"i 've always dreamed of attending cannes , but after seeing this film , it 's not that big a deal .",0,1,0.88824296,0,0.3753463135178027,0,0.021269714,1,0.9827063,22,True,True
+549,a coarse and stupid gross-out .,0,0,0.15641773,0,0.1872251474157314,0,5.3585403e-08,0,0.004281141,6,False,False
+550,... nothing scary here except for some awful acting and lame special effects .,0,0,0.014644045,0,0.0132146041436747,0,1.3084708e-09,0,0.00019774404,14,True,False
+551,nothing in waking up in reno ever inspired me to think of its inhabitants as anything more than markers in a screenplay .,0,0,0.45465282,1,0.6338084816414357,0,8.0851277e-07,0,0.38219818,23,True,False
+552,here 's yet another studio horror franchise mucking up its storyline with glitches casual fans could correct in their sleep .,0,0,0.19684853,0,0.002143351742385,0,9.356005e-09,0,0.00679107,21,False,True
+553,"so unassuming and pure of heart , you ca n't help but warmly extend your arms and yell ` safe ! '",1,1,0.94474393,1,0.5372393286053533,1,1.0,1,0.9973546,22,True,True
+554,it treats women like idiots .,0,0,0.19715688,0,0.0787134896382451,0,2.2351273e-08,0,0.004897405,6,False,False
+555,"... plot holes so large and obvious a marching band might as well be stomping through them in clown clothes , playing a college football fight song on untuned instruments .",0,1,0.54305923,0,0.0328879184246472,0,2.6206939e-09,0,0.007143337,31,False,False
+556,but it 's too long and too convoluted and it ends in a muddle .,0,1,0.65448684,0,0.4301476029331375,0,5.3827154e-08,0,0.14964882,15,False,True
+557,one of the best films of the year with its exploration of the obstacles to happiness faced by five contemporary individuals ... a psychological masterpiece .,1,1,0.93304145,1,0.7941061699398029,1,1.0,1,0.9963092,26,False,False
+558,"although german cooking does not come readily to mind when considering the world 's best cuisine , mostly martha could make deutchland a popular destination for hungry tourists .",1,1,0.75967145,0,0.4396464749884007,1,1.0,1,0.99152714,29,True,True
+559,"if the first men in black was money , the second is small change .",0,1,0.77820385,1,0.5819357626299294,0,1.8368872e-05,0,0.41478962,15,False,False
+560,do n't be fooled by the impressive cast list - eye see you is pure junk .,0,0,0.11422795,0,0.1250693103031788,0,1.4409722e-08,0,0.0008454508,17,True,False
+561,"another one of those estrogen overdose movies like `` divine secrets of the ya ya sisterhood , '' except that the writing , acting and character development are a lot better .",1,1,0.53874624,0,0.3837602900817825,1,1.0,0,0.068427496,32,False,False
+562,scorsese does n't give us a character worth giving a damn about .,0,0,0.10192836,0,0.0299538972532423,0,1.9094587e-08,0,0.0006569661,13,True,False
+563,"with rabbit-proof fence , noyce has tailored an epic tale into a lean , economical movie .",1,1,0.989921,1,0.7412400709208793,1,1.0,1,0.9998062,17,False,False
+564,the plot convolutions ultimately add up to nothing more than jerking the audience 's chain .,0,0,0.22789328,0,0.0125106736235258,0,1.2848826e-08,0,0.0012092406,16,True,False
+565,there are some wonderfully fresh moments that smooth the moral stiffness with human kindness and hopefulness .,1,1,0.99705005,1,0.8581119139016299,1,1.0,1,0.9999486,17,False,False
+566,does little more than play an innocuous game of fill-in - the-blanks with a tragic past .,0,0,0.15999259,0,0.3128813213458226,0,1.6691874e-07,0,0.0037987297,17,False,False
+567,"feature debuter d.j. caruso directs a crack ensemble cast , bringing screenwriter tony gayton 's narcotics noir to life .",1,1,0.98030293,1,0.774631131175532,1,1.0,1,0.9986035,20,False,False
+568,"it does nothing new with the old story , except to show fisticuffs in this sort of stop-go slow motion that makes the gang rumbles look like they 're being streamed over a 28k modem .",0,0,0.09699676,0,0.036409847832635,0,6.50087e-09,0,0.00039241722,36,True,False
+569,"one of those energetic surprises , an original that pleases almost everyone who sees it .",1,1,0.9675176,1,0.8616379410890004,1,1.0,1,0.99987006,16,False,False
+570,"seldahl 's barbara is a precise and moving portrait of someone whose world is turned upside down , first by passion and then by illness .",1,1,0.7933494,1,0.7177932539660679,1,0.9999993,1,0.96973544,26,False,False
+571,"passable entertainment , but it 's the kind of motion picture that wo n't make much of a splash when it 's released , and will not be remembered long afterwards .",0,0,0.16658005,0,0.3115366144479719,0,0.0009954614,0,0.021482622,32,True,True
+572,the film 's tone and pacing are off almost from the get-go .,0,0,0.07432396,0,0.0334955164600516,0,2.8340565e-09,0,0.00034952306,13,False,False
+573,lovely and poignant .,1,1,0.96949446,1,0.8524239002492457,1,1.0,1,0.9995498,4,False,False
+574,"a broad , melodramatic estrogen opera that 's pretty toxic in its own right .",0,1,0.54517317,0,0.2722818031531244,0,2.8687124e-08,0,0.0047966857,15,False,False
+575,"( director ) o'fallon manages to put some lovely pictures up on the big screen , but his skill at telling a story -- he also contributed to the screenplay -- falls short .",0,0,0.25412774,0,0.264826154541279,0,8.885882e-05,0,0.009600988,34,False,True
+576,"offers very little genuine romance and even fewer laughs ... a sad sitcom of a movie , largely devoid of charm .",0,0,0.03086477,0,0.040579578331809,0,9.144958e-09,0,0.00028866148,22,False,False
+577,"though only 60 minutes long , the film is packed with information and impressions .",1,1,0.9915229,1,0.8928682049224986,1,1.0,1,0.999948,15,False,True
+578,just not campy enough,0,1,0.8547061,0,0.4923848285328493,0,3.9191673e-05,1,0.6945148,4,True,False
+579,"every dance becomes about seduction , where backstabbing and betrayals are celebrated , and sex is currency .",0,1,0.55562925,0,0.0745060426311026,0,1.7981968e-07,0,0.009841289,18,False,False
+580,"it takes a certain kind of horror movie to qualify as ` worse than expected , ' but ghost ship somehow manages to do exactly that .",0,0,0.09406381,0,0.2236297255727261,0,1.9054422e-08,0,0.0020858909,27,False,True
+581,"it can not be enjoyed , even on the level that one enjoys a bad slasher flick , primarily because it is dull .",0,0,0.01751297,0,0.1268964075346303,0,4.733064e-08,0,0.00060452585,24,True,False
+582,"despite all evidence to the contrary , this clunker has somehow managed to pose as an actual feature movie , the kind that charges full admission and gets hyped on tv and purports to amuse small children and ostensible adults .",0,0,0.08434474,0,0.032038464565337,0,1.10531655e-08,0,0.00039539122,41,False,True
+583,it 's just filler .,0,0,0.44659087,0,0.2209886274153856,0,9.036902e-08,0,0.02351865,5,False,False
+584,a hamfisted romantic comedy that makes our girl the hapless facilitator of an extended cheap shot across the mason-dixon line .,0,0,0.29927635,0,0.123307199889002,0,7.693515e-09,0,0.0014784721,21,False,False
+585,"one of those pictures whose promising , if rather precious , premise is undercut by amateurish execution .",0,0,0.30277988,1,0.5608859562231596,0,4.8540375e-08,0,0.0039477763,18,False,False
+586,"the humor is n't as sharp , the effects not as innovative , nor the story as imaginative as in the original .",0,1,0.5989886,0,0.4337629248283028,0,1.0059483e-05,0,0.33830848,23,True,False
+587,director uwe boll and the actors provide scant reason to care in this crude '70s throwback .,0,0,0.20893894,0,0.0474725306411408,0,2.9453455e-09,0,0.0009651286,17,False,False
+588,"... a story we have n't seen on the big screen before , and it 's a story that we as americans , and human beings , should know .",1,0,0.35100687,0,0.3571472384730587,1,1.0,1,0.9209486,30,True,False
+589,if your taste runs to ` difficult ' films you absolutely ca n't miss it .,1,1,0.9675809,1,0.8076258612018585,0,3.57475e-07,1,0.9897886,16,True,False
+590,"this movie is something of an impostor itself , stretching and padding its material in a blur of dead ends and distracting camera work .",0,0,0.22591521,0,0.0583331072554837,0,6.7944e-09,0,0.0010461425,25,False,False
+591,i got a headache watching this meaningless downer .,0,0,0.014639479,0,0.025532298637191,0,2.425634e-08,0,0.00061798055,9,False,False
+592,zaidan 's script has barely enough plot to string the stunts together and not quite enough characterization to keep the faces straight .,0,0,0.021646574,0,0.0227261657701011,0,3.6407641e-09,0,0.00017046416,23,True,False
+593,the terrific and bewilderingly underrated campbell scott gives a star performance that is nothing short of mesmerizing .,1,1,0.9397695,1,0.5958381691605786,1,0.9999999,1,0.9961733,18,True,False
+594,"building slowly and subtly , the film , sporting a breezy spontaneity and realistically drawn characterizations , develops into a significant character study that is both moving and wise .",1,1,0.9890026,1,0.7524402161408152,1,1.0,1,0.9998802,30,False,False
+595,"all the amped-up tony hawk-style stunts and thrashing rap-metal ca n't disguise the fact that , really , we 've been here , done that .",0,0,0.36127037,0,0.0400465144144529,1,0.720727,0,0.037041046,26,True,False
+596,"the director knows how to apply textural gloss , but his portrait of sex-as-war is strictly sitcom .",0,0,0.39422464,0,0.0910989283690643,0,2.6963565e-07,0,0.0013505188,18,False,True
+597,"visually rather stunning , but ultimately a handsome-looking bore , the true creativity would have been to hide treasure planet entirely and completely reimagine it .",0,1,0.81637204,0,0.3839432419154838,1,1.0,1,0.68876123,26,False,True
+598,"nonsensical , dull `` cyber-horror '' flick is a grim , hollow exercise in flat scares and bad acting .",0,0,0.10324108,0,0.0241004072706053,0,3.5165482e-09,0,0.0007387329,20,False,False
+599,big fat waste of time .,0,0,0.24653335,0,0.2140938919881588,0,2.6008069e-08,0,0.007833095,6,False,False
+600,"professionally speaking , it 's tempting to jump ship in january to avoid ridiculous schlock like this shoddy suspense thriller .",0,0,0.058893796,0,0.0737914470977849,0,4.3905303e-08,0,0.00046725012,21,False,False
+601,fancy a real downer ?,0,0,0.31762385,0,0.3081261000922524,0,0.0031101245,0,0.1517536,5,False,False
+602,"instead , he shows them the respect they are due .",1,1,0.91678816,0,0.2972514409626134,1,1.0,1,0.93159586,11,False,False
+603,"first-time writer-director serry shows a remarkable gift for storytelling with this moving , effective little film .",1,1,0.9754286,1,0.8064667303207992,1,1.0,1,0.9996886,17,False,False
+604,vera 's technical prowess ends up selling his film short ; he smoothes over hard truths even as he uncovers them .,0,0,0.20779058,0,0.0266788250314999,0,3.6969155e-07,0,0.0019877816,22,False,False
+605,puts a human face on a land most westerners are unfamiliar with .,1,1,0.89111054,1,0.7512671108917396,1,1.0,1,0.9961902,13,False,False
+606,makes for a pretty unpleasant viewing experience .,0,0,0.10086167,0,0.293580293062979,0,1.5231025e-08,0,0.0006091877,8,False,False
+607,ahhhh ... revenge is sweet !,1,1,0.92542994,0,0.4039165537754801,1,1.0,1,0.99405706,6,False,False
+608,"highbrow self-appointed guardians of culture need not apply , but those who loved cool as ice have at last found a worthy follow-up .",1,1,0.61834484,0,0.4068762722107553,1,1.0,1,0.97442096,24,True,True
+609,"nine queens is not only than a frighteningly capable debut and genre piece , but also a snapshot of a dangerous political situation on the verge of coming to a head .",1,1,0.64915913,0,0.2031264096346835,0,0.27571133,1,0.5950376,32,True,True
+610,like you could n't smell this turkey rotting from miles away .,0,0,0.034359574,0,0.077736075419266,0,1.561694e-05,0,0.0028751527,12,True,False
+611,the performances take the movie to a higher level .,1,1,0.9908188,1,0.8204073281766496,1,1.0,1,0.99983096,10,False,False
+612,davis ... is so enamored of her own creation that she ca n't see how insufferable the character is .,0,0,0.37421167,0,0.0304757864036031,0,3.1273486e-09,0,0.004030146,20,True,False
+613,... takes the beauty of baseball and melds it with a story that could touch anyone regardless of their familiarity with the sport,1,1,0.8661414,1,0.549830946981406,1,1.0,1,0.99958664,23,False,False
+614,"against all odds in heaven and hell , it creeped me out just fine .",1,1,0.70190626,0,0.2808350486040157,0,0.40989515,0,0.49765012,15,False,False
+615,"as the latest bid in the tv-to-movie franchise game , i spy makes its big-screen entry with little of the nervy originality of its groundbreaking small-screen progenitor .",0,1,0.5662631,0,0.0753807596639908,0,5.226808e-07,0,0.008714481,28,False,False
+616,"there 's really only one good idea in this movie , but the director runs with it and presents it with an unforgettable visual panache .",1,1,0.9757505,1,0.649686671890436,1,1.0,1,0.99925894,26,False,True
+617,"the so-inept - it 's - surreal dubbing ( featuring the voices of glenn close , regis philbin and breckin meyer ) brings back memories of cheesy old godzilla flicks .",0,1,0.8535784,0,0.2168484779283538,0,4.0646988e-08,0,0.030347437,31,False,False
+618,"without non-stop techno or the existential overtones of a kieslowski morality tale , maelström is just another winter sleepers .",0,1,0.8026993,0,0.392286949697837,0,1.3165571e-06,0,0.08130123,20,True,False
+619,an unclassifiably awful study in self - and audience-abuse .,0,0,0.13823396,0,0.3749440548984342,0,1.3139791e-07,0,0.0016510086,10,False,False
+620,the moviegoing equivalent of going to a dinner party and being forced to watch the host and hostess 's home video of their baby 's birth .,0,0,0.034443337,0,0.1072041323088105,0,8.382862e-09,0,0.00052630925,27,False,False
+621,"kinnear does n't aim for our sympathy , but rather delivers a performance of striking skill and depth .",1,1,0.99035186,1,0.9243043423120524,1,1.0,1,0.9998017,19,True,True
+622,few films capture so perfectly the hopes and dreams of little boys on baseball fields as well as the grown men who sit in the stands .,1,1,0.997735,1,0.5445331069176551,1,1.0,1,0.999951,27,False,False
+623,"it is amusing , and that 's all it needs to be .",1,1,0.8441422,0,0.4830955613611177,1,1.0,1,0.94329613,13,False,False
+624,"challenging , intermittently engrossing and unflaggingly creative .",1,1,0.99301636,1,0.9375349823526048,1,1.0,1,0.99991584,8,False,False
+625,for the most part stevens glides through on some solid performances and witty dialogue .,1,1,0.9931195,1,0.760939596847746,1,1.0,1,0.9998336,15,False,False
+626,this flick is about as cool and crowd-pleasing as a documentary can get .,1,1,0.9470978,0,0.399174023392109,1,1.0,1,0.999516,14,False,False
+627,nervous breakdowns are not entertaining .,0,0,0.16383596,0,0.0961399197005777,0,6.195561e-08,0,0.0035883612,6,True,False
+628,"writer-director 's mehta 's effort has tons of charm and the whimsy is in the mixture , the intoxicating masala , of cultures and film genres .",1,1,0.9976222,1,0.8699863220060062,1,1.0,1,0.99993813,27,False,False
+629,"excessive , profane , packed with cartoonish violence and comic-strip characters .",0,0,0.46476397,0,0.4083572162838127,0,8.867825e-09,0,0.0019296785,12,False,False
+630,a taut psychological thriller that does n't waste a moment of its two-hour running time .,1,1,0.95793456,1,0.87338029040893,1,1.0,1,0.99910164,16,True,False
+631,burns never really harnesses to full effect the energetic cast .,0,1,0.9134367,0,0.3908790529999543,0,9.871814e-07,0,0.074991226,11,True,False
+632,just embarrassment and a vague sense of shame .,0,0,0.17476429,0,0.4050861863506166,0,1.5751893e-06,0,0.033714425,9,False,False
+633,"still , as a visual treat , the film is almost unsurpassed .",1,1,0.91192245,1,0.6273281455289461,1,1.0,1,0.9981036,13,False,False
+634,"harris commands the screen , using his frailty to suggest the ravages of a life of corruption and ruthlessness .",1,1,0.51134586,0,0.381730442781974,1,0.66622627,1,0.9315039,20,False,False
+635,or emptying rat traps .,0,0,0.37659806,0,0.3717089443913318,0,2.4127662e-06,0,0.10871603,5,False,False
+636,"offers much to enjoy ... and a lot to mull over in terms of love , loyalty and the nature of staying friends .",1,1,0.9807638,1,0.7217566981272153,1,1.0,1,0.99935025,24,False,False
+637,the piquant story needs more dramatic meat on its bones .,0,1,0.80059946,1,0.5143062686485388,1,1.0,0,0.43537727,11,False,False
+638,my wife is an actress is an utterly charming french comedy that feels so american in sensibility and style it 's virtually its own hollywood remake .,1,1,0.97090334,1,0.5951742874815421,1,1.0,1,0.99953115,27,False,False
+639,indifferently implausible popcorn programmer of a movie .,0,0,0.36734915,0,0.2139845780997221,0,2.6537831e-08,0,0.0025058412,8,False,False
+640,"an important movie , a reminder of the power of film to move us and to make us examine our values .",1,1,0.7654626,1,0.6141576969031108,1,1.0,1,0.9961301,22,False,False
+641,the magic of the film lies not in the mysterious spring but in the richness of its performances .,1,1,0.82830226,1,0.7236341595552217,1,1.0,1,0.9949431,19,True,True
+642,"this re-do is so dumb and so exploitative in its violence that , ironically , it becomes everything that the rather clumsy original was railing against .",0,0,0.10909734,0,0.0246245635871759,0,8.9365235e-09,0,0.0030943984,27,False,False
+643,"the jabs it employs are short , carefully placed and dead-center .",1,1,0.81983304,1,0.6257397220863548,1,1.0,1,0.99604475,12,False,False
+644,"while locals will get a kick out of spotting cleveland sites , the rest of the world will enjoy a fast-paced comedy with quirks that might make the award-winning coen brothers envious .",1,1,0.93297017,0,0.2357810809473154,1,1.0,1,0.9967554,33,False,True
+645,"the words , ` frankly , my dear , i do n't give a damn , ' have never been more appropriate .",0,1,0.5264103,0,0.1678544679574999,1,0.95292586,1,0.6439523,23,True,False
+646,"the longer the movie goes , the worse it gets , but it 's actually pretty good in the first few minutes .",0,1,0.6536159,1,0.5775224842041466,1,0.9999999,1,0.5857316,23,False,True
+647,too much of the humor falls flat .,0,0,0.4236788,0,0.215454614694247,0,6.979768e-08,0,0.0032768878,8,False,False
+648,"further proof that the epicenter of cool , beautiful , thought-provoking foreign cinema is smack-dab in the middle of dubya 's axis of evil .",1,1,0.56526595,0,0.1752158835637424,0,8.893813e-08,0,0.07169903,25,False,False
+649,the film 's few ideas are stretched to the point of evaporation ; the whole central section is one big chase that seems to have no goal and no urgency .,0,0,0.026317496,0,0.0276541221610717,0,7.3757582e-09,0,0.0003220513,31,True,False
+650,"too slow , too long and too little happens .",0,0,0.17237529,0,0.1934739059578383,0,3.0093338e-07,0,0.002565982,10,False,False
+651,"due to some script weaknesses and the casting of the director 's brother , the film trails off into inconsequentiality .",0,0,0.19423585,0,0.2955375619063343,0,1.4184264e-08,0,0.0016041198,21,False,False
+652,very bad .,0,0,0.047249883,1,0.6709829745572317,0,3.2265126e-07,0,0.0027466922,3,False,False
+653,"a lackluster , unessential sequel to the classic disney adaptation of j.m. barrie 's peter pan .",0,0,0.07579776,0,0.1029863979747628,0,2.2914952e-07,0,0.0009852749,17,False,False
+654,a science-fiction pastiche so lacking in originality that if you stripped away its inspirations there would be precious little left .,0,0,0.24275146,0,0.1551812610101959,0,9.562397e-09,0,0.0010422986,21,False,False
+655,"birthday girl is an amusing joy ride , with some surprisingly violent moments .",1,1,0.88814974,1,0.5725688849067345,0,0.043561976,1,0.9299851,14,False,False
+656,"so much facile technique , such cute ideas , so little movie .",1,1,0.9188164,0,0.4735937156355289,1,1.0,1,0.782076,13,False,False
+657,"expect the same-old , lame-old slasher nonsense , just with different scenery .",0,0,0.15773042,0,0.0812877376005883,0,4.6675304e-08,0,0.001030384,13,False,False
+658,"a smart , witty follow-up .",1,1,0.95927584,1,0.834623717297179,1,1.0,1,0.9998374,6,False,False
+659,chabrol has taken promising material for a black comedy and turned it instead into a somber chamber drama .,0,1,0.53281826,0,0.1229405565922208,0,9.703247e-08,0,0.0011624155,19,False,False
+660,"like mike is a winner for kids , and no doubt a winner for lil bow wow , who can now add movies to the list of things he does well .",1,1,0.995849,0,0.2316934916911673,1,1.0,1,0.9998109,32,True,False
+661,"it 's another video movie photographed like a film , with the bad lighting that 's often written off as indie film naturalism .",0,0,0.07537556,0,0.2004430579862748,0,1.13720136e-08,0,0.0005548373,24,False,False
+662,there 's not enough here to justify the almost two hours .,0,0,0.48534626,1,0.6499955646823996,0,5.193002e-07,0,0.029365137,12,True,False
+663,"it will grip even viewers who are n't interested in rap , as it cuts to the heart of american society in an unnerving way .",1,1,0.8542085,1,0.5602737368113785,1,0.9656036,1,0.96020037,26,True,False
+664,"the film is beautifully mounted , but , more to the point , the issues are subtly presented , managing to walk a fine line with regard to the question of joan 's madness .",1,1,0.9925567,1,0.8552507588143176,1,1.0,1,0.99947935,35,False,True
+665,"and if you 're not nearly moved to tears by a couple of scenes , you 've got ice water in your veins .",1,1,0.80335224,0,0.2415522662606649,1,0.967534,1,0.9314023,24,True,False
+666,richard gere and diane lane put in fine performances as does french actor oliver martinez .,1,1,0.9947344,1,0.874152748734713,1,1.0,1,0.9998598,16,False,False
+667,"good film , but very glum .",1,0,0.2626822,0,0.2883020936615863,0,7.0052006e-06,0,0.020752333,7,False,True
+668,there are plot holes big enough for shamu the killer whale to swim through .,0,1,0.77084506,0,0.2727917312818564,0,1.0229098e-06,0,0.16813277,15,False,False
+669,"preaches to two completely different choirs at the same time , which is a pretty amazing accomplishment .",1,1,0.98977846,1,0.6651778063912731,1,1.0,1,0.9997372,18,False,False
+670,verbinski implements every hack-artist trick to give us the ooky-spookies .,0,1,0.79581183,0,0.1831630442210751,1,0.99999976,1,0.5957002,11,False,False
+671,two hours fly by -- opera 's a pleasure when you do n't have to endure intermissions -- and even a novice to the form comes away exhilarated .,1,1,0.99908495,1,0.9294961796239642,1,1.0,1,0.9999461,29,True,False
+672,"in all , this is a watchable movie that 's not quite the memorable experience it might have been .",0,1,0.90937245,1,0.5982566462914564,1,0.9999943,1,0.75330716,20,True,False
+673,"drops you into a dizzying , volatile , pressure-cooker of a situation that quickly snowballs out of control , while focusing on the what much more than the why .",1,0,0.31372523,0,0.3036604247103451,0,1.5870722e-08,0,0.0048861527,30,False,True
+674,atom egoyan has conjured up a multilayered work that tackles any number of fascinating issues,1,1,0.93324333,1,0.8210477025726337,1,1.0,1,0.99936014,15,False,False
+675,slick piece of cross-promotion .,1,1,0.6065731,0,0.4280860193163043,1,1.0,0,0.38890448,5,False,False
+676,"well-nigh unendurable ... though the picture strains to become cinematic poetry , it remains depressingly prosaic and dull .",0,0,0.09057259,0,0.1106199145463277,0,3.247752e-08,0,0.000731693,19,False,True
+677,"majidi is an unconventional storyteller , capable of finding beauty in the most depressing places .",1,1,0.9599247,1,0.7309420148073806,1,1.0,1,0.999175,16,False,False
+678,"the movie is n't just hilarious : it 's witty and inventive , too , and in hindsight , it is n't even all that dumb .",1,1,0.9307367,1,0.561110758249672,1,1.0,1,0.99454296,27,True,False
+679,filmmakers who can deftly change moods are treasures and even marvels .,1,1,0.9140887,0,0.4305055703883194,1,1.0,1,0.9992724,12,False,False
+680,"the vitality of the actors keeps the intensity of the film high , even as the strafings blend together .",1,1,0.92349994,1,0.7857600756470421,1,1.0,1,0.88664645,20,False,False
+681,( a ) shapeless blob of desperate entertainment .,0,0,0.11895882,0,0.3646111995963293,0,1.8408814e-08,0,0.002868522,9,False,False
+682,"in the end , the movie collapses on its shaky foundation despite the best efforts of director joe carnahan .",0,0,0.23299457,0,0.227577052326566,0,4.197103e-08,0,0.004102568,20,False,True
+683,true tale of courage -- and complicity -- at auschwitz is a harrowing drama that tries to tell of the unspeakable .,1,0,0.41456646,0,0.4787292336062507,1,0.9970336,0,0.44402793,22,False,False
+684,"a study in shades of gray , offering itself up in subtle plot maneuvers ...",1,1,0.5984461,1,0.5629114709826342,1,1.0,1,0.9730132,15,False,False
+685,no screen fantasy-adventure in recent memory has the showmanship of clones ' last 45 minutes .,1,1,0.9642342,1,0.580143912616142,1,0.9999999,1,0.9972198,16,True,False
+686,"more romantic , more emotional and ultimately more satisfying than the teary-eyed original .",1,1,0.975784,0,0.4520257718942472,1,1.0,1,0.9994356,14,False,False
+687,"this is a shameless sham , calculated to cash in on the popularity of its stars .",0,0,0.28601888,0,0.0594036079378436,0,6.432959e-07,0,0.013124679,17,False,False
+688,"if you 've ever entertained the notion of doing what the title of this film implies , what sex with strangers actually shows may put you off the idea forever .",0,0,0.008504256,0,0.0762009744189719,0,1.2070671e-09,0,2.6641845e-05,31,False,False
+689,"once the 50 year old benigni appears as the title character , we find ourselves longing for the block of wood to come back .",0,1,0.6714327,0,0.4035218739440375,0,0.02750517,1,0.82435477,25,False,False
+690,"stultifyingly , dumbfoundingly , mind-numbingly bad .",0,0,0.039629404,0,0.3419691414085425,0,1.3965003e-07,0,0.006354632,7,False,False
+691,"an effectively creepy , fear-inducing ( not fear-reducing ) film from japanese director hideo nakata , who takes the superstitious curse on chain letters and actually applies it .",1,1,0.7670259,0,0.3098228921589117,0,0.0053599067,1,0.56749284,29,True,False
+692,"sustains its dreamlike glide through a succession of cheesy coincidences and voluptuous cheap effects , not the least of which is rebecca romijn-stamos .",0,1,0.7757043,0,0.3034230692849605,0,6.4268266e-07,0,0.19469357,24,True,False
+693,"because of an unnecessary and clumsy last scene , ` swimfan ' left me with a very bad feeling .",0,0,0.013086049,0,0.0676196885123851,0,5.0501352e-08,0,0.0005317998,20,False,False
+694,no aspirations to social import inform the movie version .,0,0,0.28780848,0,0.418902648472008,0,5.283618e-06,0,0.0035513716,10,True,False
+695,"sit through this one , and you wo n't need a magic watch to stop time ; your dvd player will do it for you .",0,1,0.9767526,0,0.4931601787830661,1,1.0,1,0.99930346,26,True,False
+696,"for the first time in years , de niro digs deep emotionally , perhaps because he 's been stirred by the powerful work of his co-stars .",1,1,0.9936597,1,0.6693636061022012,1,1.0,1,0.9996377,27,False,False
+697,not since tom cruise in risky business has an actor made such a strong impression in his underwear .,1,1,0.930034,0,0.3156884388959026,1,1.0,1,0.99627703,19,True,False
+698,"an interesting story with a pertinent ( cinematically unique ) message , told fairly well and scored to perfection , i found myself struggling to put my finger on that elusive `` missing thing . ''",1,1,0.74908507,1,0.6375778911230966,1,0.9999856,1,0.87269354,36,False,False
+699,"... routine , harmless diversion and little else .",1,0,0.36053917,0,0.4573459486238162,1,1.0,0,0.32987306,9,False,False
+700,"is the time really ripe for a warmed-over james bond adventure , with a village idiot as the 007 clone ?",0,1,0.75927705,0,0.084943618220095,0,2.7996089e-08,0,0.035907626,21,False,False
+701,"even the finest chef ca n't make a hotdog into anything more than a hotdog , and robert de niro ca n't make this movie anything more than a trashy cop buddy comedy .",0,0,0.021172494,0,0.0161611063032131,0,6.815947e-09,0,0.00032539922,34,True,False
+702,"the reality of the new live-action pinocchio he directed , cowrote and starred in borders on the grotesque .",0,0,0.22250208,0,0.1545055324964167,0,3.7275716e-09,0,0.0009891536,19,False,False
+703,"samira makhmalbaf 's new film blackboards is much like the ethos of a stream of consciousness , although , it 's unfortunate for the viewer that the thoughts and reflections coming through are torpid and banal",0,1,0.5541623,0,0.4153229158827298,0,1.2057236e-06,0,0.49415332,36,False,True
+704,a bloated gasbag thesis grotesquely impressed by its own gargantuan aura of self-importance ...,0,0,0.21017742,0,0.1747025529592335,0,3.3976733e-08,0,0.008261969,14,False,False
+705,"every time you look , sweet home alabama is taking another bummer of a wrong turn .",0,0,0.35629967,0,0.0321787785834392,0,6.470664e-08,0,0.025613721,17,False,False
+706,how do you spell cliché ?,0,0,0.4118,0,0.2837084459842567,0,3.1388723e-07,0,0.12103452,6,False,False
+707,no telegraphing is too obvious or simplistic for this movie .,0,1,0.9789619,0,0.2588858632892428,1,1.0,1,0.9989728,11,True,False
+708,"director of photography benoit delhomme shot the movie in delicious colors , and the costumes and sets are grand .",1,1,0.9982686,1,0.8812427000957689,1,1.0,1,0.999936,20,False,False
+709,i thought my own watch had stopped keeping time as i slogged my way through clockstoppers .,0,0,0.37782133,0,0.2626214599111341,0,1.6629463e-07,0,0.052620474,17,False,False
+710,"less dizzying than just dizzy , the jaunt is practically over before it begins .",0,1,0.87608045,1,0.8570105248745673,1,1.0,1,0.99774384,15,False,False
+711,overall the film feels like a low-budget tv pilot that could not find a buyer to play it on the tube .,0,0,0.031490423,0,0.0455723301192867,0,9.021571e-09,0,0.0004993882,22,True,False
+712,they should have called it gutterball .,0,0,0.116953775,0,0.0667806534447098,0,1.7147254e-08,0,0.0014110302,7,False,False
+713,corpus collosum -- while undeniably interesting -- wore out its welcome well before the end credits rolled about 45 minutes in .,0,0,0.055112462,0,0.0165644737890547,0,3.760552e-07,0,0.0020381585,22,False,True
+714,( a ) n utterly charming and hilarious film that reminded me of the best of the disney comedies from the 60s .,1,1,0.99722594,1,0.7400315469480276,1,1.0,1,0.9998989,23,False,False
+715,"there 's too much falseness to the second half , and what began as an intriguing look at youth fizzles into a dull , ridiculous attempt at heart-tugging .",0,0,0.26208347,0,0.0857082165467283,0,5.2588045e-09,0,0.0013110783,29,False,False
+716,"wince-inducing dialogue , thrift-shop costumes , prosthetic makeup by silly putty and kmart blue-light-special effects all conspire to test trekkie loyalty .",0,1,0.5816234,0,0.1576515392293067,0,2.190642e-08,0,0.0074414033,22,False,False
+717,a rigorously structured and exquisitely filmed drama about a father and son connection that is a brief shooting star of love .,1,1,0.9130629,1,0.7870135553305786,1,1.0,1,0.9990428,22,False,False
+718,"this is human comedy at its most amusing , interesting and confirming .",1,1,0.96070004,1,0.6257072299260346,1,1.0,1,0.9996575,13,False,False
+719,"whaley 's determination to immerse you in sheer , unrelenting wretchedness is exhausting .",0,1,0.6667952,0,0.1115924519969807,0,1.8852923e-07,0,0.041044496,14,False,False
+720,worth watching for dong jie 's performance -- and for the way it documents a culture in the throes of rapid change .,1,1,0.9867823,1,0.807249561385838,1,1.0,1,0.9991697,23,False,False
+721,"a poignant , artfully crafted meditation on mortality .",1,1,0.96774566,1,0.813871218066309,1,1.0,1,0.9990029,9,False,False
+722,"too restrained to be a freak show , too mercenary and obvious to be cerebral , too dull and pretentious to be engaging ... the isle defies an easy categorization .",0,1,0.742413,1,0.6925603141229503,0,2.5881195e-07,1,0.57650846,31,False,False
+723,"vera 's three actors -- mollà , gil and bardem -- excel in insightful , empathetic performances .",1,1,0.9837847,1,0.7162106236257351,1,1.0,1,0.9998344,18,False,False
+724,it 's everything you do n't go to the movies for .,0,1,0.75427705,1,0.6683423497418111,0,4.2207075e-06,0,0.41584465,12,True,False
+725,"( grant 's ) bumbling magic takes over the film , and it turns out to be another winning star vehicle .",1,1,0.9573095,1,0.5420309227342758,1,1.0,1,0.9984036,22,False,False
+726,"it gets onto the screen just about as much of the novella as one could reasonably expect , and is engrossing and moving in its own right .",1,1,0.9940346,1,0.8960446193667899,1,1.0,1,0.9999242,28,False,False
+727,"velocity represents everything wrong with '' independent film '' as a commodified , sold-out concept on the american filmmaking scene .",0,0,0.20864528,0,0.1971431516338163,0,2.276917e-08,0,0.0016269216,21,False,False
+728,"but taken as a stylish and energetic one-shot , the queen of the damned can not be said to suck .",1,1,0.9785579,1,0.8395747995266647,1,1.0,1,0.9992487,21,True,True
+729,the piece plays as well as it does thanks in large measure to anspaugh 's three lead actresses .,1,1,0.96045166,1,0.7391252198484617,1,1.0,1,0.999295,19,False,False
+730,"suffocated by its fussy script and uptight characters , this musty adaptation is all the more annoying since it 's been packaged and sold back to us by hollywood .",0,0,0.14991891,0,0.0257665836232626,0,1.6513582e-08,0,0.0024496317,30,False,False
+731,but what are adults doing in the theater at all ?,0,0,0.47061872,0,0.2307822645815657,0,9.1464614e-08,0,0.041223094,11,False,True
+732,like being trapped at a perpetual frat party ... how can something so gross be so boring ?,0,0,0.105167456,0,0.1302220843145556,0,7.1809474e-08,0,0.0023406637,18,False,False
+733,"the man from elysian fields is a cold , bliss-less work that groans along thinking itself some important comment on how life throws us some beguiling curves .",0,0,0.049648568,0,0.1069824245176004,0,1.9797528e-07,0,0.0019363536,28,False,False
+734,this is n't even madonna 's swept away .,0,0,0.397985,0,0.4177535155005771,0,0.1512696,0,0.06379354,9,True,False
+735,the experience of going to a film festival is a rewarding one ; the experiencing of sampling one through this movie is not .,0,0,0.3990466,1,0.7704335622685786,0,1.4933952e-05,0,0.019474195,24,True,False
+736,american chai encourages rueful laughter at stereotypes only an indian-american would recognize .,0,1,0.89733875,0,0.4140014840332111,1,1.0,1,0.99302506,13,False,False
+737,my big fat greek wedding uses stereotypes in a delightful blend of sweet romance and lovingly dished out humor .,1,1,0.996079,1,0.6526316462798386,1,1.0,1,0.9997869,20,False,False
+738,... a magnificent drama well worth tracking down .,1,1,0.9145114,1,0.7695928356408197,1,1.0,1,0.9950742,9,False,False
+739,"oscar wilde 's masterpiece , the importance of being earnest , may be the best play of the 19th century .",1,0,0.27127585,1,0.584145937964144,1,0.99999964,1,0.5769238,21,False,False
+740,"jose campanella delivers a loosely autobiographical story brushed with sentimentality but brimming with gentle humor , bittersweet pathos , and lyric moments that linger like snapshots of memory .",1,1,0.9970011,1,0.8715077886436531,1,1.0,1,0.9999505,29,False,True
+741,but it still jingles in the pocket .,1,1,0.9306572,1,0.8233599063097548,1,1.0,1,0.9834907,8,False,True
+742,"it 's a demented kitsch mess ( although the smeary digital video does match the muddled narrative ) , but it 's savvy about celebrity and has more guts and energy than much of what will open this year .",1,1,0.86547965,1,0.5463657075477312,1,0.9999993,1,0.9470702,40,False,True
+743,"you really have to wonder how on earth anyone , anywhere could have thought they 'd make audiences guffaw with a script as utterly diabolical as this .",0,0,0.056672815,0,0.0208721429235522,0,7.626339e-09,0,0.0006545836,28,False,False
+744,one from the heart .,1,0,0.47948942,1,0.8521553528503667,1,1.0,1,0.9465529,5,False,False
+745,made with no discernible craft and monstrously sanctimonious in dealing with childhood loss .,0,0,0.021406492,0,0.1904239634382391,0,7.909174e-08,0,0.00078188634,14,True,False
+746,people cinema at its finest .,1,1,0.8888417,1,0.7569701863878668,1,1.0,1,0.997282,6,False,False
+747,"what 's surprising about full frontal is that despite its overt self-awareness , parts of the movie still manage to break past the artifice and thoroughly engage you .",1,1,0.9849561,0,0.4742718191391626,1,1.0,1,0.9994266,29,False,True
+748,"and when you 're talking about a slapstick comedy , that 's a pretty big problem .",0,0,0.3510642,0,0.124896039156608,0,1.1628777e-08,0,0.003482696,17,False,False
+749,a working class `` us vs. them '' opera that leaves no heartstring untugged and no liberal cause unplundered .,1,1,0.88731486,0,0.1673089705384601,1,0.9755539,1,0.9061278,20,True,False
+750,"nelson 's brutally unsentimental approach ... sucks the humanity from the film , leaving behind an horrific but weirdly unemotional spectacle .",0,0,0.32013264,0,0.1938915190874922,0,1.1372925e-08,0,0.0013934883,22,False,True
+751,one long string of cliches .,0,0,0.23389976,0,0.1623766673266298,0,3.907492e-08,0,0.0115288235,6,False,False
+752,like watching a dress rehearsal the week before the show goes up : everything 's in place but something 's just a little off-kilter .,0,1,0.9461539,1,0.651692709488182,0,9.445866e-05,1,0.53404206,25,False,True
+753,it 's hard to imagine alan arkin being better than he is in this performance .,1,1,0.9827679,1,0.6773404332139614,1,0.99999976,1,0.99830014,16,False,False
+754,the film will play equally well on both the standard and giant screens .,1,1,0.9519006,1,0.5427041393623864,1,1.0,1,0.9967499,14,False,False
+755,"... a fun little timewaster , helped especially by the cool presence of jean reno .",1,1,0.99788696,1,0.8423015547291495,1,1.0,1,0.99994636,16,False,False
+756,something like scrubbing the toilet .,0,0,0.2944305,1,0.665855918806872,1,0.9999981,0,0.11288439,6,False,False
+757,there 's enough melodrama in this magnolia primavera to make pta proud yet director muccino 's characters are less worthy of puccini than they are of daytime television .,0,0,0.06000053,0,0.0174544736862391,0,1.1427982e-08,0,0.0006393617,29,False,True
+758,"may be far from the best of the series , but it 's assured , wonderfully respectful of its past and thrilling enough to make it abundantly clear that this movie phenomenon has once again reinvented itself for a new generation .",1,1,0.9934778,0,0.40702169386505,1,1.0,1,0.9998982,42,False,True
+759,"if there 's one thing this world needs less of , it 's movies about college that are written and directed by people who could n't pass an entrance exam .",0,0,0.050056748,0,0.0010005809847345,0,4.9681597e-09,0,0.00033180363,31,True,False
+760,"writer/director joe carnahan 's grimy crime drama is a manual of precinct cliches , but it moves fast enough to cover its clunky dialogue and lapses in logic .",1,1,0.7871646,0,0.4300471642957753,1,0.99788994,1,0.6488332,29,False,True
+761,"the result is a gaudy bag of stale candy , something from a halloween that died .",0,0,0.10504043,0,0.1615129833805022,0,6.1957266e-08,0,0.0037829122,17,False,False
+762,it 's a lovely film with lovely performances by buy and accorsi .,1,1,0.9715111,1,0.8522208803912595,1,1.0,1,0.9996835,13,False,False
+763,"there 's something auspicious , and daring , too , about the artistic instinct that pushes a majority-oriented director like steven spielberg to follow a.i. with this challenging report so liable to unnerve the majority .",1,1,0.97568387,0,0.4270402418474276,1,1.0,1,0.999458,36,False,False
+764,"movie fans , get ready to take off ... the other direction .",0,0,0.35098338,0,0.0624833304781998,0,1.6694657e-06,0,0.005433041,13,False,False
+765,not an objectionable or dull film ; it merely lacks everything except good intentions .,0,0,0.18873015,0,0.4734707947176432,0,2.6414573e-06,0,0.015903585,15,True,False
+766,"while its careful pace and seemingly opaque story may not satisfy every moviegoer 's appetite , the film 's final scene is soaringly , transparently moving .",1,1,0.96392107,0,0.4606371371850881,1,1.0,1,0.9991093,27,True,True
+767,a film about a young man finding god that is accessible and touching to the marrow .,1,1,0.9225205,1,0.7878799504046635,1,1.0,1,0.9991351,17,False,False
+768,a compelling spanish film about the withering effects of jealousy in the life of a young monarch whose sexual passion for her husband becomes an obsession .,1,1,0.82147413,1,0.6945620619412958,1,0.98700815,1,0.97813976,27,False,False
+769,an infectious cultural fable with a tasty balance of family drama and frenetic comedy .,1,1,0.9918366,1,0.8039331981289,1,1.0,1,0.9999281,15,False,False
+770,i do n't think i laughed out loud once .,0,0,0.25857675,0,0.4016815448674214,0,1.7040452e-07,0,0.04067345,10,True,False
+771,"very special effects , brilliantly bold colors and heightened reality ca n't hide the giant achilles ' heel in `` stuart little 2 `` : there 's just no story , folks .",0,0,0.07896916,0,0.0221761071404199,0,2.7279523e-08,0,0.0007251319,33,True,False
+772,"not the kind of film that will appeal to a mainstream american audience , but there is a certain charm about the film that makes it a suitable entry into the fest circuit .",1,1,0.96717036,1,0.8962838413125275,1,1.0,1,0.99846447,34,True,True
+773,it 's a beautiful madness .,1,1,0.54371136,1,0.7255242995381219,1,0.99999976,1,0.9052864,6,False,False
+774,"when the film ended , i felt tired and drained and wanted to lie on my own deathbed for a while .",0,1,0.57423437,0,0.2797180338883479,0,5.743657e-07,0,0.17579162,22,False,True
+775,not really bad so much as distasteful : we need kidnapping suspense dramas right now like we need doomsday thrillers .,0,0,0.069543965,0,0.0661246779875512,0,1.4517427e-07,0,0.0012625734,21,True,False
+776,"as ` chick flicks ' go , this one is pretty miserable , resorting to string-pulling rather than legitimate character development and intelligent plotting .",0,0,0.010784089,0,0.0090897503012225,0,2.8646538e-09,0,0.00017650802,25,False,False
+777,"by candidly detailing the politics involved in the creation of an extraordinary piece of music , ( jones ) calls our attention to the inherent conflict between commerce and creativity .",1,1,0.8149565,0,0.3192674675024781,0,0.3787597,1,0.9205838,31,False,False
+778,one of the most significant moviegoing pleasures of the year .,1,0,0.4019051,1,0.6171692202490432,1,1.0,1,0.95424855,11,False,False
+779,"prurient playthings aside , there 's little to love about this english trifle .",0,0,0.17958732,0,0.4732924239647591,0,1.7744564e-07,0,0.0095596155,14,False,False
+780,a grimly competent and stolid and earnest military courtroom drama .,1,1,0.6282898,1,0.5479570877127605,1,1.0,1,0.8794565,11,False,False
+781,at once half-baked and overheated .,0,1,0.50945455,1,0.592581696516747,0,9.653184e-08,0,0.008121605,6,False,False
+782,the structure the film takes may find matt damon and ben affleck once again looking for residuals as this officially completes a good will hunting trilogy that was never planned .,1,1,0.66086435,0,0.242767029988531,0,5.5814667e-07,0,0.20271558,31,True,False
+783,the movie does a good job of laying out some of the major issues that we encounter as we journey through life .,1,1,0.9951153,1,0.6791802256613886,1,1.0,1,0.999589,23,False,False
+784,very psychoanalytical -- provocatively so -- and also refreshingly literary .,1,1,0.99551815,1,0.9424011912340002,1,1.0,1,0.9998709,11,False,False
+785,"aside from minor tinkering , this is the same movie you probably loved in 1994 , except that it looks even better .",1,1,0.86034304,0,0.2819255745828286,1,1.0,1,0.9923768,23,False,False
+786,the film makes a fatal mistake : it asks us to care about a young man whose only apparent virtue is that he is not quite as unpleasant as some of the people in his life .,0,0,0.061711226,0,0.0360547867350289,0,4.3572914e-09,0,0.00036515147,37,True,False
+787,a valueless kiddie paean to pro basketball underwritten by the nba .,0,0,0.3873589,0,0.1386268044154254,0,1.8197058e-07,0,0.0036246735,12,False,False
+788,"based on a devilishly witty script by heather mcgowan and niels mueller , the film gets great laughs , but never at the expense of its characters",1,1,0.8984899,1,0.6154513486310186,1,1.0,1,0.997931,27,True,True
+789,"it 's as if you 're watching a movie that was made in 1978 but not released then because it was so weak , and it has been unearthed and released now , when it has become even weaker .",0,0,0.02129538,0,0.085191058378726,0,1.5305803e-09,0,0.00016960358,40,True,True
+790,that 's a cheat .,0,0,0.2904814,0,0.3244159003697052,0,1.2963336e-06,0,0.03637257,5,False,False
+791,"it 's somewhat clumsy and too lethargically paced -- but its story about a mysterious creature with psychic abilities offers a solid build-up , a terrific climax , and some nice chills along the way .",0,1,0.9496874,1,0.748491199134994,1,1.0,1,0.99778205,36,False,True
+792,it 's fun lite .,1,1,0.86544144,1,0.6806353214767052,1,1.0,1,0.957564,5,False,False
+793,"... an otherwise intense , twist-and-turn thriller that certainly should n't hurt talented young gaghan 's resume .",1,1,0.9603513,1,0.9035769239852304,1,1.0,1,0.9972681,18,True,False
+794,it confirms fincher 's status as a film maker who artfully bends technical know-how to the service of psychological insight .,1,1,0.9654207,1,0.8008194166024634,1,1.0,1,0.99950385,21,False,False
+795,"the film contains no good jokes , no good scenes , barely a moment when carvey 's saturday night live-honed mimicry rises above the level of embarrassment .",0,0,0.02191773,0,0.0487600795708391,0,6.502929e-09,0,0.00017726565,28,True,False
+796,"a fitfully amusing romp that , if nothing else , will appeal to fans of malcolm in the middle and its pubescent star , frankie muniz .",1,1,0.7167556,1,0.5428093069298495,1,0.9999999,1,0.8248238,27,True,False
+797,"it 's not original , and , robbed of the element of surprise , it does n't have any huge laughs in its story of irresponsible cops who love to play pranks .",0,0,0.15752426,0,0.1624138214357318,0,1.5946587e-07,0,0.007812843,33,True,False
+798,"though moonlight mile is replete with acclaimed actors and actresses and tackles a subject that 's potentially moving , the movie is too predictable and too self-conscious to reach a level of high drama .",0,0,0.0807805,0,0.0388599437667103,0,1.7847935e-06,0,0.0014762157,35,False,True
+799,"a tender , witty , captivating film about friendship , love , memory , trust and loyalty .",1,1,0.9882597,1,0.8208247197955327,1,1.0,1,0.9999001,18,False,False
+800,"for all its technical virtuosity , the film is so mired in juvenile and near-xenophobic pedagogy that it 's enough to make one pine for the day when godard can no longer handle the rigors of filmmaking .",0,0,0.31403494,0,0.0367111667074688,0,4.920235e-09,0,0.005122358,38,True,False
+801,"this film seems thirsty for reflection , itself taking on adolescent qualities .",0,1,0.5157514,0,0.1753928127582225,0,2.793497e-07,0,0.0021305901,13,False,False
+802,this nickleby thing might have more homosexual undertones than an eddie murphy film .,0,1,0.62974703,0,0.3585865470168592,0,6.5895074e-07,0,0.05362379,14,False,False
+803,bogdanovich tantalizes by offering a peep show into the lives of the era 's creme de la celluloid .,1,1,0.92735636,1,0.5025008232974135,1,1.0,1,0.9974413,19,False,False
+804,"but the power of these ( subjects ) is obscured by the majority of the film that shows a stationary camera on a subject that could be mistaken for giving a public oration , rather than contributing to a film 's narrative .",0,0,0.35631454,0,0.2686242446244178,0,4.9650174e-07,0,0.007076874,43,False,True
+805,"irwin is a man with enough charisma and audacity to carry a dozen films , but this particular result is ultimately held back from being something greater .",0,1,0.6248678,0,0.2269035023268494,0,1.6253727e-05,0,0.21481042,28,False,True
+806,griffiths proves she 's that rare luminary who continually raises the standard of her profession .,1,1,0.9319172,0,0.3962106929844329,1,1.0,1,0.99850297,16,False,False
+807,"just as moving , uplifting and funny as ever .",1,1,0.9969234,1,0.7703935835116656,1,1.0,1,0.9999672,10,False,False
+808,enormously entertaining for moviegoers of any age .,1,1,0.9780025,1,0.6575522230203588,1,1.0,1,0.9997229,8,False,False
+809,"a lean , deftly shot , well-acted , weirdly retro thriller that recalls a raft of '60s and '70s european-set spy pictures .",1,1,0.9795012,1,0.8559576794966146,1,1.0,1,0.9979305,23,False,False
+810,"this is a good script , good dialogue , funny even for adults .",1,1,0.9917887,1,0.7532731137358287,1,1.0,1,0.9998547,14,False,False
+811,the affectionate loopiness that once seemed congenital to demme 's perspective has a tough time emerging from between the badly dated cutesy-pie mystery scenario and the newfangled hollywood post-production effects .,0,0,0.40582305,0,0.0825450027330935,0,1.9385526e-07,0,0.0053169443,31,False,False
+812,this surreal gilliam-esque film is also a troubling interpretation of ecclesiastes .,1,1,0.6230634,0,0.3026396914950923,0,1.7250595e-07,0,0.024156123,12,False,False
+813,i can take infantile humor ... but this is the sort of infantile that makes you wonder about changing the director and writer 's diapers .,0,0,0.022827895,0,0.0226486595988595,0,2.6192462e-08,0,0.00045377968,26,False,True
+814,"this piece of channel 5 grade trash is , quite frankly , an insult to the intelligence of the true genre enthusiast .",0,0,0.33817703,0,0.0487404979170689,0,1.1253984e-08,0,0.0073330975,23,False,False
+815,a delightful coming-of-age story .,1,1,0.928068,1,0.7364507034802393,1,1.0,1,0.9996729,5,False,False
+816,"a spellbinding african film about the modern condition of rootlessness , a state experienced by millions around the globe .",1,1,0.85855746,1,0.757738802215233,1,0.9999982,1,0.97393227,20,False,False
+817,a strangely compelling and brilliantly acted psychological drama .,1,1,0.88168615,1,0.744454812545868,1,1.0,1,0.99575305,9,False,False
+818,the only excitement comes when the credits finally roll and you get to leave the theater .,0,1,0.736764,0,0.2000668123329584,0,3.0364952e-05,0,0.12452458,17,False,False
+819,"the movie is dawn of the dead crossed with john carpenter 's ghosts of mars , with zombies not as ghoulish as the first and trains not as big as the second .",0,1,0.75609666,1,0.5081818247385108,1,0.9999999,1,0.7229077,33,True,False
+820,"it has the charm of the original american road movies , feasting on the gorgeous , ramshackle landscape of the filmmaker 's motherland .",1,1,0.9862365,1,0.8757375679105966,1,1.0,1,0.9997881,24,False,False
+821,"exciting and direct , with ghost imagery that shows just enough to keep us on our toes .",1,1,0.9982193,1,0.9142530108435104,1,1.0,1,0.9999585,18,False,False
+822,it 's a buggy drag .,0,1,0.50748676,0,0.4408055308633844,0,1.4410938e-07,0,0.0100798905,6,False,False
+823,it wants to tweak them with a taste of tangy new humor .,1,1,0.7822593,0,0.3273970229475536,1,1.0,0,0.18986586,13,False,False
+824,late marriage 's stiffness is unlikely to demonstrate the emotional clout to sweep u.s. viewers off their feet .,0,0,0.47111204,0,0.3285881967802802,0,8.820706e-05,0,0.038327035,19,False,False
+825,candid and comfortable ; a film that deftly balances action and reflection as it lets you grasp and feel the passion others have for their work .,1,1,0.99883693,1,0.9367281936842532,1,1.0,1,0.9999863,27,False,False
+826,a quiet treasure -- a film to be savored .,1,1,0.9375601,1,0.9068668708692146,1,1.0,1,0.99891305,10,False,False
+827,"the movie , directed by mick jackson , leaves no cliche unturned , from the predictable plot to the characters straight out of central casting .",0,0,0.15295811,0,0.0315370298942497,0,6.6567094e-09,0,0.0010670181,26,True,False
+828,"this is the sort of burly action flick where one coincidence pummels another , narrative necessity is a drunken roundhouse , and whatever passes for logic is a factor of the last plot device left standing .",0,1,0.8510402,0,0.4294632647771388,0,1.8186856e-07,0,0.009544314,37,False,False
+829,teen movies have really hit the skids .,0,0,0.20413794,0,0.0268579132660614,0,6.6631905e-08,0,0.0073070964,8,False,False
+830,"woody allen 's latest is an ambling , broad comedy about all there is to love -- and hate -- about the movie biz .",1,1,0.93373543,0,0.1752542541484353,1,0.9999999,1,0.95040005,25,False,False
+831,it 's made with deftly unsettling genre flair .,1,1,0.8936706,1,0.6633892363449594,1,1.0,1,0.9959015,9,False,False
+832,manages to show life in all of its banality when the intention is quite the opposite .,0,1,0.7922772,0,0.417162041347737,0,6.5409964e-08,0,0.27655312,17,False,False
+833,"ultimately feels empty and unsatisfying , like swallowing a communion wafer without the wine .",0,0,0.44167206,0,0.479570426258133,0,8.695613e-08,0,0.006146304,15,True,False
+834,collateral damage finally delivers the goods for schwarzenegger fans .,1,1,0.554756,0,0.0504772083624803,1,0.99999964,1,0.90483105,10,False,False
+835,a giggle-inducing comedy with snappy dialogue and winning performances by an unlikely team of oscar-winners : susan sarandon and goldie hawn .,1,1,0.97899455,1,0.5602017634111639,1,1.0,1,0.99963117,22,False,False
+836,"it 's too self-important and plodding to be funny , and too clipped and abbreviated to be an epic .",0,0,0.2528327,0,0.1195832456876621,0,1.3962919e-08,0,0.0015864334,20,False,False
+837,will amuse and provoke adventurous adults in specialty venues .,1,1,0.86318856,1,0.7038562048112126,1,1.0,1,0.9657814,10,False,False
+838,sometimes seems less like storytelling than something the otherwise compelling director needed to get off his chest .,0,0,0.37002352,0,0.1125960312455752,0,5.4499054e-07,0,0.015593636,18,False,False
+839,but this films lacks the passion required to sell the material .,0,0,0.21183243,0,0.1993414815963005,0,1.0039329e-06,0,0.004201492,12,False,True
+840,"what is 100 % missing here is a script of even the most elemental literacy , an inkling of genuine wit , and anything resembling acting .",0,0,0.1199338,0,0.1322206120330871,0,1.0177996e-07,0,0.0020820273,27,False,False
+841,there 's a wickedly subversive bent to the best parts of birthday girl .,1,1,0.9406184,0,0.3587413569481695,1,1.0,1,0.9982799,14,False,False
+842,"a better title , for all concerned , might be swept under the rug .",0,0,0.22503784,0,0.3712785331587303,0,1.9923453e-05,0,0.026832998,15,False,False
+843,a wildly inconsistent emotional experience .,0,0,0.15262283,1,0.798379998283783,0,5.2243756e-08,0,0.0014339561,6,False,False
+844,"given how heavy-handed and portent-heavy it is , this could be the worst thing soderbergh has ever done .",0,0,0.27545926,0,0.1480150854163928,0,8.9981e-08,0,0.0026129966,19,False,False
+845,"despite the evocative aesthetics evincing the hollow state of modern love life , the film never percolates beyond a monotonous whine .",0,0,0.03140514,0,0.0401953693785998,0,2.7595295e-08,0,0.0005762321,22,True,True
+846,"an absurdist comedy about alienation , separation and loss .",0,1,0.6216504,1,0.6174089197782315,0,2.5072669e-07,1,0.77729917,10,False,False
+847,"... mafia , rap stars and hood rats butt their ugly heads in a regurgitation of cinematic violence that gives brutal birth to an unlikely , but likable , hero . '",1,1,0.63100207,0,0.4237941527061667,1,0.9998882,1,0.74633044,32,False,True
+848,his healthy sense of satire is light and fun ...,1,1,0.9579012,0,0.4789856022646211,1,1.0,1,0.9998665,10,False,False
+849,trademark american triteness and simplicity are tossed out the window with the intelligent french drama that deftly explores the difficult relationship between a father and son .,1,1,0.9787145,1,0.6839194571962209,1,1.0,1,0.99931085,27,False,False
+850,"miller is playing so free with emotions , and the fact that children are hostages to fortune , that he makes the audience hostage to his swaggering affectation of seriousness .",1,1,0.56685793,0,0.1219711221494518,0,6.9435174e-07,0,0.009196031,31,False,False
+851,"impostor has a handful of thrilling moments and a couple of good performances , but the movie does n't quite fly .",0,1,0.57811236,0,0.4082667701666528,0,0.2627687,0,0.10757986,22,True,True
+852,part low rent godfather .,0,1,0.8250723,0,0.4116745990177649,0,0.33463788,1,0.8675683,5,False,False
+853,"( serry ) wants to blend politics and drama , an admirable ambition .",1,1,0.89549917,0,0.4940028037489188,1,1.0,1,0.9653095,14,False,False
+854,"for all the writhing and wailing , tears , rage and opium overdoses , there 's no sense of actual passion being washed away in love 's dissolution .",0,1,0.7650329,1,0.8397560120293635,0,0.0059970436,1,0.8871404,29,True,False
+855,it 's fascinating to see how bettany and mcdowell play off each other .,1,1,0.994869,1,0.5657861663693377,1,1.0,1,0.9998467,14,False,False
+856,"in a way , the film feels like a breath of fresh air , but only to those that allow it in .",1,1,0.8003905,1,0.5490254400568408,1,1.0,1,0.5371922,23,False,True
+857,"visually imaginative , thematically instructive and thoroughly delightful , it takes us on a roller-coaster ride from innocence to experience without even a hint of that typical kiddie-flick sentimentality .",1,1,0.99785703,1,0.6920551437282791,1,1.0,1,0.9999316,30,True,False
+858,the film 's welcome breeziness and some unbelievably hilarious moments -- most portraying the idiocy of the film industry -- make it mostly worth the trip .,1,1,0.98255426,1,0.675968568078748,1,1.0,1,0.99939454,27,False,False
+859,"add yet another hat to a talented head , clooney 's a good director .",1,1,0.9719571,1,0.7514037164271054,1,1.0,1,0.9990252,15,False,True
+860,"stephen rea , aidan quinn , and alan bates play desmond 's legal eagles , and when joined by brosnan , the sight of this grandiloquent quartet lolling in pretty irish settings is a pleasant enough thing , ` tis .",1,1,0.9634026,1,0.7858978547541333,1,1.0,1,0.99916375,41,False,False
+861,"bennett 's naturalistic performance speaks volumes more truth than any ` reality ' show , and anybody contemplating their own drastic life changes should watch some body first .",1,1,0.99454284,1,0.7464827399274917,1,1.0,1,0.99977905,29,False,False
+862,"it 's inoffensive , cheerful , built to inspire the young people , set to an unending soundtrack of beach party pop numbers and aside from its remarkable camerawork and awesome scenery , it 's about as exciting as a sunburn .",0,0,0.3776043,0,0.1029545629723522,1,0.9536417,0,0.011957358,42,False,False
+863,"while it 's genuinely cool to hear characters talk about early rap records ( sugar hill gang , etc. ) , the constant referencing of hip-hop arcana can alienate even the savviest audiences .",0,0,0.2990716,0,0.0112164788080029,0,5.097983e-07,0,0.003490091,34,False,True
+864,"dull , lifeless , and amateurishly assembled .",0,0,0.041786555,0,0.3912806494991543,0,4.542879e-08,0,0.0007917987,8,False,False
+865,"mcconaughey 's fun to watch , the dragons are okay , not much fire in the script .",1,1,0.8002399,1,0.6046178988623498,1,0.99999464,1,0.65115476,18,True,False
+866,"the far future may be awesome to consider , but from period detail to matters of the heart , this film is most transporting when it stays put in the past .",1,1,0.978387,0,0.4842733417265898,1,1.0,1,0.999645,32,False,True
+867,has all the depth of a wading pool .,0,1,0.5264094,1,0.7172733850977826,1,1.0,0,0.0118981935,9,False,False
+868,a movie with a real anarchic flair .,1,1,0.9547457,1,0.8458579776715743,1,1.0,1,0.99914,8,False,False
+869,a subject like this should inspire reaction in its audience ; the pianist does not .,0,1,0.5149292,0,0.3527178162880157,0,1.9677186e-06,0,0.07364316,16,True,False
+870,... is an arthritic attempt at directing by callie khouri .,0,0,0.123838775,0,0.2265080692913907,0,6.0064536e-09,0,0.00042751912,11,False,False
+871,"looking aristocratic , luminous yet careworn in jane hamilton 's exemplary costumes , rampling gives a performance that could not be improved upon . '",1,1,0.9566635,1,0.7973254021155072,1,0.9999999,1,0.99831945,25,True,True

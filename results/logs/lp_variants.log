@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+test features (872, 1024) in 15s
+seed  13 | raw <mask> hidden (ours)           | LogReg C=1 (ours)    | acc  83.4 | C 1
+seed  13 | raw <mask> hidden (ours)           | LogRegCV (official)  | acc  83.7 | C 2.783
+seed  13 | lm_head.decoder input (official)   | LogReg C=1 (ours)    | acc  83.4 | C 1
+seed  13 | lm_head.decoder input (official)   | LogRegCV (official)  | acc  74.0 | C 0.0007743
+seed  21 | raw <mask> hidden (ours)           | LogReg C=1 (ours)    | acc  86.7 | C 1
+seed  21 | raw <mask> hidden (ours)           | LogRegCV (official)  | acc  86.4 | C 166.8
+seed  21 | lm_head.decoder input (official)   | LogReg C=1 (ours)    | acc  87.6 | C 1
+seed  21 | lm_head.decoder input (official)   | LogRegCV (official)  | acc  87.2 | C 2.783
+seed  42 | raw <mask> hidden (ours)           | LogReg C=1 (ours)    | acc  79.7 | C 1
+seed  42 | raw <mask> hidden (ours)           | LogRegCV (official)  | acc  78.9 | C 2.783
+seed  42 | lm_head.decoder input (official)   | LogReg C=1 (ours)    | acc  79.5 | C 1
+seed  42 | lm_head.decoder input (official)   | LogRegCV (official)  | acc  79.9 | C 0.3594
+seed  87 | raw <mask> hidden (ours)           | LogReg C=1 (ours)    | acc  86.7 | C 1
+seed  87 | raw <mask> hidden (ours)           | LogRegCV (official)  | acc  86.6 | C 0.04642
+seed  87 | lm_head.decoder input (official)   | LogReg C=1 (ours)    | acc  84.4 | C 1
+seed  87 | lm_head.decoder input (official)   | LogRegCV (official)  | acc  85.8 | C 0.005995
+seed 100 | raw <mask> hidden (ours)           | LogReg C=1 (ours)    | acc  84.1 | C 1
+seed 100 | raw <mask> hidden (ours)           | LogRegCV (official)  | acc  84.1 | C 0.3594
+seed 100 | lm_head.decoder input (official)   | LogReg C=1 (ours)    | acc  83.6 | C 1
+seed 100 | lm_head.decoder input (official)   | LogRegCV (official)  | acc  85.1 | C 0.04642
+                         feature          classifier  mean  std
+lm_head.decoder input (official)   LogReg C=1 (ours) 83.69 2.91
+lm_head.decoder input (official) LogRegCV (official) 82.39 5.44
+        raw <mask> hidden (ours)   LogReg C=1 (ours) 84.11 2.89
+        raw <mask> hidden (ours) LogRegCV (official) 83.92 3.09

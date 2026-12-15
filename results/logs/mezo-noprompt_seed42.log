@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[data] train 32 dev 32 test 872 leakage {'train&dev': 0, 'train&test': 0, 'dev&test': 0} label_word_ids [6587, 372]
+[model] roberta-large prompt=False trainable params 355.4M device cuda
+[MeZO] step    500 loss(avg 500) 0.7217 |pg| 3.062 (0.226s/step)
+[MeZO] step    500 dev 0.5000 test 0.4908  (122s)
+[MeZO] step   1000 loss(avg 500) 0.7149 |pg| 2.621 (0.237s/step)
+[MeZO] step   1000 dev 0.5000 test 0.4908  (246s)
+[MeZO] step   1500 loss(avg 500) 0.7101 |pg| 2.396 (0.240s/step)
+[MeZO] step   1500 dev 0.5000 test 0.4908  (370s)
+[MeZO] step   2000 loss(avg 500) 0.7062 |pg| 2.086 (0.242s/step)
+[MeZO] step   2000 dev 0.5000 test 0.4908  (494s)
+[MeZO] step   2500 loss(avg 500) 0.7033 |pg| 1.835 (0.243s/step)
+[MeZO] step   2500 dev 0.5000 test 0.4908  (618s)
+[MeZO] step   3000 loss(avg 500) 0.7009 |pg| 1.640 (0.244s/step)
+[MeZO] step   3000 dev 0.5000 test 0.4908  (741s)
+[MeZO] step   3500 loss(avg 500) 0.6991 |pg| 1.478 (0.245s/step)
+[MeZO] step   3500 dev 0.5000 test 0.4908  (865s)
+[MeZO] step   4000 loss(avg 500) 0.6975 |pg| 1.314 (0.245s/step)
+[MeZO] step   4000 dev 0.5000 test 0.4908  (989s)
+[MeZO] step   4500 loss(avg 500) 0.6963 |pg| 1.135 (0.245s/step)
+[MeZO] step   4500 dev 0.5000 test 0.4908  (1112s)
+[MeZO] step   5000 loss(avg 500) 0.6953 |pg| 1.086 (0.245s/step)
+[MeZO] step   5000 dev 0.5000 test 0.4908  (1236s)
+[done] mezo-noprompt_seed42: test acc 0.4908 (best dev 0.5000 @ step 0) wall 1250s peak mem 1.971297264099121

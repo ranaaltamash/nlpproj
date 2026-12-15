@@ -254,4 +254,7 @@ oatmeal is dull, i.e. sarcasm. Sixteen training examples cannot teach that.
 **Q42. Is your result reproducible?**
 Three levels. (1) Every run is seeded, and MeZO's trajectory replays bit-exactly (checksum identical).
 (2) The LP features computed on a CPU in fp32 gave exactly the same five accuracies as on the T4 GPUs.
-(3) The whole notebook was run twice on Kaggle (run 1 and the final run); §5.6 of the report compares the two.
+(3) The whole notebook was run twice on Kaggle in fresh sessions (2.3 h each). All 16 runs' test predictions are
+byte-identical, the MeZO trajectories are `np.array_equal`, and the summary and significance tables match to every
+digit; only wall-clock times differ (report §5.6, Table 6). The honest caveat: run-to-run noise is zero, but
+seed-to-seed variation (which k-shot sentences you draw) is ±1.7 for FT, and that is the variation that matters.

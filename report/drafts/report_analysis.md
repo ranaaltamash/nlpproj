@@ -6,7 +6,7 @@ We analyse data seed 42, where every method was run (`results/error_analysis_pre
 row per test sentence with every method's prediction and probability). MeZO makes 79 errors out of 872 and FT 65.
 41 sentences are wrong for both, and 15 are wrong for all four methods.
 
-**Table 6.** Accuracy (%) on linguistically motivated slices of the test set (seed 42).
+**Table 7.** Accuracy (%) on linguistically motivated slices of the test set (seed 42).
 
 | Slice | n | Zero-shot | LP | FT | MeZO |
 |---|---|---|---|---|---|
@@ -62,7 +62,7 @@ is what turns fine-tuning into a problem that a zeroth-order method can solve.**
 
 ### 6.3 Calibration: MeZO stays closer to the pre-trained model
 
-**Table 7.** Confidence on the 872 test sentences, seed 42 (`results/calibration_seed42.csv`). ECE = expected
+**Table 8.** Confidence on the 872 test sentences, seed 42 (`results/calibration_seed42.csv`). ECE = expected
 calibration error over 10 confidence bins.
 
 | Method | Acc. | Mean confidence | Median confidence of errors | Errors with conf > 0.95 | ECE |

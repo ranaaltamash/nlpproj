@@ -1,0 +1,21 @@
+seed,feature,classifier,test_acc,C
+13,raw <mask> hidden (ours),LogReg C=1 (ours),0.8337155963302753,1.0
+13,raw <mask> hidden (ours),LogRegCV (official),0.8371559633027523,2.782559402207126
+13,lm_head.decoder input (official),LogReg C=1 (ours),0.8337155963302753,1.0
+13,lm_head.decoder input (official),LogRegCV (official),0.7396788990825688,0.000774263682681127
+21,raw <mask> hidden (ours),LogReg C=1 (ours),0.8669724770642202,1.0
+21,raw <mask> hidden (ours),LogRegCV (official),0.8635321100917431,166.81005372000558
+21,lm_head.decoder input (official),LogReg C=1 (ours),0.8761467889908257,1.0
+21,lm_head.decoder input (official),LogRegCV (official),0.8715596330275229,2.782559402207126
+42,raw <mask> hidden (ours),LogReg C=1 (ours),0.7970183486238532,1.0
+42,raw <mask> hidden (ours),LogRegCV (official),0.7889908256880734,2.782559402207126
+42,lm_head.decoder input (official),LogReg C=1 (ours),0.7947247706422018,1.0
+42,lm_head.decoder input (official),LogRegCV (official),0.7993119266055045,0.3593813663804626
+87,raw <mask> hidden (ours),LogReg C=1 (ours),0.8669724770642202,1.0
+87,raw <mask> hidden (ours),LogRegCV (official),0.8658256880733946,0.046415888336127774
+87,lm_head.decoder input (official),LogReg C=1 (ours),0.8440366972477065,1.0
+87,lm_head.decoder input (official),LogRegCV (official),0.8577981651376146,0.005994842503189409
+100,raw <mask> hidden (ours),LogReg C=1 (ours),0.8405963302752294,1.0
+100,raw <mask> hidden (ours),LogRegCV (official),0.8405963302752294,0.3593813663804626
+100,lm_head.decoder input (official),LogReg C=1 (ours),0.8360091743119266,1.0
+100,lm_head.decoder input (official),LogRegCV (official),0.8509174311926605,0.046415888336127774

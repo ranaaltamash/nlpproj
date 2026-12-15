@@ -165,4 +165,5 @@ python -m mezo_repro.demo --mode zeroshot "Not the best film of the year, but I 
 - Data seeds 13 and 42 (from the paper's set {13, 21, 42, 87, 100}). Each seed fixes the k-shot sample, the batch order, the head initialisation and the MeZO perturbation seeds (`numpy.RandomState(seed)`).
 - All hyper-parameters are in `metrics.json → config` for every run. Library and GPU versions are under `env`.
 - MeZO trajectories (`results/runs/mezo_seed*/trajectory.npz`) rebuild the trained models exactly; see the notebook §7.
+- The full notebook was run twice on Kaggle in fresh sessions (`results/run1_kaggle_v1/` and `results/`): all test predictions are byte-identical and every table matches to the last digit (report §5.6).
 - No credentials, model weights or datasets are committed (see `.gitignore`).
