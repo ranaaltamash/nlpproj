@@ -1,22 +1,20 @@
 ## 2. Background: the NLP concepts this project rests on
 
-This section explains, from the ground up, every idea needed to follow the paper and the code. Each
-concept is tied to the file and line where it appears in the implementation.
+This section explains every idea needed to follow the paper and the code, and ties each to where it appears
+in the implementation.
 
 ### 2.1 Text classification and the SST-2 task
 Sentiment classification maps a piece of text *x* to a label *y* ∈ {negative, positive}. **SST-2** (Stanford
 Sentiment Treebank, binary version; Socher et al., 2013) contains single sentences from movie reviews
 (e.g. *"it 's a charming and often affecting journey ."*). It is part of the GLUE benchmark (Wang et al.,
-2019). It has 67,349 training sentences and an 872-sentence validation set. GLUE keeps the test labels
-hidden, so like the paper we use the validation set as our test set. The text in GLUE is already
-lower-cased and split on spaces (note `it 's`). The only cleaning we apply is stripping the trailing
-space (`data.py: clean_sentence`).
+2019): 67,349 training sentences and an 872-sentence validation set, which, as in the paper, serves as our
+test set because GLUE's test labels are hidden. The text is already lower-cased and split on spaces (`it 's`).
+We only strip trailing spaces (`data.py: clean_sentence`).
 
 **Few-shot learning (k-shot).** Instead of all 67k examples, the model sees only *k* = 16 labelled examples
 per class: 32 training sentences in total. A further 16 per class form a *development* (dev) set, which is
-used only to pick the best checkpoint. This "true few-shot" protocol comes from LM-BFF (Gao et al., 2021).
-It models a realistic situation in which a practitioner has a handful of labelled examples, and it tests how much a pre-trained model already
-"knows". Results vary a lot with which 32 examples are drawn, so the paper averages over 5 *data seeds*.
+used only to pick the best checkpoint. This protocol comes from LM-BFF (Gao et al., 2021).
+Results vary a lot with which 32 examples are drawn, so the paper averages over 5 *data seeds*.
 
 ### 2.2 Tokenisation: byte-level BPE
 Neural networks work on integer ids, not strings. RoBERTa uses **byte-level Byte-Pair Encoding** (BPE;
@@ -96,9 +94,7 @@ the weights before activations, and the activations grow with batch size × sequ
 needs only the weights plus one layer's activations at a time. This gap (up to 12× in the paper) is the problem MeZO
 attacks.
 
-Other training terms used in the code: an **epoch** is one pass over the training set (32 examples, so 4 FT batches of 8). The
-**learning rate schedule** for FT decays linearly to 0. **Gradient clipping** rescales the gradient if its norm > 1.
-**Dropout** (p = 0.1) randomly zeroes activations during FT as a regulariser.
+FT also uses a linearly decaying learning rate, gradient clipping (norm ≤ 1) and dropout (p = 0.1).
 
 ### 2.9 Zeroth-order optimisation and SPSA
 A *zeroth-order* (ZO) method uses only **function values**, never derivatives. The simplest

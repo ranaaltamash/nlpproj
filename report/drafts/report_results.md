@@ -51,25 +51,21 @@ between our MeZO and the paper's is far inside measurement noise.
 
 ![Figure 2. Accuracy during training. Solid: test (872); dashed: dev (32); dotted verticals: selected checkpoint. MeZO's x-axis is 20× longer than FT's.](../figures/fig2_learning_curves.png)
 
-* **MeZO** starts exactly at the zero-shot accuracy (83.6, step 0), passes 89% after 1,000 steps
-  and then rises slowly to 91.9–92.3 at 20k steps. Test accuracy is *still rising* for seed 42 at
-  20k (91.4 → 91.9 over the last 10k steps). This fits the paper's choice of 100k steps.
-* **The dev set saturates.** With 32 dev sentences one example is worth 3.1 points. Both MeZO seeds reach
-  30/32 by step 2k (seed 13) or 5k (seed 42) and never improve, so "first best-dev checkpoint"
-  selects an early model. This is why the "5k steps" ablation number equals the main number, and
-  why the last checkpoint is 1 point better than the selected one. The paper evaluates only every 10k steps,
-  so its selection is coarser and tends to pick later checkpoints.
-* **FT** reaches its best dev accuracy after 100–200 steps on 4 of 5 seeds. Seed 87 is the weak seed
-  for FT (88.8%): dev accuracy hits 30/32 already at step 200, where test is 88.8; later
-  checkpoints with the same dev score reach 91.5 on test. This is the same early-selection effect as for MeZO.
+* **MeZO** starts exactly at zero-shot (83.6 at step 0), passes 89% after 1,000 steps and then rises slowly to
+  91.9–92.3 at 20k. Seed 42 is *still rising* (91.4 → 91.9 over the last 10k steps), consistent with the
+  paper's 100k steps.
+* **The dev set saturates.** One of 32 dev sentences is worth 3.1 points. Both MeZO seeds reach 30/32 by step 2k
+  (seed 13) or 5k (seed 42) and never improve, so the first best-dev checkpoint is an early one. That is why the
+  "5k steps" number equals the main one, and the last checkpoint is 1 point better. The paper evaluates every 10k
+  steps, so its earliest possible checkpoint is at 10k.
+* **FT** peaks on dev after 100–200 steps. Its weak seed 87 (88.8%) is the same effect: dev hits 30/32 at step 200,
+  and later checkpoints with the same dev score reach 91.5 on test.
 
-![Figure 3. Left/middle: training loss. Right: |projected_grad|, the SPSA scalar.](../figures/fig3_loss_curves.png)
-
-The training loss tells the overfitting story. MeZO drives the loss on the 32 training sentences from 0.53 to
-0.002 while the **test loss rises from 0.25 (step 2k) to 0.33–0.37 (step 20k)**, yet test *accuracy* keeps
-improving slightly. The model becomes over-confident on the sentences it already gets right. The right
-panel shows the SPSA scalar shrinking by about 60× (from ≈15–20 to ≈0.25–0.3) as the loss flattens. Because the step
-size is η·|g|, **MeZO automatically takes smaller steps near a minimum** even with a constant learning rate.
+**Training loss** (Fig. 3 in `figures/`). MeZO drives the loss on the 32 training sentences from 0.53 to 0.002,
+while the **test loss rises from 0.25 (step 2k) to 0.33–0.37 (step 20k)** and test accuracy still edges up. The model
+grows over-confident on sentences it already gets right. The SPSA scalar |g| shrinks about 60× (≈ 15–20 → 0.25–0.3)
+as the loss flattens. Because the step is η·g·z, **MeZO takes smaller steps near a minimum** even at a constant
+learning rate.
 
 ### 5.4 Prompt ablation (claim C2) and memory (claim C3)
 
@@ -80,12 +76,10 @@ size is η·|g|, **MeZO automatically takes smaller steps near a minimum** even 
 | MeZO with prompt (`It was [MASK] .`, MLM head) | 91.1 ± 0.2 | 89.6 (1.2) |
 | MeZO without prompt (new `[CLS]` head) | **50.0 ± 1.3** [50.9, 49.1] | 51.9 (2.9) |
 
-![Figure 5. Prompt ablation: test accuracy during the first 5k MeZO steps.](../figures/fig5_prompt_ablation.png)
-
-Without the prompt, MeZO does not learn anything. Both no-prompt runs predict **one class for all 872
-sentences**: all positive for seed 13 (50.9% = 444/872), all negative for seed 42 (49.1%). Their P(positive) varies by
-less than 0.09 across the whole test set. The training loss only drifts from 0.71–0.72 (first 50 steps) to
-0.695–0.697 (last 500), close to ln 2 = 0.693, the loss of a uniform guess. This is claim C2 exactly. §6.2 explains why.
+Without the prompt MeZO learns nothing (Fig. 5 in `figures/`). Both runs predict **one class for all 872
+sentences**: all positive for seed 13 (50.9% = 444/872) and all negative for seed 42 (49.1%). P(positive) varies by
+less than 0.09 across the test set, and the training loss only drifts from 0.71 to 0.695, close to ln 2 = 0.693
+(uniform guessing). This is claim C2 exactly; §6.2 explains why.
 
 **Table 4.** Peak GPU memory (GB, `torch.cuda.max_memory_allocated`), batch 1, 400 tokens
 (`results/memory/memory_profile.csv`, paper Fig. 3 protocol).
@@ -105,9 +99,8 @@ Adam moments alone take 4 × 5.3 = 21 GB. The paper reports 27 GB for 1.3B FT an
 consistent with this. In the actual training runs (different batch sizes) MeZO peaked at 2.0 GB with a batch
 of 32 sentences, and FT at 6.7 GB with a batch of 8.
 
-The price is compute. A MeZO step took 0.265 s (fp16 forward passes) against about 0.4 s for an FT step, but
-MeZO needed 20k steps. **20k MeZO steps = 83–88 min per seed against 7 min for a full FT run**, about 12×
-more GPU time to reach a slightly lower accuracy.
+**The price is compute.** A MeZO step took 0.265 s against about 0.4 s for an FT step, but 20k MeZO steps took
+83–88 min per seed against 7 min for a full FT run: about 12× more GPU time for a slightly lower accuracy.
 
 ### 5.5 Discrepancies with the paper, and what we did about them
 
