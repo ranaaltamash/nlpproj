@@ -39,10 +39,10 @@ Also keep the executed main notebook open (`notebooks/reproduction.ipynb`, or th
 
 | Step | What to show | What to say |
 |---|---|---|
-| 1. Execution (C1) | Main notebook §4: the job table (every job `ok`, minutes per job) and the log excerpt (`[MeZO] step 19500 loss … 0.265s/step`) | "Both T4 GPUs ran in parallel: MeZO seed 13 on one and seed 42 on the other, each about 85 minutes." |
+| 1. Execution (C1) | Main notebook §4: the job table (every job `ok`, minutes per job) and the log excerpt (`[MeZO] step 20000 loss … 0.28s/step`) | "Both T4 GPUs ran in parallel: MeZO seed 13 on one and seed 42 on the other, each about an hour and a half." |
 | 2. Data and preprocessing (C2) | Demo §1: the token table, `mask_pos`, the padded batch and attention mask | "The review becomes a cloze question. `Ġ` is the space marker of byte-level BPE. Position 20 is the mask. Padding is on the right and masked out by the attention mask. Note that SST-2 is lower-cased and pre-tokenised (\"it 's\"), while my demo sentences are normal English. That is a small domain shift, and the model still handles it." |
 | 3. Inference on unseen input (C3) | Demo §3, then type the examiner's own sentence into the last cell | "None of these sentences are in SST-2; the cell checks it." |
-| 4. Interpret the output (C4) | P(neg)/P(pos) and top-5 mask words for the three models | Read §4 of the demo notebook: zero-shot's bias towards *great*, FT's extreme confidence, MeZO's more moderate probabilities, and the failure on sarcasm. |
+| 4. Interpret the output (C4) | P(neg)/P(pos) and top-5 mask words for the three models | Read §4 of the demo notebook: zero-shot's bias towards *great*, FT's extreme confidence, MeZO's more moderate probabilities. On the stopped-clock sarcasm sentence zero-shot is fooled but MeZO and FT are not; point out that the oatmeal sentence in the test set still fools all three. The top-5 words stay ordinary English (*okay, fine, decent* for the mixed review), so fine-tuning did not wipe the LM's vocabulary. |
 | 5. Workflow (C5) | README diagram / notebook table of contents | "Config → data → model → MeZO/FT/LP → metrics.json → analysis → figures. Every figure is regenerated from raw files by `python -m mezo_repro.analysis`." |
 
 **If the examiner asks to see training happen live:** run main notebook §2–3 on a GPU (1 minute), or run
@@ -56,7 +56,7 @@ Point to `docs/progress_log.md`, which has a dated row per decision and per bug.
 * The **gradient-quality study** (Fig. 7): ε × precision, and cosine vs number of directions.
 * **Trajectory replay** with a checksum (bit-exact), and the "195 KB fine-tune" observation.
 * **Debugging the paper's LP number** (Table 5, `lp_variants.py`) and resolving the zero-shot number via LM-BFF.
-* **Paired significance tests** and **calibration analysis** (Tables 2 and 7).
+* **Paired significance tests** and **calibration analysis** (Tables 2 and 8).
 * **Engineering:** fp16 autocast for MeZO (2× faster, justified by the ε study); two-GPU job queues; and debugging three failures:
   CPU-only Kaggle account, the missing step-0 checkpoint, and Kaggle not exporting the executed notebook.
 

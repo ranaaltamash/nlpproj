@@ -134,17 +134,23 @@ classify(MY_SENTENCES)
 
 * **P(neg), P(pos)**: softmax over the MLM head's scores for ` terrible` and ` great` at `<mask>`. The prediction is
   the larger one. Values near 0.5 mean the model is unsure.
-* **top-5 words at `<mask>`**: what the language model would *write* in the blank, over all 50,265 tokens. For the
-  zero-shot model these are general words (*great, good, amazing, bad, terrible*). After fine-tuning, ` great`/` terrible`
-  dominate, because training only ever pushed those two scores apart.
+* **top-5 words at `<mask>`**: what the language model would *write* in the blank, over all 50,265 tokens.
+  Fine-tuning did **not** collapse the vocabulary onto ` great`/` terrible`. The top words after MeZO and FT are still
+  ordinary English, but they become *more polarised and more on-topic*: for the contrast sentence ("stunning, yet the
+  story never finds its footing") zero-shot already says *disappointing, frustrating*, and FT adds *lackluster,
+  unfocused*; for the mixed "Not the best film ..." FT writes *okay, OK, fine, decent*, a *neutral* region that
+  the two-word verbaliser still maps to positive. The training loss only looks at two logits, so the rest of the
+  LM head moves only through the shared encoder; that the neighbours keep making sense is a sign that the
+  pre-trained knowledge was not destroyed by 16-shot training.
 * **Typical pattern.** Zero-shot leans towards *great*: in the test set it calls 118 of 428 negative reviews positive.
   MeZO and FT correct most of that. FT is usually more extreme (probabilities like 0.0001 or 0.9999), while MeZO is
   less confident. On the test set, MeZO's calibration error is a third lower than FT's.
 * **Domain shift.** SST-2 sentences are lower-cased and pre-tokenised (`it 's a charming ...`), while these demo
   sentences are ordinary English with capitals. The models were never fine-tuned on that format, so this demo
   checks robustness as well as accuracy.
-* **Sarcasm** ("as often as a stopped clock is right") needs world knowledge. All methods may fail on it, as on
-  *"it has all the excitement of eating oatmeal"* in the test set.
+* **Sarcasm** ("as often as a stopped clock is right") needs world knowledge. In our run zero-shot gets it wrong
+  (P(pos) = 0.55, and its top word is *funny*), while MeZO and FT call it negative. That does not mean sarcasm is
+  solved: in the test set *"it has all the excitement of eating oatmeal"* fools all three methods.
 """),
     code("""
 # a sentence the examiner types live:

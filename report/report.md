@@ -369,8 +369,8 @@ Adam moments alone take 4 × 5.3 = 21 GB. The paper reports 27 GB for 1.3B FT an
 consistent with this. In the actual training runs (different batch sizes) MeZO peaked at 2.0 GB with a batch
 of 32 sentences, and FT at 6.7 GB with a batch of 8.
 
-**The price is compute.** A MeZO step took 0.265 s against about 0.4 s for an FT step, but 20k MeZO steps took
-83–88 min per seed against 7 min for a full FT run: about 12× more GPU time for a slightly lower accuracy.
+**The price is compute.** A MeZO step took 0.27–0.28 s against about 0.4 s for an FT step, but 20k MeZO steps took
+83–94 min per seed (over the two runs) against 7 min for a full FT run: about 12× more GPU time for a slightly lower accuracy.
 
 ### 5.5 Discrepancies with the paper, and what we did about them
 
