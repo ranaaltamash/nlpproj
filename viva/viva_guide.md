@@ -387,10 +387,16 @@ The notebook writes each module to disk with `%%writefile`, so a code cell *is* 
 
 ## 5. Live demo script (rubric C, about 5 minutes)
 
-**Before the viva:** open the private Kaggle notebook **"MeZO Live Demo"** (`notebooks/live_demo.ipynb`). It is
-already attached to the final run's outputs. Click *Run all* once, so that models are cached. It needs no GPU.
-Also keep the executed main notebook open (`notebooks/reproduction.ipynb`, or the Kaggle version of
-"MeZO Reproduction SST2") for the training logs and figures.
+**Before the viva:** open the private Kaggle notebook **"MeZO Live Demo"** while logged in as the account that ran
+the reproduction (it is `notebooks/live_demo.ipynb` in the repo). Check that the right-hand panel lists
+*mezo-reproduction-sst2* under **Input**; if it does not, use *Add Input → Your Work → Notebooks →
+mezo-reproduction-sst2*. Turn **Internet on** (Settings). Click *Run all* once, so that the models are cached. With the
+input attached, it needs no GPU and loads all three models in about a minute.
+
+*If the input cannot be attached* (another account, Colab, your laptop), the notebook still runs. On a GPU it
+rebuilds MeZO exactly from `trajectory.npz` and retrains FT (about 16 min on a T4: do it before the viva, not during).
+On a CPU it shows only the zero-shot model. Also keep the executed main notebook open (`notebooks/reproduction.ipynb`,
+or the Kaggle version of "MeZO Reproduction SST2") for the training logs and figures.
 
 | Step | What to show | What to say |
 |---|---|---|

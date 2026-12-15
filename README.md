@@ -53,7 +53,7 @@ in `report/report.pdf`.
 | B4 training pipeline | `train.py`, `run.py`; notebook §4 (2-GPU job queues, logs) |
 | B5 loss & metrics | `train.py: evaluate` (accuracy, macro-F1, P/R/F1, confusion), `analysis.py` (McNemar, bootstrap CI, ECE) |
 | B6 modification, debugging, ownership | `docs/progress_log.md`; `zo_analysis.py`, `lp_variants.py`, trajectory replay (notebook §7); report §5.5 |
-| C live demo | `notebooks/live_demo.ipynb` (CPU, on unseen sentences); script in viva §5 |
+| C live demo | `notebooks/live_demo.ipynb` (CPU with the attached run output, or GPU rebuild without it; unseen sentences); script in viva §5 |
 | D1–D2 metric interpretation, comparison with paper | report §5.1–5.2, §5.5 |
 | D3 visualisation | `figures/` (8 figures, labelled axes) |
 | D4 error analysis | report §6.1 (slices and real misclassified sentences), §6.3 (calibration) |
@@ -136,6 +136,12 @@ kaggle kernels status <your-username>/mezo-reproduction-sst2
 kaggle kernels output <your-username>/mezo-reproduction-sst2 -p kaggle_output
 ```
 Change `KAGGLE_USER` in `tools/build_notebook.py` to your own username first. You can also upload `notebooks/reproduction.ipynb` in the Kaggle UI (Settings → Accelerator → GPU T4 ×2, Internet on) and click *Run all*. `python tools/build_notebook.py --smoke` builds a version that runs a few steps of everything, for catching bugs cheaply.
+
+### The live demo (`notebooks/live_demo.ipynb`)
+On Kaggle, attach the reproduction kernel's output (*Add Input → Your Work → Notebooks → mezo-reproduction-sst2*)
+and turn Internet on: the saved weights then load on a CPU in about a minute. Without that input (Colab, a laptop,
+another account) the notebook clones this repository instead. On a GPU it rebuilds MeZO exactly from
+`trajectory.npz` and retrains FT (about 16 min on a T4); on a CPU it shows only the zero-shot model.
 
 ### Locally (any CUDA GPU ≥ 16 GB; CPU works for zero-shot and the demo)
 ```bash

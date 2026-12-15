@@ -41,20 +41,53 @@ This notebook **trains nothing**. It loads three versions of RoBERTa-large produ
 
 It runs on CPU in about 2–3 minutes. **To try your own sentence: edit `MY_SENTENCES` in §3 and run that cell.**
 """),
+    md("""
+**Where the code and models come from.** The first cell looks for the outputs of the reproduction run in this
+order, so the notebook works on Kaggle, on Colab and locally:
+
+1. the attached Kaggle input `mezo-reproduction-sst2` (*Add Input → Your Work → Notebooks*): code **and** the saved
+   fine-tuned weights, so everything loads in about a minute on a CPU;
+2. a local checkout of the project (`src/` next to the notebook or one level up);
+3. otherwise it clones the public GitHub repository. The repository has the code, the metrics and MeZO's
+   195 KB `trajectory.npz`, but **no weights** (776 MB each, kept out of git). §2 then rebuilds the two
+   fine-tuned models on a GPU, or uses only the zero-shot model on a CPU.
+"""),
     code("""
-import glob, os, sys, time, json
+import glob, os, sys, time, json, subprocess
 import numpy as np, pandas as pd, torch
 pd.set_option("display.max_colwidth", 120); pd.set_option("display.width", 200)
 
-# the attached kernel output is mounted read-only under /kaggle/input/<something>/
-hits = glob.glob("/kaggle/input/**/src/mezo_repro/demo.py", recursive=True) or glob.glob("src/mezo_repro/demo.py")
-RUN = os.path.dirname(os.path.dirname(os.path.dirname(hits[0])))
+REPO_URL, BRANCH = "https://github.com/ranaaltamash/nlpproj.git", "claude/loving-gauss-qf45la"
+WORK = "/kaggle/working" if os.path.isdir("/kaggle/working") else os.getcwd()
+
+def find_code():
+    for pat in ["/kaggle/input/**/src/mezo_repro/demo.py", "src/mezo_repro/demo.py",
+                "../src/mezo_repro/demo.py", f"{WORK}/nlpproj/src/mezo_repro/demo.py"]:
+        hits = glob.glob(pat, recursive=True)
+        if hits:
+            return os.path.abspath(os.path.dirname(os.path.dirname(os.path.dirname(hits[0]))))
+    print("reproduction outputs are not attached and no local checkout was found")
+    if os.path.isdir("/kaggle/input"):
+        print("  /kaggle/input contains:", os.listdir("/kaggle/input") or "nothing")
+    print("  -> cloning", REPO_URL, "(needs internet: on Kaggle, Settings -> Internet on)")
+    subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", BRANCH, REPO_URL, f"{WORK}/nlpproj"], check=True)
+    return f"{WORK}/nlpproj"
+
+RUN = find_code()
 sys.path.insert(0, os.path.join(RUN, "src"))
 from mezo_repro import data as D, demo as DEMO
-print("using outputs of the reproduction run in:", RUN)
-print("saved checkpoints:", sorted(p.replace(RUN + "/", "") for p in glob.glob(f"{RUN}/results/runs/*/best_fp16.pt")))
+
+def find_checkpoint(tag):
+    for root in [RUN, "/kaggle/input", WORK]:
+        hits = glob.glob(f"{root}/**/{tag}/best_fp16.pt", recursive=True)
+        if hits:
+            return hits[0]
+    return None
+
 dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 torch.set_num_threads(os.cpu_count())
+print("code and logged results from:", RUN)
+print("saved checkpoints:", {t: find_checkpoint(t) for t in ["mezo_seed42", "ft_seed42"]})
 print("device:", dev, "| torch", torch.__version__)
 """),
     md("""
@@ -85,19 +118,42 @@ print("attention_mask:\\n", b["attention_mask"])
 ## 2. Load the three models
 
 The fine-tuned weights were saved in fp16 (776 MB each) and are converted back to fp32 for inference.
-MeZO's checkpoint could also be rebuilt exactly from its 195 KB `trajectory.npz`. The main notebook (§7) does that
-and checks a checksum. Here we load the saved copy, which is faster on a CPU.
+If they are not available (no attached input), the cell rebuilds them, which needs a **GPU**:
+
+* **MeZO** is rebuilt *exactly* from its 195 KB `trajectory.npz`: start from pre-trained RoBERTa-large and replay the
+  5,000 recorded (seed, projected-gradient) pairs up to the best-dev step. This is the paper's storage trick
+  (about 9 min on a T4). It must run on CUDA, because CPU and CUDA random generators give different z.
+* **FT** is retrained with the same seed and settings (`run.py --method ft --seed 42`, about 7 min on a T4).
+  On the same GPU type our two full runs gave byte-identical results.
+
+On a CPU with no attached weights, only the zero-shot model is used, and the cell says so.
 """),
     code("""
 t0 = time.time()
 MODELS = {}
 MODELS["zero-shot"] = DEMO.load_model("zeroshot", MODEL, device=dev)[0]
 for name, tag in [("MeZO", "mezo_seed42"), ("FT", "ft_seed42")]:
-    w = f"{RUN}/results/runs/{tag}/best_fp16.pt"
-    MODELS[name] = DEMO.load_model("ft", MODEL, weights=w, device=dev)[0]   # "ft" mode = load a state_dict
     m = json.load(open(f"{RUN}/results/runs/{tag}/metrics.json"))
-    print(f"{name:5s}: best-dev step {m['best_step']}, test acc {100*m['test_acc']:.1f}%")
-print(f"loaded in {time.time()-t0:.0f}s")
+    w = find_checkpoint(tag)
+    if w is None and dev.type == "cuda" and name == "MeZO":
+        print("no saved MeZO weights -> rebuilding them from trajectory.npz (exact replay, ~9 min on a T4)")
+        MODELS[name] = DEMO.load_model("mezo", MODEL, trajectory=f"{RUN}/results/runs/{tag}/trajectory.npz",
+                                       device=dev)[0]
+    elif w is None and dev.type == "cuda" and name == "FT":
+        print("no saved FT weights -> retraining with seed 42 (~7 min on a T4)")
+        out = f"{WORK}/rebuilt"
+        subprocess.run([sys.executable, "-m", "mezo_repro.run", "--method", "ft", "--seed", "42", "--steps", "1000",
+                        "--save-best", "--max-test", "64", "--out-dir", out],
+                       check=True, cwd=WORK, env={**os.environ, "PYTHONPATH": os.path.join(RUN, "src")})
+        w = f"{out}/{tag}/best_fp16.pt"
+    elif w is None:
+        print(f"{name}: no saved weights and no GPU -> skipped. To include it, attach the "
+              "'mezo-reproduction-sst2' output as input, or switch the accelerator to a GPU.")
+        continue
+    if name not in MODELS:
+        MODELS[name] = DEMO.load_model("ft", MODEL, weights=w, device=dev)[0]   # "ft" mode = load a state_dict
+    print(f"{name:5s}: best-dev step {m['best_step']}, test acc {100*m['test_acc']:.1f}% (logged in the reproduction run)")
+print(f"models ready: {list(MODELS)} in {time.time()-t0:.0f}s")
 
 def classify(sentences):
     sst = {e.sentence.lower() for e in TEST}
